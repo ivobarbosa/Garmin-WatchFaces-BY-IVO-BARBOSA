@@ -43,5 +43,9 @@ No relógio: manter UP/MENU → Mostrador → escolher. Para personalizar: … �
 ## Autor
 Ivo Barbosa · Gostas dos mostradores? [Oferece-me um café](https://ko-fi.com/ivobarbosa) ☕
 
+## Licença
+[CC BY-NC 4.0](LICENSE.md): uso, alteração e partilha livres com atribuição, **sem fins comerciais**
+(não é permitido vender estes mostradores nem versões alteradas). Para uso comercial, contactar o autor.
+
 Tipos de letra usados nas imagens e letras da hora: Roboto e Anton (SIL Open Font License 1.1).
 Garmin, fēnix e Connect IQ são marcas da Garmin Ltd.; este projeto não é afiliado à Garmin.
