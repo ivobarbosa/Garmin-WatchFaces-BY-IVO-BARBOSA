@@ -28,7 +28,7 @@ Capturas do simulador do Connect IQ com as opções por omissão.
     build-release.ps1    release de um mostrador
     build-manuals.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuals\source
     common\              código comum da personalização e geradores (letras da hora, definições)
-03-Manuals\              manuais de instalação (PDF, EN e PT) e as fontes HTML
+03-Manuals\              BUILDING.md, manuais de instalação (PDF, EN e PT) e as fontes HTML
 Build all.bat / Build releases (all).bat    atalhos de duplo clique
 ```
 

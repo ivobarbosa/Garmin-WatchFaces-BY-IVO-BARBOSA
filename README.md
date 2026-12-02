@@ -28,7 +28,7 @@ Connect IQ simulator screenshots with the default settings.
     build-release.ps1    builds the release of one face
     build-manuals.ps1    builds the installation guides (PDF) from 03-Manuals\source
     common\              shared customisation code and generators (time fonts, settings)
-03-Manuals\              installation guides (PDF, EN and PT) and their HTML sources
+03-Manuals\              BUILDING.md, installation guides (PDF, EN and PT) and their HTML sources
 Build all.bat / Build releases (all).bat    double-click shortcuts
 ```
 
