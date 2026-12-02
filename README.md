@@ -1,7 +1,8 @@
-# Mostradores Connect IQ para fēnix 7 Pro Solar
+# Mostradores Connect IQ para relógios Garmin
 
-Mostradores (watch faces) originais para o **fēnix 7 Pro Solar (47 mm, 260×260 MIP)**, escritos em
-**Monkey C** com o Connect IQ SDK. Todos são personalizáveis no relógio e na app Connect IQ:
+Mostradores (watch faces) originais escritos em **Monkey C** com o Connect IQ SDK.
+Relógios suportados de momento: **fēnix 7 Pro** (Solar/Sapphire, com e sem Wi-Fi – 47 mm, 260×260 MIP).
+Outros modelos poderão ser acrescentados. Todos são personalizáveis no relógio e na app Connect IQ:
 letra da hora (Segmentos LCD, Garmin, Condensada, Itálico), cores das horas, dos minutos e de destaque,
 e o dado mostrado em cada posição, arco ou anel.
 
