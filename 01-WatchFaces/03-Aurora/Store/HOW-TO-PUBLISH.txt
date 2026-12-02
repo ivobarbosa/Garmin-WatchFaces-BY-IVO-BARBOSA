@@ -1,7 +1,8 @@
 Publishing Aurora on the Connect IQ Store
 
 1. EXPORT the .iq package
-   In this watch face Project folder:
+   Double-click "Build store packages (all).bat" in the repository root (exports every watch face), or
+   in this watch face Project folder:
      monkeyc -e -f monkey.jungle -o Aurora.iq -y ..\..\..\02-Tools\developer_key -r -w
    (or VS Code with 01-WatchFaces\03-Aurora\Project open > Ctrl+Shift+P > "Monkey C: Export Project")
    Save the .iq file in this folder (01-WatchFaces\03-Aurora\Store).

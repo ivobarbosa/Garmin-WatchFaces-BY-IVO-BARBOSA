@@ -26,10 +26,11 @@ Capturas do simulador do Connect IQ com as opções por omissão.
 02-Tools\
     build-all.ps1        compila todos (fenix7pro e fenix7pronowifi), mostra erros e avisos
     build-release.ps1    release de um mostrador
+    build-store.ps1      exporta os pacotes da loja Connect IQ (.iq) para Store\
     build-manuals.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuals\source
     common\              código comum da personalização e geradores (letras da hora, definições)
 03-Manuals\              BUILDING.md, manuais de instalação (PDF, EN e PT) e as fontes HTML
-Build all.bat / Build releases (all).bat    atalhos de duplo clique
+Build all.bat / Build releases (all).bat / Build store packages (all).bat    atalhos de duplo clique
 ```
 
 ## Compilar

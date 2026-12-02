@@ -36,6 +36,11 @@ Result: the **Release** folder contains **only** `<Name>.prg` (e.g. `Cume.prg`).
 Intermediate build files go to a temporary folder that is deleted at the end; any old file in Release is removed.
 The script is `02-Tools\build-release.ps1`; the shortcut is `Project\.vscode\tasks.json`.
 
+## Store packages (.iq) for the Connect IQ Store
+Double-click **`Build store packages (all).bat`** in the root (or run `02-Tools\build-store.ps1 [-Faces Cume]`).
+It exports `01-WatchFaces\<NN-Name>\Store\<Name>.iq` (all devices of the manifest in one package).
+The .iq files are not committed (`*.iq` is in `.gitignore`). Publishing steps: `Store\HOW-TO-PUBLISH.txt` of each watch face.
+
 ## Test in the simulator (optional)
 `Ctrl+Shift+P` → **Monkey C: Run** → `fenix7pro`.
 

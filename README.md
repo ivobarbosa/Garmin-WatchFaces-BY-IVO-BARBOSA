@@ -26,10 +26,11 @@ Connect IQ simulator screenshots with the default settings.
 02-Tools\
     build-all.ps1        builds all faces (fenix7pro and fenix7pronowifi), shows errors and warnings
     build-release.ps1    builds the release of one face
+    build-store.ps1      exports the Connect IQ Store packages (.iq) into Store\
     build-manuals.ps1    builds the installation guides (PDF) from 03-Manuals\source
     common\              shared customisation code and generators (time fonts, settings)
 03-Manuals\              BUILDING.md, installation guides (PDF, EN and PT) and their HTML sources
-Build all.bat / Build releases (all).bat    double-click shortcuts
+Build all.bat / Build releases (all).bat / Build store packages (all).bat    double-click shortcuts
 ```
 
 ## Build

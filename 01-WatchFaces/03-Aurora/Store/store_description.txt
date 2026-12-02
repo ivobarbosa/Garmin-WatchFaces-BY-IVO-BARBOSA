@@ -5,32 +5,32 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Mostrador desportivo em ciano e lima, com numeros grandes em italico.
+Mostrador desportivo em verde-agua, com numeros grandes em italico.
 
-- Horas por cima dos minutos em gradiente
+- Horas por cima dos minutos
 - Segundos com o pulso levantado
 - Passos, frequencia cardiaca e bateria com barras de progresso
 - Anel de marcas com o progresso de passos
 - Data em portugues e intensidade solar
-- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e dos arcos
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada linha e do anel
 
 Criado por Ivo Barbosa.
 Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
-Tipos de letra: Roboto (SIL Open Font License).
+Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Sporty cyan and lime face with large italic numerals.
+Sporty teal face with large italic numerals.
 
-- Stacked hours and gradient minutes
+- Hours stacked above the minutes
 - Seconds on wrist turn
 - Steps, heart rate and battery with progress bars
 - Tick ring showing step progress
 - Solar intensity
-- Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and arc
+- Customisable on the watch and in the Connect IQ app: time font and colours, data in each row and in the ring
 
 Created by Ivo Barbosa.
 Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
-Fonts: Roboto (SIL Open Font License).
+Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
 1.1.0 - Customisation: time font (LCD, Garmin, Condensed, Italic), colours and data fields.
