@@ -1,0 +1,12 @@
+# Definições do Solar Face (gen_definicoes.ps1 / gen_definicoes.py) – Chave|Título|tipo|omissão
+Solar Face
+LetraHora|Letra da hora|letra|1
+CorHoras|Cor das horas|cor|0
+CorMinutos|Cor dos minutos|cor|0
+CorDestaque|Cor de destaque (data)|cor|1
+Topo|Dado do topo|dado|11
+Esquerda|Dado à esquerda|dado|1
+Direita|Dado à direita|dado|2
+Baixo|Dado em baixo|dado|0
+ArcoEsq|Arco esquerdo|arco|0
+ArcoDir|Arco direito|arco|1

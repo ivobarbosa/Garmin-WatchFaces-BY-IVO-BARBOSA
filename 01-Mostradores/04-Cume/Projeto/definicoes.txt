@@ -1,0 +1,14 @@
+# Definições do Cume (gen_definicoes.ps1 / gen_definicoes.py) – Chave|Título|tipo|omissão
+Cume
+LetraHora|Letra da hora|letra|2
+CorHoras|Cor das horas|cor|0
+CorMinutos|Cor dos minutos|cor|1
+CorDestaque|Cor de destaque (linha, segundos)|cor|2
+Dado1|Coluna 1|dado|2
+Dado2|Coluna 2|dado|4
+Dado3|Coluna 3|dado|3
+Dado4|Coluna 4|dado|7
+BaixoEsq|Em baixo à esquerda|dado|5
+BaixoDir|Em baixo à direita|dado|0
+ArcoEsq|Arco esquerdo|arco|0
+ArcoDir|Arco direito|arco|1

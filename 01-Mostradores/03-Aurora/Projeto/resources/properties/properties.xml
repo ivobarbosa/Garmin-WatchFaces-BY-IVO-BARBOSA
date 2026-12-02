@@ -1,0 +1,10 @@
+<properties>
+    <property id="LetraHora" type="number">3</property>
+    <property id="CorHoras" type="number">0</property>
+    <property id="CorMinutos" type="number">2</property>
+    <property id="CorDestaque" type="number">2</property>
+    <property id="Dado1" type="number">0</property>
+    <property id="Dado2" type="number">1</property>
+    <property id="Dado3" type="number">6</property>
+    <property id="Anel" type="number">1</property>
+</properties>

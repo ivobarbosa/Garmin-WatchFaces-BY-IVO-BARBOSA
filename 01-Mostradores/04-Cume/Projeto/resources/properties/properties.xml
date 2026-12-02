@@ -1,0 +1,14 @@
+<properties>
+    <property id="LetraHora" type="number">2</property>
+    <property id="CorHoras" type="number">0</property>
+    <property id="CorMinutos" type="number">1</property>
+    <property id="CorDestaque" type="number">2</property>
+    <property id="Dado1" type="number">2</property>
+    <property id="Dado2" type="number">4</property>
+    <property id="Dado3" type="number">3</property>
+    <property id="Dado4" type="number">7</property>
+    <property id="BaixoEsq" type="number">5</property>
+    <property id="BaixoDir" type="number">0</property>
+    <property id="ArcoEsq" type="number">0</property>
+    <property id="ArcoDir" type="number">1</property>
+</properties>

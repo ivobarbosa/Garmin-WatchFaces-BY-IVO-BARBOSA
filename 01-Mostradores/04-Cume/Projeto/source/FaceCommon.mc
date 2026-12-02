@@ -1,0 +1,417 @@
+// Código comum dos mostradores personalizáveis (Solar, Brasa, Aurora, Cume)
+// Opções, menu de personalização no relógio, leitura dos dados, ícones e letras da hora.
+// As definições de cada mostrador (chaves, títulos, valores por omissão) estão em FaceConfig.mc.
+// Autor: Ivo Barbosa
+import Toybox.Activity;
+import Toybox.ActivityMonitor;
+import Toybox.Application;
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.SensorHistory;
+import Toybox.System;
+import Toybox.Time;
+import Toybox.WatchUi;
+
+// ===================================================================
+// Opções
+// ===================================================================
+module FaceOptions {
+
+    // Cores (paleta de 64 cores do ecrã MIP)
+    const COLOR_NAMES  = ["Branco", "Laranja", "Verde-água", "Azul", "Vermelho", "Amarelo", "Verde", "Rosa", "Cinzento"];
+    const COLOR_VALUES = [0xFFFFFF, 0xFFAA00, 0x00FFAA, 0x00AAFF, 0xFF0000, 0xFFFF00, 0x00FF00, 0xFF55AA, 0xAAAAAA];
+
+    // Dados das posições (o índice é o "tipo" de dado)
+    const DATA_NAMES = ["Passos", "Frequência cardíaca", "Body Battery", "Calorias", "Stress", "Altitude", "Bateria",
+                        "Andares", "Minutos de intensidade", "Distância", "Notificações", "Intensidade solar", "Nenhum"];
+    const DATA_NONE = 12;
+
+    // Dados dos arcos/anéis (valores com percentagem) e o tipo de dado correspondente
+    const ARC_NAMES = ["Bateria", "Objetivo de passos", "Body Battery", "Stress", "Andares", "Minutos de intensidade",
+                       "Intensidade solar", "Nenhum"];
+    const ARC_TO_DATA = [6, 0, 2, 4, 7, 8, 11, 12];
+
+    // Letras da hora
+    const FONT_NAMES = ["Segmentos (LCD)", "Garmin", "Condensada", "Itálico"];
+
+    // tipo de lista: 0 cores, 1 dados, 2 arcos, 3 letra
+    function names(kind as Number) as Array<String> {
+        if (kind == 0) { return COLOR_NAMES; }
+        if (kind == 1) { return DATA_NAMES; }
+        if (kind == 3) { return FONT_NAMES; }
+        return ARC_NAMES;
+    }
+
+    function get(i) {
+        var v = null;
+        try {
+            v = Application.Properties.getValue(FaceConfig.KEYS[i]);
+        } catch (e) {
+            v = null;
+        }
+        if (v == null || !(v instanceof Lang.Number) || v < 0 || v >= names(FaceConfig.KINDS[i]).size()) {
+            v = FaceConfig.DEFAULTS[i];
+        }
+        return v;
+    }
+
+    function set(i, v) {
+        Application.Properties.setValue(FaceConfig.KEYS[i], v);
+    }
+
+    function color(i) {
+        return COLOR_VALUES[get(i)];
+    }
+
+    // tipo de dado escolhido para um arco/anel
+    function arcData(i) {
+        return ARC_TO_DATA[get(i)];
+    }
+}
+
+// ===================================================================
+// Menu de personalização no relógio
+// (UP/MENU → Mostrador → <mostrador> → Personalizar/Definições)
+// ===================================================================
+class FaceSettingsMenu extends WatchUi.Menu2 {
+    function initialize() {
+        Menu2.initialize({:title => FaceConfig.TITLE});
+        for (var i = 0; i < FaceConfig.KEYS.size(); i++) {
+            var names = FaceOptions.names(FaceConfig.KINDS[i]);
+            addItem(new WatchUi.MenuItem(FaceConfig.TITLES[i], names[FaceOptions.get(i)], i, {}));
+        }
+    }
+}
+
+class FaceSettingsDelegate extends WatchUi.Menu2InputDelegate {
+    function initialize() {
+        Menu2InputDelegate.initialize();
+    }
+
+    function onSelect(item) {
+        var i = item.getId() as Number;
+        var names = FaceOptions.names(FaceConfig.KINDS[i]);
+        var cur = FaceOptions.get(i);
+        var sub = new WatchUi.Menu2({:title => FaceConfig.TITLES[i]});
+        for (var k = 0; k < names.size(); k++) {
+            sub.addItem(new WatchUi.MenuItem(names[k], k == cur ? "Atual" : null, k, {}));
+        }
+        sub.setFocus(cur);
+        WatchUi.pushView(sub, new FaceOptionDelegate(i, item), WatchUi.SLIDE_LEFT);
+    }
+
+    function onBack() {
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+}
+
+class FaceOptionDelegate extends WatchUi.Menu2InputDelegate {
+    var idx;
+    var parentItem;
+
+    function initialize(i, item) {
+        Menu2InputDelegate.initialize();
+        idx = i;
+        parentItem = item;
+    }
+
+    function onSelect(item) {
+        var v = item.getId() as Number;
+        FaceOptions.set(idx, v);
+        parentItem.setSubLabel(FaceOptions.names(FaceConfig.KINDS[idx])[v]);
+        WatchUi.requestUpdate();
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+
+    function onBack() {
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+}
+
+// ===================================================================
+// Dados e ícones
+// ===================================================================
+module FaceData {
+
+    // cor do ícone/barra de cada tipo de dado (mesma ordem de FaceOptions.DATA_NAMES)
+    const DATA_COLORS = [0x00FFAA, 0xFF0000, 0x00AAFF, 0xFF5500, 0xFFAA00, 0xAAAAAA, 0x00FF00,
+                         0xAAFF55, 0xFFFF00, 0xFF55AA, 0xFFFFFF, 0xFFFF00, 0x555555];
+
+    const WAVE = [[-8, 0], [-7, 4], [-5, 3], [-4, -2], [-3, -4], [-2, -1], [0, 3], [1, 3], [2, -1], [4, -4], [5, -2], [6, 2], [8, 4]];
+    const RAYS = [[5, 0, 8, 0], [4, 4, 6, 6], [0, 5, 0, 8], [-4, 4, -6, 6], [-5, 0, -8, 0], [-4, -4, -6, -6], [0, -5, 0, -8], [4, -4, 6, -6]];
+    const STAIRS = [[-8, 6], [-8, 1], [-3, 1], [-3, -4], [3, -4], [3, -9], [8, -9]];
+
+    // devolve [texto, fração 0..1 (barras/arcos) ou null]
+    function value(t as Number) as Array {
+        var act = ActivityMonitor.getInfo();
+        var stats = System.getSystemStats();
+        if (t == 0) {          // passos
+            var steps = (act != null && act.steps != null) ? act.steps : 0;
+            var goal = (act != null && act.stepGoal != null && act.stepGoal > 0) ? act.stepGoal : 10000;
+            return [steps.format("%d"), steps.toFloat() / goal];
+        } else if (t == 1) {   // frequência cardíaca
+            return [fmt(heartRate()), null];
+        } else if (t == 2) {   // Body Battery
+            var bb = bodyBattery();
+            return [fmt(bb), bb != null ? bb / 100.0 : null];
+        } else if (t == 3) {   // calorias
+            return [fmt(act != null ? act.calories : null), null];
+        } else if (t == 4) {   // stress
+            var st = stress();
+            return [fmt(st), st != null ? st / 100.0 : null];
+        } else if (t == 5) {   // altitude
+            var alt = altitude();
+            return [alt != null ? alt.format("%d") + "m" : "--", null];
+        } else if (t == 6) {   // bateria
+            var b = stats.battery;
+            return [b.format("%d") + "%", b / 100.0];
+        } else if (t == 7) {   // andares
+            var fl = (act != null && (act has :floorsClimbed)) ? act.floorsClimbed : null;
+            var fg = (act != null && (act has :floorsClimbedGoal) && act.floorsClimbedGoal != null && act.floorsClimbedGoal > 0) ? act.floorsClimbedGoal : 10;
+            return [fmt(fl), fl != null ? fl.toFloat() / fg : null];
+        } else if (t == 8) {   // minutos de intensidade (semana)
+            var am = null;
+            var ag = 150;
+            if (act != null && (act has :activeMinutesWeek) && act.activeMinutesWeek != null) { am = act.activeMinutesWeek.total; }
+            if (act != null && (act has :activeMinutesWeekGoal) && act.activeMinutesWeekGoal != null && act.activeMinutesWeekGoal > 0) { ag = act.activeMinutesWeekGoal; }
+            return [fmt(am), am != null ? am.toFloat() / ag : null];
+        } else if (t == 9) {   // distância de hoje (a API dá centímetros)
+            if (act != null && act.distance != null) {
+                return [(act.distance / 100000.0).format("%.1f") + "km", null];
+            }
+            return ["--", null];
+        } else if (t == 10) {  // notificações
+            return [System.getDeviceSettings().notificationCount.format("%d"), null];
+        } else if (t == 11) {  // intensidade solar
+            var sol = (stats has :solarIntensity) ? stats.solarIntensity : null;
+            if (sol != null && sol >= 0) { return [sol.format("%d") + "%", sol / 100.0]; }
+            return ["--", null];
+        }
+        return ["", null];
+    }
+
+    // fração 0..1 do dado de um arco/anel (ou null)
+    function fraction(t) {
+        if (t == FaceOptions.DATA_NONE) { return null; }
+        return value(t)[1];
+    }
+
+    function fmt(v) { return v != null ? v.toNumber().format("%d") : "--"; }
+
+    function heartRate() {
+        var info = Activity.getActivityInfo();
+        if (info != null && info.currentHeartRate != null) { return info.currentHeartRate; }
+        if (ActivityMonitor has :getHeartRateHistory) {
+            var it = ActivityMonitor.getHeartRateHistory(1, true);
+            if (it != null) {
+                var s = it.next();
+                if (s != null && s.heartRate != null && s.heartRate != ActivityMonitor.INVALID_HR_SAMPLE) { return s.heartRate; }
+            }
+        }
+        return null;
+    }
+
+    function bodyBattery() {
+        if ((Toybox has :SensorHistory) && (SensorHistory has :getBodyBatteryHistory)) {
+            return firstValue(SensorHistory.getBodyBatteryHistory({:period => 1}));
+        }
+        return null;
+    }
+
+    function stress() {
+        if ((Toybox has :SensorHistory) && (SensorHistory has :getStressHistory)) {
+            return firstValue(SensorHistory.getStressHistory({:period => 1}));
+        }
+        return null;
+    }
+
+    function altitude() {
+        var info = Activity.getActivityInfo();
+        if (info != null && info.altitude != null) { return info.altitude.toNumber(); }
+        if ((Toybox has :SensorHistory) && (SensorHistory has :getElevationHistory)) {
+            return firstValue(SensorHistory.getElevationHistory({:period => 1}));
+        }
+        return null;
+    }
+
+    function firstValue(it) {
+        if (it == null) { return null; }
+        var s = it.next();
+        if (s != null && s.data != null) { return s.data.toNumber(); }
+        return null;
+    }
+
+    // ícone de cada tipo de dado, centrado em (x, y)
+    function drawIcon(dc, t, x, y) {
+        dc.setColor(DATA_COLORS[t], Graphics.COLOR_TRANSPARENT);
+        if (t == 0) {          // passos
+            dc.fillEllipse(x - 4, y - 3, 3, 5);
+            dc.fillEllipse(x + 4, y + 1, 3, 5);
+        } else if (t == 1) {   // coração
+            dc.fillCircle(x - 3, y - 1, 4);
+            dc.fillCircle(x + 3, y - 1, 4);
+            dc.fillPolygon([[x - 7, y], [x + 7, y], [x, y + 7]]);
+        } else if (t == 2) {   // raio (Body Battery)
+            dc.fillPolygon([[x + 3, y - 9], [x - 5, y + 1], [x, y + 1], [x - 3, y + 9], [x + 5, y - 1], [x, y - 1]]);
+        } else if (t == 3) {   // chama (calorias)
+            dc.fillCircle(x, y + 3, 5);
+            dc.fillPolygon([[x - 5, y + 3], [x + 5, y + 3], [x + 1, y - 9]]);
+        } else if (t == 4) {   // onda (stress)
+            polyline(dc, x, y, WAVE);
+        } else if (t == 5) {   // montanha (altitude)
+            dc.fillPolygon([[x - 9, y + 6], [x - 3, y - 6], [x + 1, y - 1], [x + 4, y - 4], [x + 9, y + 6]]);
+        } else if (t == 6) {   // pilha (bateria)
+            drawBatteryIcon(dc, x, y, System.getSystemStats().battery, DATA_COLORS[6]);
+        } else if (t == 7) {   // escada (andares)
+            polyline(dc, x, y, STAIRS);
+        } else if (t == 8) {   // cronómetro (minutos de intensidade)
+            dc.setPenWidth(2);
+            dc.drawCircle(x, y + 1, 6);
+            dc.drawLine(x, y + 1, x, y - 3);
+            dc.setPenWidth(1);
+            dc.fillRectangle(x - 2, y - 9, 5, 2);
+        } else if (t == 9) {   // marcador (distância)
+            dc.fillCircle(x, y - 3, 5);
+            dc.fillPolygon([[x - 5, y - 1], [x + 5, y - 1], [x, y + 8]]);
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x, y - 3, 2);
+        } else if (t == 10) {  // sino (notificações)
+            dc.fillCircle(x, y - 1, 5);
+            dc.fillRectangle(x - 5, y - 1, 11, 4);
+            dc.fillRectangle(x - 7, y + 3, 15, 2);
+            dc.fillCircle(x, y + 6, 2);
+        } else if (t == 11) {  // sol (intensidade solar)
+            dc.fillCircle(x, y, 3);
+            dc.setPenWidth(2);
+            for (var i = 0; i < RAYS.size(); i++) {
+                dc.drawLine(x + RAYS[i][0], y + RAYS[i][1], x + RAYS[i][2], y + RAYS[i][3]);
+            }
+            dc.setPenWidth(1);
+        }
+    }
+
+    function polyline(dc, x, y, pts as Array<Array<Number>>) {
+        dc.setPenWidth(2);
+        for (var i = 1; i < pts.size(); i++) {
+            dc.drawLine(x + pts[i - 1][0], y + pts[i - 1][1], x + pts[i][0], y + pts[i][1]);
+        }
+        dc.setPenWidth(1);
+    }
+
+    function drawBatteryIcon(dc, x, y, batt, color) {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawRectangle(x - 6, y - 5, 12, 10);
+        dc.setPenWidth(1);
+        dc.fillRectangle(x + 6, y - 2, 2, 4);
+        var bw = (8 * batt / 100).toNumber();
+        if (bw > 0) { dc.fillRectangle(x - 4, y - 3, bw, 6); }
+    }
+
+    // barra de progresso (trilho cinzento + parte preenchida)
+    function drawBar(dc, x, y, w, pct, color) {
+        dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(x, y, w, 3);
+        if (pct == null || pct <= 0.0) { return; }
+        if (pct > 1.0) { pct = 1.0; }
+        var fw = (w * pct).toNumber();
+        if (fw < 2) { fw = 2; }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(x, y, fw, 3);
+    }
+
+    // arco lateral que enche de baixo para cima (ângulos do Garmin: 0 = 3h, sentido anti-horário)
+    function drawSideArc(dc, cx, cy, r, w, isLeft, pct, color) {
+        if (pct == null || pct <= 0.01) { return; }
+        if (pct > 1.0) { pct = 1.0; }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(w);
+        var span = (90 * pct).toNumber();
+        if (isLeft) {
+            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 225, norm(225 - span));
+        } else {
+            dc.drawArc(cx, cy, r, Graphics.ARC_COUNTER_CLOCKWISE, 315, norm(315 + span));
+        }
+        dc.setPenWidth(1);
+    }
+
+    function norm(a) {
+        while (a < 0) { a += 360; }
+        while (a >= 360) { a -= 360; }
+        return a;
+    }
+}
+
+// ===================================================================
+// Letra da hora: 0 Segmentos, 1 Garmin (letra do relógio), 2 Condensada, 3 Itálico
+// (Segmentos/Condensada/Itálico são fontes do projeto, geradas por gen_letras.py)
+// ===================================================================
+class FaceHourFont {
+    var font = null;
+    var idx = -1;
+
+    function initialize() { }
+
+    function get(letra) {
+        if (letra == 1) { return Graphics.FONT_NUMBER_HOT; }
+        if (letra != idx) {
+            font = null;    // liberta a anterior
+            if (letra == 0) { font = WatchUi.loadResource(Rez.Fonts.HoraLcd); }
+            else if (letra == 2) { font = WatchUi.loadResource(Rez.Fonts.HoraCond); }
+            else { font = WatchUi.loadResource(Rez.Fonts.HoraItal); }
+            idx = letra;
+        }
+        return font;
+    }
+
+    // "HH:MM" numa linha, centrado em (x, y), com cor própria para horas, dois pontos e minutos
+    function drawTime(dc, x, y, letra, hh, mm, colH, colC, colM) {
+        var f = get(letra);
+        var wH = dc.getTextWidthInPixels(hh, f);
+        var wC = dc.getTextWidthInPixels(":", f);
+        var wM = dc.getTextWidthInPixels(mm, f);
+        var x0 = x - (wH + wC + wM) / 2;
+        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        dc.setColor(colH, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0, y, f, hh, lm);
+        dc.setColor(colC, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + wH, y, f, ":", lm);
+        dc.setColor(colM, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + wH + wC, y, f, mm, lm);
+        return x0 + wH + wC + wM;     // fim do texto (para os segundos)
+    }
+
+    // horas no formato do relógio (12/24 h)
+    static function hourText(clock) {
+        var h = clock.hour;
+        if (!System.getDeviceSettings().is24Hour) {
+            h = h % 12;
+            if (h == 0) { h = 12; }
+        }
+        return h.format("%02d");
+    }
+}
+
+// arco de 90° (trilho cinzento + valor) de um lado do ecrã, com o dado escolhido no menu
+// opt = índice da definição do arco; devolve o tipo de dado (ou DATA_NONE)
+module FaceArc {
+    function draw(dc, cx, cy, r, w, isLeft, opt) {
+        var t = FaceOptions.arcData(opt);
+        if (t == FaceOptions.DATA_NONE) { return t; }
+        dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(w);
+        if (isLeft) {
+            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 225, 135);
+        } else {
+            dc.drawArc(cx, cy, r, Graphics.ARC_COUNTER_CLOCKWISE, 315, 45);
+        }
+        dc.setPenWidth(1);
+        var color = FaceData.DATA_COLORS[t];
+        if (t == 6) {   // bateria: verde / amarelo / vermelho
+            var b = System.getSystemStats().battery;
+            color = b <= 20 ? 0xFF0000 : (b <= 50 ? 0xFFFF00 : 0x00FF00);
+        }
+        FaceData.drawSideArc(dc, cx, cy, r, w, isLeft, FaceData.fraction(t), color);
+        return t;
+    }
+}

@@ -1,0 +1,37 @@
+NOME DA APP
+Aurora
+
+CATEGORIA
+Watch Face
+
+DESCRICAO (PT)
+Mostrador desportivo em ciano e lima, com numeros grandes em italico.
+
+- Horas por cima dos minutos em gradiente
+- Segundos com o pulso levantado
+- Passos, frequencia cardiaca e bateria com barras de progresso
+- Anel de marcas com o progresso de passos
+- Data em portugues e intensidade solar
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e dos arcos
+
+Criado por Ivo Barbosa.
+Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Tipos de letra: Roboto (SIL Open Font License).
+
+DESCRIPTION (EN)
+Sporty cyan and lime face with large italic numerals.
+
+- Stacked hours and gradient minutes
+- Seconds on wrist turn
+- Steps, heart rate and battery with progress bars
+- Tick ring showing step progress
+- Solar intensity
+- Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and arc
+
+Created by Ivo Barbosa.
+Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Fonts: Roboto (SIL Open Font License).
+
+NOTAS DE VERSAO
+1.1.0 - Personalizacao: letra da hora (LCD, Garmin, Condensada, Italico), cores e dados.
+1.0.0 - Primeira versao.

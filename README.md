@@ -1,0 +1,46 @@
+# Mostradores Connect IQ para fēnix 7 Pro Solar
+
+Mostradores (watch faces) originais para o **fēnix 7 Pro Solar (47 mm, 260×260 MIP)**, escritos em
+**Monkey C** com o Connect IQ SDK. Todos são personalizáveis no relógio e na app Connect IQ:
+letra da hora (Segmentos LCD, Garmin, Condensada, Itálico), cores das horas, dos minutos e de destaque,
+e o dado mostrado em cada posição, arco ou anel.
+
+| Solar | Brasa | Aurora | Cume | Cumeada |
+|:-:|:-:|:-:|:-:|:-:|
+| ![Solar](01-Mostradores/01-Solar/Design/simulador.png) | ![Brasa](01-Mostradores/02-Brasa/Design/simulador.png) | ![Aurora](01-Mostradores/03-Aurora/Design/simulador.png) | ![Cume](01-Mostradores/04-Cume/Design/simulador.png) | ![Cumeada](01-Mostradores/05-Cumeada/Design/simulador.png) |
+| simples, foco solar | tons quentes, anel de marcas | horas empilhadas + barras | outdoor, perfil de elevação | LCD + grelha de dados |
+
+Capturas do simulador do Connect IQ com as opções por omissão.
+
+## Organização
+```
+01-Mostradores\<NN-Nome>\
+    Projeto\   código-fonte (abrir no VS Code com a extensão Monkey C)
+    Release\   <Nome>.prg pronto a instalar
+    Design\    proposta e captura
+    Loja\      textos e imagens para a loja Connect IQ
+02-Ferramentas\
+    compilar-todos.ps1   compila todos (fenix7pro e fenix7pronowifi), mostra erros e avisos
+    gerar-release.ps1    release de um mostrador
+    comum\               código comum da personalização e geradores (letras da hora, definições)
+Compilar todos.bat / Gerar releases (todos).bat   atalhos de duplo clique
+```
+
+## Compilar
+Requisitos: Java JDK, Connect IQ SDK Manager (SDK ativo + dispositivos fēnix 7 Pro) e uma chave de
+programador própria em `02-Ferramentas\developer_key` (não incluída no repositório).
+
+- Duplo clique em `Compilar todos.bat` (verificar) ou `Gerar releases (todos).bat` (atualizar `Release\`).
+- Ou: `powershell -ExecutionPolicy Bypass -File 02-Ferramentas\compilar-todos.ps1 [-Release] [-Mostradores Cume]`
+
+Detalhes em [COMO-COMPILAR.md](COMO-COMPILAR.md).
+
+## Instalar
+Ligar o relógio por USB e copiar o `.prg` de `Release\` para `GARMIN\APPS\`.
+No relógio: manter UP/MENU → Mostrador → escolher. Para personalizar: … → Personalizar.
+
+## Autor
+Ivo Barbosa · Gostas dos mostradores? [Oferece-me um café](https://ko-fi.com/ivobarbosa) ☕
+
+Tipos de letra usados nas imagens e letras da hora: Roboto e Anton (SIL Open Font License 1.1).
+Garmin, fēnix e Connect IQ são marcas da Garmin Ltd.; este projeto não é afiliado à Garmin.

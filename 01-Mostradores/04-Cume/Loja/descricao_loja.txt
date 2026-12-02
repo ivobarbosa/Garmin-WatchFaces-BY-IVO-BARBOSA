@@ -1,0 +1,48 @@
+NOME DA APP
+Cume
+
+CATEGORIA
+Watch Face
+
+DESCRICAO (PT)
+Cume e um mostrador outdoor com muita informacao num so ecra, pensado para o fenix 7 Pro Solar.
+
+- Hora grande e legivel, segundos quando levantas o pulso
+- Nascer e por do sol
+- Perfil de elevacao das ultimas 4 horas e altitude atual
+- Body Battery, stress, calorias e andares subidos
+- Frequencia cardiaca, intensidade solar e notificacoes
+- Arcos com a bateria e o progresso do objetivo de passos
+- Passos
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e dos arcos
+- Data em portugues
+
+Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+O perfil de elevacao aparece quando o relogio tem historico de altitude.
+
+Criado por Ivo Barbosa.
+Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Tipos de letra: Roboto e Anton (SIL Open Font License).
+
+DESCRIPTION (EN)
+Cume is a data-rich outdoor watch face designed for the fenix 7 Pro Solar.
+
+- Large, readable time with seconds on wrist turn
+- Sunrise and sunset times
+- Elevation profile for the last 4 hours and current altitude
+- Body Battery, stress, calories and floors climbed
+- Heart rate, solar intensity and notifications
+- Arcs for battery and step goal progress
+- Steps
+- Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and arc
+
+Sunrise/sunset need a recent location (GPS or phone weather).
+The elevation profile appears once the watch has altitude history.
+
+Created by Ivo Barbosa.
+Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Fonts: Roboto and Anton (SIL Open Font License).
+
+NOTAS DE VERSAO
+1.1.0 - Personalizacao: letra da hora (LCD, Garmin, Condensada, Italico), cores e dados.
+1.0.0 - Primeira versao.

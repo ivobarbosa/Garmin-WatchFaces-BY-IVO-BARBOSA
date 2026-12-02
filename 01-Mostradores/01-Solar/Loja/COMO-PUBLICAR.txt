@@ -1,0 +1,29 @@
+Publicar o Solar na loja Connect IQ
+
+1. EXPORTAR
+   VS Code com 01-Mostradores\01-Solar\Projeto aberto > Ctrl+Shift+P > "Monkey C: Export Project"
+   Guardar o ficheiro .iq nesta pasta (01-Mostradores\01-Solar\Loja).
+
+2. ENVIAR
+   https://apps.garmin.com/developer > entrar com a conta Garmin > "Upload an App"
+   - Ficheiro: o .iq do passo 1
+   - Versao: 1.0.0
+   - Marcar "Beta App" para ficar so para ti (sem revisao, disponivel logo).
+     Deixar desmarcado so se quiseres publicar para todos (passa por revisao da Garmin).
+
+   INSTALAR A VERSAO BETA NO RELOGIO (sem cabo)
+   - No browser do telemovel, abrir https://apps.garmin.com/developer/dashboard
+   - Escolher o Solar > botao "Download" > confirmar o relogio.
+   - (A beta nao aparece na pesquisa da app Connect IQ; instala-se a partir do painel.)
+
+   MAIS TARDE, PARA PUBLICAR PARA TODOS
+   - Uma app beta nunca passa a publica. E preciso mudar o "id" no manifest.xml
+     (pede-me um novo), exportar de novo e enviar sem marcar "Beta App".
+   - Gratis (para cobrar e preciso a verificacao de "trader" da UE).
+
+3. FICHA DA LOJA
+   - Nome, descricao e notas de versao: descricao_loja.txt (so texto simples, sem emojis)
+   - Icone: icone_500.png
+   - Capturas: captura.png (ou tirar mais no simulador: File > Save Screenshot)
+
+Nao usar "Garmin" nem "fenix" no nome da app.
