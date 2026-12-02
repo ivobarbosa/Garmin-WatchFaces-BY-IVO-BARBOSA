@@ -1,0 +1,10 @@
+# Aurora settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+Aurora
+LetraHora|Letra da hora|font|3
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|2
+CorDestaque|Cor de destaque (anel, data, segundos)|color|2
+Dado1|Linha 1|data|0
+Dado2|Linha 2|data|1
+Dado3|Linha 3|data|6
+Anel|Anel de marcas|arc|1

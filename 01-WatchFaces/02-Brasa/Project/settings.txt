@@ -1,0 +1,10 @@
+# Brasa settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+Brasa
+LetraHora|Letra da hora|font|1
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|1
+CorDestaque|Cor de destaque (dia e segundos)|color|1
+Dado1|Dado à esquerda|data|5
+Dado2|Dado ao centro|data|1
+Dado3|Dado à direita|data|0
+Anel|Anel de marcas|arc|1

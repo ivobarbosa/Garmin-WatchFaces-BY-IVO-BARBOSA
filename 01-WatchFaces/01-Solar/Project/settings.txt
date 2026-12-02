@@ -1,0 +1,12 @@
+# Solar Face settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+Solar Face
+LetraHora|Letra da hora|font|1
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|0
+CorDestaque|Cor de destaque (data)|color|1
+Topo|Dado do topo|data|11
+Esquerda|Dado à esquerda|data|1
+Direita|Dado à direita|data|2
+Baixo|Dado em baixo|data|0
+ArcoEsq|Arco esquerdo|arc|0
+ArcoDir|Arco direito|arc|1

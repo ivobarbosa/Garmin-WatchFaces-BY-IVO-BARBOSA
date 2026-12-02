@@ -1,0 +1,35 @@
+APP NAME
+Brasa
+
+CATEGORY
+Watch Face
+
+DESCRIPTION (PT)
+Mostrador em tons quentes com anel de marcas que acende com os passos.
+
+- Anel de 60 marcas do amarelo ao vermelho (progresso de passos)
+- Dias da semana com o dia atual em destaque
+- Hora com minutos a laranja e segundos com o pulso levantado
+- Altitude, VO2 max e passos
+- Bateria e intensidade solar
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e dos arcos
+
+Criado por Ivo Barbosa.
+Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+
+DESCRIPTION (EN)
+Warm-toned face with a tick ring that lights up with your steps.
+
+- 60-tick ring from yellow to red (step progress)
+- Weekday strip
+- Time with orange minutes, seconds on wrist turn
+- Altitude, VO2 max and steps
+- Battery and solar intensity
+- Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and arc
+
+Created by Ivo Barbosa.
+Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+
+RELEASE NOTES
+1.1.0 - Customisation: time font (LCD, Garmin, Condensed, Italic), colours and data fields.
+1.0.0 - First version.

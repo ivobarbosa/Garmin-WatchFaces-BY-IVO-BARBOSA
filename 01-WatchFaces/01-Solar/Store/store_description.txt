@@ -1,0 +1,35 @@
+APP NAME
+Solar
+
+CATEGORY
+Watch Face
+
+DESCRIPTION (PT)
+Mostrador digital simples e legivel, com destaque para a energia solar.
+
+- Hora grande e data
+- Intensidade solar
+- Frequencia cardiaca e Body Battery
+- Passos com arco de progresso
+- Bateria com arco colorido
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e dos arcos
+
+Criado por Ivo Barbosa.
+Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+
+DESCRIPTION (EN)
+A clean, readable digital face highlighting solar charging.
+
+- Large time and date
+- Solar intensity
+- Heart rate and Body Battery
+- Steps with progress arc
+- Battery arc
+- Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and arc
+
+Created by Ivo Barbosa.
+Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+
+RELEASE NOTES
+1.1.0 - Customisation: time font (LCD, Garmin, Condensed, Italic), colours and data fields.
+1.0.0 - First version.

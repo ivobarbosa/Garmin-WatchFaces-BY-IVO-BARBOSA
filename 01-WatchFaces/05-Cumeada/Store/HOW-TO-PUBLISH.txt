@@ -1,0 +1,24 @@
+Publishing Cumeada on the Connect IQ Store
+
+1. EXPORT the .iq package
+   In this watch face Project folder:
+     monkeyc -e -f monkey.jungle -o Cumeada.iq -y ..\..\..\02-Tools\developer_key -r -w
+   (or VS Code with 01-WatchFaces\05-Cumeada\Project open > Ctrl+Shift+P > "Monkey C: Export Project")
+   Save the .iq file in this folder (01-WatchFaces\05-Cumeada\Store).
+
+2. UPLOAD
+   https://apps-developer.garmin.com/en-US/developer/dashboard > sign in with the Garmin account > "Upload an App"
+   - File: the .iq from step 1
+   - Version: see the release notes in store_description.txt
+   - Leave "Beta App" unticked to publish for everyone (Garmin reviews the app first).
+     A beta app is only visible to your account and can never become public
+     (publishing it later needs a new "id" in manifest.xml).
+   - Free. Charging for an app requires the EU "trader" verification (DSA).
+
+3. STORE LISTING
+   - Name, description and release notes: store_description.txt (plain text only, no emojis)
+   - Icon: icon_500.png
+   - Screenshots: screenshot.png and ..\Design\simulator.png
+     (more can be taken in the simulator: File > Save Screenshot)
+
+Do not use "Garmin" or "fenix" in the app name.

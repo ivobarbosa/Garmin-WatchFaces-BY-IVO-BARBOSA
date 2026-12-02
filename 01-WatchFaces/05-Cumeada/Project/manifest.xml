@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Cumeada – watch face by Ivo Barbosa -->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="d76a7a635c42424381c745be04a71cf1" type="watchface" name="@Strings.AppName" entry="CumeadaApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.3.0">
+        <iq:products>
+            <iq:product id="fenix7pro"/>
+            <iq:product id="fenix7pronowifi"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="SensorHistory"/>
+            
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>por</iq:language>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

@@ -1,18 +1,18 @@
-# Chave de programador - NUNCA publicar
-02-Ferramentas/developer_key
+# Developer key - NEVER publish
+02-Tools/developer_key
 *.der
 *.pem
 
-# Instalador do SDK Manager (descarregar do site da Garmin)
-02-Ferramentas/connectiq-sdk-manager-windows/
-02-Ferramentas/connectiq-sdk-manager-windows*.zip
+# SDK Manager installer (download it from the Garmin website)
+02-Tools/connectiq-sdk-manager-windows/
+02-Tools/connectiq-sdk-manager-windows*.zip
 
-# Restos temporários e compilações intermédias
+# Temporary leftovers and intermediate build files
 _to_delete/
 **/bin/
 *.iq
-**/Projeto/gen/
+**/Project/gen/
 __pycache__/
 
-# Notas internas (só no PC)
+# Internal notes (local only)
 HANDOFF.md

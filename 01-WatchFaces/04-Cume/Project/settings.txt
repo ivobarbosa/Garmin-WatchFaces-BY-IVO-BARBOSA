@@ -1,0 +1,14 @@
+# Cume settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+Cume
+LetraHora|Letra da hora|font|2
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|1
+CorDestaque|Cor de destaque (linha, segundos)|color|2
+Dado1|Coluna 1|data|2
+Dado2|Coluna 2|data|4
+Dado3|Coluna 3|data|3
+Dado4|Coluna 4|data|7
+BaixoEsq|Em baixo à esquerda|data|5
+BaixoDir|Em baixo à direita|data|0
+ArcoEsq|Arco esquerdo|arc|0
+ArcoDir|Arco direito|arc|1
