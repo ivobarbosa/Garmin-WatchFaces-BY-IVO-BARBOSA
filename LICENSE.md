@@ -1,27 +1,22 @@
-# Licença
+# License
 
 Copyright (c) 2026 Ivo Barbosa
 
-Este trabalho (código-fonte, imagens, designs e textos deste repositório) está licenciado sob a
-**Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)**.
+This work (source code, images, designs and texts in this repository) is licensed under the
+**Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)**.
 
-- Texto legal: https://creativecommons.org/licenses/by-nc/4.0/legalcode.pt
-- Resumo: https://creativecommons.org/licenses/by-nc/4.0/deed.pt
+- Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Summary: https://creativecommons.org/licenses/by-nc/4.0/
 
-Em resumo, podes copiar, alterar e partilhar, desde que:
-- **Atribuição** – indiques o autor (Ivo Barbosa), um link para esta licença e se fizeste alterações;
-- **NãoComercial** – não uses o trabalho para fins comerciais (por exemplo, vender estes mostradores
-  ou versões alteradas deles na loja Connect IQ ou noutro sítio).
+In short, you may copy, modify and share this work, provided that:
+- **Attribution** – you credit the author (Ivo Barbosa), link to this license and indicate if changes were made;
+- **NonCommercial** – you do not use the work for commercial purposes (for example, selling these watch
+  faces or modified versions of them on the Connect IQ Store or anywhere else).
 
-Para uso comercial, contacta o autor.
+For commercial use, contact the author.
 
-## Exceções
-- **Tipos de letra** Roboto e Anton (usados nas imagens e nas letras da hora): SIL Open Font License 1.1 –
+## Exceptions
+- **Fonts** Roboto and Anton (used in the images and time digits): SIL Open Font License 1.1 –
   https://openfontlicense.org
-- **Marcas**: Garmin, fēnix e Connect IQ são marcas da Garmin Ltd. ou das suas subsidiárias.
-  Este projeto não é afiliado nem aprovado pela Garmin.
-
----
-
-This work is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License.
-To view a copy of this license, visit https://creativecommons.org/licenses/by-nc/4.0/
+- **Trademarks**: Garmin, fēnix and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries.
+  This project is not affiliated with or endorsed by Garmin.

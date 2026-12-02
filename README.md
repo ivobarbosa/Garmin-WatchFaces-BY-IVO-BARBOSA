@@ -1,51 +1,54 @@
-# Mostradores Connect IQ para relógios Garmin
+# Connect IQ watch faces for Garmin watches
 
-Mostradores (watch faces) originais escritos em **Monkey C** com o Connect IQ SDK.
-Relógios suportados de momento: **fēnix 7 Pro** (Solar/Sapphire, com e sem Wi-Fi – 47 mm, 260×260 MIP).
-Outros modelos poderão ser acrescentados. Todos são personalizáveis no relógio e na app Connect IQ:
-letra da hora (Segmentos LCD, Garmin, Condensada, Itálico), cores das horas, dos minutos e de destaque,
-e o dado mostrado em cada posição, arco ou anel.
+**English** · [Português](README.pt.md)
+
+Original watch faces written in **Monkey C** with the Connect IQ SDK.
+Currently supported: **fēnix 7 Pro** (Solar/Sapphire, with and without Wi-Fi – 47 mm, 260×260 MIP).
+More models may be added later. Every face can be customised on the watch and in the Connect IQ app:
+time font (LCD segments, Garmin, Condensed, Italic), colours for hours, minutes and accent,
+and the data shown in each field, arc or ring.
 
 | Solar | Brasa | Aurora | Cume | Cumeada |
 |:-:|:-:|:-:|:-:|:-:|
 | ![Solar](01-Mostradores/01-Solar/Design/simulador.png) | ![Brasa](01-Mostradores/02-Brasa/Design/simulador.png) | ![Aurora](01-Mostradores/03-Aurora/Design/simulador.png) | ![Cume](01-Mostradores/04-Cume/Design/simulador.png) | ![Cumeada](01-Mostradores/05-Cumeada/Design/simulador.png) |
-| simples, foco solar | tons quentes, anel de marcas | horas empilhadas + barras | outdoor, perfil de elevação | LCD + grelha de dados |
+| simple, solar focus | warm tones, tick ring | stacked time + bars | outdoor, elevation profile | LCD + data grid |
 
-Capturas do simulador do Connect IQ com as opções por omissão.
+Connect IQ simulator screenshots with the default settings.
 
-## Organização
+## Layout
+Folder and file names are in Portuguese (*Mostradores* = watch faces, *Ferramentas* = tools).
 ```
-01-Mostradores\<NN-Nome>\
-    Projeto\   código-fonte (abrir no VS Code com a extensão Monkey C)
-    Release\   <Nome>.prg pronto a instalar
-    Design\    proposta e captura
-    Loja\      textos e imagens para a loja Connect IQ
+01-Mostradores\<NN-Name>\
+    Projeto\   source code (open in VS Code with the Monkey C extension)
+    Release\   <Name>.prg ready to install
+    Design\    design proposal and screenshot
+    Loja\      Connect IQ store texts and images
 02-Ferramentas\
-    compilar-todos.ps1   compila todos (fenix7pro e fenix7pronowifi), mostra erros e avisos
-    gerar-release.ps1    release de um mostrador
-    comum\               código comum da personalização e geradores (letras da hora, definições)
-Compilar todos.bat / Gerar releases (todos).bat   atalhos de duplo clique
+    compilar-todos.ps1   builds all faces (fenix7pro and fenix7pronowifi), shows errors and warnings
+    gerar-release.ps1    builds the release of one face
+    comum\               shared customisation code and generators (time fonts, settings)
+Compilar todos.bat / Gerar releases (todos).bat   double-click shortcuts
 ```
 
-## Compilar
-Requisitos: Java JDK, Connect IQ SDK Manager (SDK ativo + dispositivos fēnix 7 Pro) e uma chave de
-programador própria em `02-Ferramentas\developer_key` (não incluída no repositório).
+## Build
+Requirements: Java JDK, Connect IQ SDK Manager (an active SDK + the fēnix 7 Pro devices) and your own
+developer key at `02-Ferramentas\developer_key` (not included in the repository).
 
-- Duplo clique em `Compilar todos.bat` (verificar) ou `Gerar releases (todos).bat` (atualizar `Release\`).
-- Ou: `powershell -ExecutionPolicy Bypass -File 02-Ferramentas\compilar-todos.ps1 [-Release] [-Mostradores Cume]`
+- Double-click `Compilar todos.bat` (check) or `Gerar releases (todos).bat` (update `Release\`).
+- Or: `powershell -ExecutionPolicy Bypass -File 02-Ferramentas\compilar-todos.ps1 [-Release] [-Mostradores Cume]`
 
-Detalhes em [COMO-COMPILAR.md](COMO-COMPILAR.md).
+Step-by-step guide (Portuguese): [COMO-COMPILAR.md](COMO-COMPILAR.md).
 
-## Instalar
-Ligar o relógio por USB e copiar o `.prg` de `Release\` para `GARMIN\APPS\`.
-No relógio: manter UP/MENU → Mostrador → escolher. Para personalizar: … → Personalizar.
+## Install
+Connect the watch over USB and copy the `.prg` from `Release\` to `GARMIN\APPS\`.
+On the watch: hold UP/MENU → Watch Face → pick the face. To customise it: … → Customize.
 
-## Autor
-Ivo Barbosa · Gostas dos mostradores? [Oferece-me um café](https://ko-fi.com/ivobarbosa) ☕
+## Author
+Ivo Barbosa · Enjoy these faces? [Buy me a coffee](https://ko-fi.com/ivobarbosa) ☕
 
-## Licença
-[CC BY-NC 4.0](LICENSE.md): uso, alteração e partilha livres com atribuição, **sem fins comerciais**
-(não é permitido vender estes mostradores nem versões alteradas). Para uso comercial, contactar o autor.
+## License
+[CC BY-NC 4.0](LICENSE.md): free to use, modify and share with attribution, **non-commercial only**
+(selling these faces or modified versions is not allowed). For commercial use, contact the author.
 
-Tipos de letra usados nas imagens e letras da hora: Roboto e Anton (SIL Open Font License 1.1).
-Garmin, fēnix e Connect IQ são marcas da Garmin Ltd.; este projeto não é afiliado à Garmin.
+Fonts used in the images and time digits: Roboto and Anton (SIL Open Font License 1.1).
+Garmin, fēnix and Connect IQ are trademarks of Garmin Ltd.; this project is not affiliated with Garmin.
