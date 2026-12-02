@@ -1,0 +1,28 @@
+/* Estilo dos manuais (impressão A4 via Chrome headless) – Autor: Ivo Barbosa */
+@page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 2mm; color: #111; }
+h2 { font-size: 14pt; margin: 7mm 0 2.5mm; padding-bottom: 1.2mm; border-bottom: 2px solid #ff8a00; color: #111; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; }
+.sub { color: #555; font-size: 11pt; margin-bottom: 5mm; }
+.faces { display: flex; justify-content: space-between; gap: 3mm; margin: 4mm 0 2mm; }
+.faces figure { margin: 0; text-align: center; width: 19%; }
+.faces img { width: 100%; border-radius: 50%; background: #000; }
+.faces figcaption { font-weight: 600; font-size: 9.5pt; margin-top: 1mm; }
+ol, ul { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1.4mm; }
+.box { border: 1px solid #d9d9de; border-left: 4px solid #ff8a00; background: #fafafa; padding: 2.5mm 3.5mm; margin: 3mm 0; break-inside: avoid; }
+.box.info { border-left-color: #0a84ff; }
+.box.warn { border-left-color: #ff3b30; }
+code, .path { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f0f0f3; padding: 0.3mm 1.2mm; border-radius: 1mm; }
+.key { display: inline-block; font-weight: 700; font-size: 9pt; border: 1px solid #999; border-bottom-width: 2px; border-radius: 1.2mm; padding: 0 1.5mm; background: #fff; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 9.5pt; break-inside: avoid; }
+th, td { border: 1px solid #d9d9de; padding: 1.4mm 2mm; text-align: left; vertical-align: top; }
+th { background: #f3f3f5; }
+.buttons { display: flex; gap: 6mm; align-items: center; break-inside: avoid; }
+.buttons svg { flex: 0 0 60mm; }
+.footer { margin-top: 8mm; padding-top: 2mm; border-top: 1px solid #ddd; color: #666; font-size: 8.5pt; }
+a { color: #0a64c8; text-decoration: none; }
+.pb { break-before: page; }

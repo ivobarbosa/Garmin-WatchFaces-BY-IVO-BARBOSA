@@ -25,7 +25,9 @@ Capturas do simulador do Connect IQ com as opções por omissão.
 02-Ferramentas\
     compilar-todos.ps1   compila todos (fenix7pro e fenix7pronowifi), mostra erros e avisos
     gerar-release.ps1    release de um mostrador
+    gerar-manuais.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuais\fonte
     comum\               código comum da personalização e geradores (letras da hora, definições)
+03-Manuais\            manuais de instalação (PDF, EN e PT) e as fontes HTML
 Compilar todos.bat / Gerar releases (todos).bat   atalhos de duplo clique
 ```
 
@@ -39,7 +41,9 @@ programador própria em `02-Ferramentas\developer_key` (não incluída no reposi
 Detalhes em [COMO-COMPILAR.md](COMO-COMPILAR.md).
 
 ## Instalar
-Ligar o relógio por USB e copiar o `.prg` de `Release\` para `GARMIN\APPS\`.
+📄 **Manual de instalação (PDF):** [Português](03-Manuais/Manual-Instalacao-PT.pdf) · [English](03-Manuais/Installation-Guide-EN.pdf)
+
+Em resumo: ligar o relógio por USB e copiar o `.prg` de `Release\` para `GARMIN\APPS\`.
 No relógio: manter UP/MENU → Mostrador → escolher. Para personalizar: … → Personalizar.
 
 ## Autor

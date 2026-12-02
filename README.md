@@ -26,7 +26,9 @@ Folder and file names are in Portuguese (*Mostradores* = watch faces, *Ferrament
 02-Ferramentas\
     compilar-todos.ps1   builds all faces (fenix7pro and fenix7pronowifi), shows errors and warnings
     gerar-release.ps1    builds the release of one face
+    gerar-manuais.ps1    builds the installation guides (PDF) from 03-Manuais\fonte
     comum\               shared customisation code and generators (time fonts, settings)
+03-Manuais\            installation guides (PDF, EN and PT) and their HTML sources
 Compilar todos.bat / Gerar releases (todos).bat   double-click shortcuts
 ```
 
@@ -40,7 +42,9 @@ developer key at `02-Ferramentas\developer_key` (not included in the repository)
 Step-by-step guide (Portuguese): [COMO-COMPILAR.md](COMO-COMPILAR.md).
 
 ## Install
-Connect the watch over USB and copy the `.prg` from `Release\` to `GARMIN\APPS\`.
+📄 **Installation guide (PDF):** [English](03-Manuais/Installation-Guide-EN.pdf) · [Português](03-Manuais/Manual-Instalacao-PT.pdf)
+
+In short: connect the watch over USB and copy the `.prg` from `Release\` to `GARMIN\APPS\`.
 On the watch: hold UP/MENU → Watch Face → pick the face. To customise it: … → Customize.
 
 ## Author
