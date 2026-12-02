@@ -39,7 +39,7 @@ programador própria em `02-Tools\developer_key` (não incluída no repositório
 - Duplo clique em `Build all.bat` (verificar) ou `Build releases (all).bat` (atualizar `Release\`).
 - Ou: `powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume]`
 
-Detalhes (em inglês): [BUILDING.md](BUILDING.md).
+Detalhes (em inglês): [03-Manuals/BUILDING.md](03-Manuals/BUILDING.md).
 
 ## Instalar
 📄 **Manual de instalação (PDF):** [Português](03-Manuals/Installation-Guide-PT.pdf) · [English](03-Manuals/Installation-Guide-EN.pdf)

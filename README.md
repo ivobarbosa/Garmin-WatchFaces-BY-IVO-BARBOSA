@@ -39,7 +39,7 @@ developer key at `02-Tools\developer_key` (not included in the repository).
 - Double-click `Build all.bat` (check) or `Build releases (all).bat` (update `Release\`).
 - Or: `powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume]`
 
-Step-by-step guide: [BUILDING.md](BUILDING.md).
+Step-by-step guide: [03-Manuals/BUILDING.md](03-Manuals/BUILDING.md).
 
 ## Install
 📄 **Installation guide (PDF):** [English](03-Manuals/Installation-Guide-EN.pdf) · [Português](03-Manuals/Installation-Guide-PT.pdf)

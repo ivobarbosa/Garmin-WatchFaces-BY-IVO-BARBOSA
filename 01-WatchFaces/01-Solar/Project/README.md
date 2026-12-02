@@ -23,5 +23,5 @@ bottom and on each arc.
 - `source/SolarFaceView.mc` – drawing
 
 ## Build and install
-See [BUILDING.md](../../../BUILDING.md) and the installation guide in `03-Manuals`.
+See [BUILDING.md](../../../03-Manuals/BUILDING.md) and the installation guide in `03-Manuals`.
 Quick: double-click `..\Build release.bat` → copy `..\Release\Solar.prg` to `GARMIN\Apps` on the watch.

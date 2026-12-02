@@ -27,5 +27,5 @@ The same settings appear in the Connect IQ phone app when installed from the sto
 - `resources/` – background and time fonts (`gen.py`), settings and strings (`gen_settings.py`)
 
 ## Build and install
-See [BUILDING.md](../../../BUILDING.md) and the installation guide in `03-Manuals`.
+See [BUILDING.md](../../../03-Manuals/BUILDING.md) and the installation guide in `03-Manuals`.
 Quick: double-click `..\Build release.bat` → copy `..\Release\Cumeada.prg` to `GARMIN\Apps` on the watch.

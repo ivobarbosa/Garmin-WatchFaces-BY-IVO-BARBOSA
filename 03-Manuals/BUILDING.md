@@ -40,7 +40,7 @@ The script is `02-Tools\build-release.ps1`; the shortcut is `Project\.vscode\tas
 `Ctrl+Shift+P` → **Monkey C: Run** → `fenix7pro`.
 
 ## Install on the watch
-See the installation guide: [03-Manuals/Installation-Guide-EN.pdf](03-Manuals/Installation-Guide-EN.pdf).
+See the installation guide: [Installation-Guide-EN.pdf](Installation-Guide-EN.pdf).
 In short: connect the watch over USB, copy the `.prg` to `GARMIN\Apps`, disconnect, then hold **UP·MENU** →
 **Watch Face** → pick the watch face.
 
