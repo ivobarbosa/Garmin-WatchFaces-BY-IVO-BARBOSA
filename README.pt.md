@@ -28,14 +28,14 @@ Capturas do simulador do Connect IQ com as opções por omissão.
     gerar-manuais.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuais\fonte
     comum\               código comum da personalização e geradores (letras da hora, definições)
 03-Manuais\            manuais de instalação (PDF, EN e PT) e as fontes HTML
-Compilar todos.bat / Gerar releases (todos).bat   atalhos de duplo clique
+Build all.bat / Build releases (all).bat   atalhos de duplo clique
 ```
 
 ## Compilar
 Requisitos: Java JDK, Connect IQ SDK Manager (SDK ativo + dispositivos fēnix 7 Pro) e uma chave de
 programador própria em `02-Ferramentas\developer_key` (não incluída no repositório).
 
-- Duplo clique em `Compilar todos.bat` (verificar) ou `Gerar releases (todos).bat` (atualizar `Release\`).
+- Duplo clique em `Build all.bat` (verificar) ou `Build releases (all).bat` (atualizar `Release\`).
 - Ou: `powershell -ExecutionPolicy Bypass -File 02-Ferramentas\compilar-todos.ps1 [-Release] [-Mostradores Cume]`
 
 Detalhes em [COMO-COMPILAR.md](COMO-COMPILAR.md).

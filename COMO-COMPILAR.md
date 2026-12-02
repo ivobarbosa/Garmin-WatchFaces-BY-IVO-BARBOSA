@@ -8,9 +8,9 @@
 
 ## Compilar todos de uma vez (recomendado)
 Na raiz da pasta `Garmin\`:
-- **`Compilar todos.bat`** (duplo clique) – compila os 5 mostradores para `fenix7pro` e `fenix7pronowifi`
+- **`Build all.bat`** (duplo clique) – compila os 5 mostradores para `fenix7pro` e `fenix7pronowifi`
   e mostra, por mostrador e relógio, **OK/FALHOU** e o número de **avisos** e **erros** (objetivo: 0 avisos).
-- **`Gerar releases (todos).bat`** – o mesmo e atualiza `Release\<Nome>.prg` de cada mostrador.
+- **`Build releases (all).bat`** – o mesmo e atualiza `Release\<Nome>.prg` de cada mostrador.
 
 Pela linha de comandos (opções):
 ```

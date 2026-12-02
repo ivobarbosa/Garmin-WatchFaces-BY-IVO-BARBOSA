@@ -29,14 +29,14 @@ Folder and file names are in Portuguese (*Mostradores* = watch faces, *Ferrament
     gerar-manuais.ps1    builds the installation guides (PDF) from 03-Manuais\fonte
     comum\               shared customisation code and generators (time fonts, settings)
 03-Manuais\            installation guides (PDF, EN and PT) and their HTML sources
-Compilar todos.bat / Gerar releases (todos).bat   double-click shortcuts
+Build all.bat / Build releases (all).bat   double-click shortcuts
 ```
 
 ## Build
 Requirements: Java JDK, Connect IQ SDK Manager (an active SDK + the fēnix 7 Pro devices) and your own
 developer key at `02-Ferramentas\developer_key` (not included in the repository).
 
-- Double-click `Compilar todos.bat` (check) or `Gerar releases (todos).bat` (update `Release\`).
+- Double-click `Build all.bat` (check) or `Build releases (all).bat` (update `Release\`).
 - Or: `powershell -ExecutionPolicy Bypass -File 02-Ferramentas\compilar-todos.ps1 [-Release] [-Mostradores Cume]`
 
 Step-by-step guide (Portuguese): [COMO-COMPILAR.md](COMO-COMPILAR.md).

@@ -11,8 +11,8 @@ Garmin - organizacao da pasta
 02-Ferramentas\   Connect IQ SDK Manager e developer_key (chave de programador - NAO apagar nem partilhar).
 _to_delete\       Restos temporarios - pode ser apagada.
 
-Compilar todos.bat          duplo clique: compila os 5 mostradores e mostra erros/avisos.
-Gerar releases (todos).bat  o mesmo e atualiza o .prg na Release de cada mostrador.
+Build all.bat          duplo clique: compila os 5 mostradores e mostra erros/avisos.
+Build releases (all).bat  o mesmo e atualiza o .prg na Release de cada mostrador.
 
 HANDOFF.md        Descricao do projeto, historico e passos.
 COMO-COMPILAR.md  Passo a passo para compilar o .prg no VS Code e instalar no relogio.
