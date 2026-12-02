@@ -13,3 +13,6 @@ _to_delete/
 *.iq
 **/Projeto/gen/
 __pycache__/
+
+# Notas internas (só no PC)
+HANDOFF.md
