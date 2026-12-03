@@ -1,10 +1,8 @@
-# Mostradores e apps Connect IQ para relógios Garmin
+# Mostradores Connect IQ para relógios Garmin
 
 [English](README.md) · **Português**
 
-Mostradores (watch faces) originais (e, mais tarde, apps) escritos em **Monkey C** com o Connect IQ SDK.
-Os mostradores estão em [Watches](Watches); a pasta [Apps](Apps) fica pronta para apps Connect IQ.
-
+Mostradores (watch faces) originais escritos em **Monkey C** com o Connect IQ SDK.
 Todos se adaptam aos ecrãs redondos MIP (memory-in-pixel) dos relógios fēnix, tactix e Enduro indicados abaixo,
 e são personalizáveis no relógio e na app Connect IQ:
 letra da hora (Segmentos LCD, Garmin, Condensada, Itálico), cores das horas, dos minutos e de destaque,
@@ -12,12 +10,12 @@ e o dado mostrado em cada posição, arco ou anel.
 
 | Solar | Brasa | Aurora | Cume | Cumeada |
 |:-:|:-:|:-:|:-:|:-:|
-| ![Solar](Watches/01-WatchFaces/01-Solar/Design/simulator.png) | ![Brasa](Watches/01-WatchFaces/02-Brasa/Design/simulator.png) | ![Aurora](Watches/01-WatchFaces/03-Aurora/Design/simulator.png) | ![Cume](Watches/01-WatchFaces/04-Cume/Design/simulator.png) | ![Cumeada](Watches/01-WatchFaces/05-Cumeada/Design/simulator.png) |
+| ![Solar](01-WatchFaces/01-Solar/Design/simulator.png) | ![Brasa](01-WatchFaces/02-Brasa/Design/simulator.png) | ![Aurora](01-WatchFaces/03-Aurora/Design/simulator.png) | ![Cume](01-WatchFaces/04-Cume/Design/simulator.png) | ![Cumeada](01-WatchFaces/05-Cumeada/Design/simulator.png) |
 | simples, foco solar | tons quentes, anel de marcas | horas empilhadas + barras | outdoor, perfil de elevação | LCD + grelha de dados |
 
 | Meridiano | Farol | Horizonte | Serra |
 |:-:|:-:|:-:|:-:|
-| ![Meridiano](Watches/01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](Watches/01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](Watches/01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](Watches/01-WatchFaces/09-Serra/Design/simulator.png) |
+| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) |
 | anel de 24 h dia/noite | hora forte em duas cores | disco azul, anel cardíaco | bandas laterais, escala de 24 h |
 
 Capturas do simulador do Connect IQ com as opções por omissão.
@@ -44,36 +42,34 @@ marcas no ecrã (burn-in), que estes mostradores não têm.
 
 ## Organização
 ```
-Watches\                 mostradores
-  01-WatchFaces\<NN-Nome>\
-      Build release.bat    duplo clique: gera Release\<dispositivo>\<Nome>.prg para todos os relógios suportados
-      Project\             código-fonte (abrir no VS Code com a extensão Monkey C)
-      Release\<dispositivo>\  <Nome>.prg pronto a instalar, uma pasta por modelo (ex.: Release\fenix7pro\)
-      Design\              proposta e captura do simulador
-      Store\               textos e imagens para a loja Connect IQ
-  02-Tools\
-      build-all.ps1        compila todos para todos os relógios suportados, mostra erros e avisos
-      build-release.ps1    release de um mostrador (todos os relógios, ou -Device a,b)
-      build-store.ps1      exporta os pacotes da loja Connect IQ (.iq) para Store\
-      upload-store.ps1     preenche o formulário de envio da loja Connect IQ e pergunta antes de cada Submit (precisa de Node.js + Chrome)
-      build-manuals.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuals\source
-      common\              código comum da personalização e geradores (letras da hora, definições)
-  03-Manuals\              BUILDING.md, manuais de instalação (PDF, EN e PT) e as fontes HTML
-  Build all.bat / Build releases (all).bat / Build store packages (all).bat    atalhos de duplo clique
-Apps\                    apps Connect IQ (vazia por agora)
+01-WatchFaces\<NN-Nome>\
+    Build release.bat    duplo clique: gera Release\<dispositivo>\<Nome>.prg para todos os relógios suportados
+    Project\             código-fonte (abrir no VS Code com a extensão Monkey C)
+    Release\<dispositivo>\  <Nome>.prg pronto a instalar, uma pasta por modelo (ex.: Release\fenix7pro\)
+    Design\              proposta e captura do simulador
+    Store\               textos e imagens para a loja Connect IQ
+02-Tools\
+    build-all.ps1        compila todos para todos os relógios suportados, mostra erros e avisos
+    build-release.ps1    release de um mostrador (todos os relógios, ou -Device a,b)
+    build-store.ps1      exporta os pacotes da loja Connect IQ (.iq) para Store\
+    upload-store.ps1     preenche o formulário de envio da loja Connect IQ e pergunta antes de cada Submit (precisa de Node.js + Chrome)
+    build-manuals.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuals\source
+    common\              código comum da personalização e geradores (letras da hora, definições)
+03-Manuals\              BUILDING.md, manuais de instalação (PDF, EN e PT) e as fontes HTML
+Build all.bat / Build releases (all).bat / Build store packages (all).bat    atalhos de duplo clique
 ```
 
 ## Compilar
 Requisitos: Java JDK, Connect IQ SDK Manager (SDK ativo + os dispositivos da tabela acima) e uma chave de
-programador própria em `Watches\02-Tools\developer_key` (não incluída no repositório).
+programador própria em `02-Tools\developer_key` (não incluída no repositório).
 
-- Em `Watches\`, duplo clique em `Build all.bat` (verificar) ou `Build releases (all).bat` (atualizar `Release\<dispositivo>\`).
-- Ou: `powershell -ExecutionPolicy Bypass -File Watches\02-Tools\build-all.ps1 [-Release] [-Faces Cume] [-Devices fenix7pro,enduro3]`
+- Duplo clique em `Build all.bat` (verificar) ou `Build releases (all).bat` (atualizar `Release\<dispositivo>\`).
+- Ou: `powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume] [-Devices fenix7pro,enduro3]`
 
-Detalhes (em inglês): [03-Manuals/BUILDING.md](Watches/03-Manuals/BUILDING.md).
+Detalhes (em inglês): [03-Manuals/BUILDING.md](03-Manuals/BUILDING.md).
 
 ## Instalar
-📄 **Manual de instalação (PDF):** [Português](Watches/03-Manuals/Installation-Guide-PT.pdf) · [English](Watches/03-Manuals/Installation-Guide-EN.pdf)
+📄 **Manual de instalação (PDF):** [Português](03-Manuals/Installation-Guide-PT.pdf) · [English](03-Manuals/Installation-Guide-EN.pdf)
 
 Em resumo: na pasta `Release\` do mostrador escolher a pasta do modelo do relógio (ver a tabela acima),
 ligar o relógio por USB e copiar o `.prg` dessa pasta para `GARMIN\APPS\`.
