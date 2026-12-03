@@ -19,3 +19,8 @@ HANDOFF.md
 
 # Texts sent in the Connect IQ Store upload forms (local only)
 01-WatchFaces/*/Textos da loja*.txt
+
+# Store upload script: npm packages and its own Chrome profile (holds the Garmin login)
+02-Tools/store-upload/node_modules/
+02-Tools/store-upload/.chrome-profile/
+02-Tools/store-upload/package-lock.json

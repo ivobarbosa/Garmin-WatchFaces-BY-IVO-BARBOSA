@@ -62,6 +62,24 @@ Double-click **`Build store packages (all).bat`** in the root (or run `02-Tools\
 It exports `01-WatchFaces\<NN-Name>\Store\<Name>.iq` (all supported devices of the manifest in one package).
 The .iq files are not committed (`*.iq` is in `.gitignore`). Publishing steps: `Store\HOW-TO-PUBLISH.txt` of each watch face.
 
+### Upload to the Connect IQ Store (semi-automatic)
+`02-Tools\upload-store.ps1` fills the store upload form for you and **asks in the console before every Submit**.
+Requirements: Node.js and Google Chrome (the first run installs `playwright-core` into `02-Tools\store-upload`).
+```
+powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Serra -DryRun          # fill only, never submit
+powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Meridiano,Farol         # new apps
+powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Cume -Update -Version 1.1.0   # new version
+```
+- It opens its own Chrome window (profile in `02-Tools\store-upload\.chrome-profile`, not committed). On the
+  first run log in to Garmin yourself in that window (and pass the Cloudflare check); the login is kept for later runs.
+- New app: `Store\<Name>.iq`, title and EN/PT descriptions from `Store\store_description.txt`, What's New from
+  `RELEASE NOTES` / `RELEASE NOTES (PT)` (the line of that version), category from `02-Tools\store-upload\faces.json`,
+  images `hero_1440x720.png` (English tab), `icon_500.png` and `screenshot.png`. After Submit it writes the store
+  app id into `faces.json`.
+- `-Update`: new version of an app already in the store (`storeAppId` in `faces.json`); it asks before
+  "Upload and publish". `-Version` defaults to the first line of `RELEASE NOTES`. `-Beta` marks a new app as beta.
+- Garmin refuses a second *new* app with the same manifest id ("The manifest app ID is already in use"): use `-Update`.
+
 ## Test in the simulator (optional)
 `Ctrl+Shift+P` → **Monkey C: Run** → pick a device (e.g. `fenix7s` for 240 px, `fenix7pro` for 260 px,
 `enduro3` for 280 px).

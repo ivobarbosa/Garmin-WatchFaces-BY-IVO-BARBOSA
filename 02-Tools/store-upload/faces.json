@@ -1,0 +1,15 @@
+{
+  "contactEmail": "ivobarbosa@users.noreply.github.com",
+  "sourceCodeUrl": "https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA",
+  "faces": {
+    "Solar":     { "category": "Digital", "storeAppId": "b65ac810-11e7-44d0-ad16-1c0503933d3b" },
+    "Brasa":     { "category": "Stylish", "storeAppId": "e4f09bc7-e25a-4179-a577-2a3f443b20a0" },
+    "Aurora":    { "category": "Stylish", "storeAppId": "42070655-ed2f-48a6-8dcc-5b5d97465695" },
+    "Cume":      { "category": "Utility", "storeAppId": "785130ad-8b11-4c58-989f-71076f97ece0" },
+    "Cumeada":   { "category": "Utility", "storeAppId": "4897075f-aea5-4cd8-aca8-a6009be28305" },
+    "Meridiano": { "category": "Utility", "storeAppId": "b09e6808-8355-4fac-9067-881d3aaa7ab3" },
+    "Farol":     { "category": "Digital", "storeAppId": "ce0fde91-6bef-481c-8ef7-96eb68499206" },
+    "Horizonte": { "category": "Stylish", "storeAppId": "d74bf015-4fcb-4913-ba0e-274bdf454403" },
+    "Serra":     { "category": "Utility", "storeAppId": "aec5a8a6-de3a-4e37-b9c5-8ef7e1a4f164" }
+  }
+}

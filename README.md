@@ -52,6 +52,7 @@ which these faces do not have.
     build-all.ps1        builds all faces for every supported watch, shows errors and warnings
     build-release.ps1    builds the release of one face (all its watches, or -Device a,b)
     build-store.ps1      exports the Connect IQ Store packages (.iq) into Store\
+    upload-store.ps1     fills the Connect IQ Store upload form, asks before each Submit (needs Node.js + Chrome)
     build-manuals.ps1    builds the installation guides (PDF) from 03-Manuals\source
     common\              shared customisation code and generators (time fonts, settings)
 03-Manuals\              BUILDING.md, installation guides (PDF, EN and PT) and their HTML sources

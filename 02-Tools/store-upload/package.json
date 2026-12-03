@@ -1,0 +1,10 @@
+{
+  "name": "garmin-store-upload",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fills the Connect IQ Store upload form for a watch face (asks before submitting). Author: Ivo Barbosa",
+  "main": "upload-store.js",
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

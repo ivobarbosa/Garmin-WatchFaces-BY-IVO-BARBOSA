@@ -1,0 +1,338 @@
+// Connect IQ Store upload helper. Author: Ivo Barbosa
+//
+// Opens Chrome (own profile, so the Garmin login is kept between runs), fills the upload form of each
+// watch face from its Store\ folder and ASKS IN THE CONSOLE before every Submit / publish.
+//
+//   node upload-store.js --faces Serra[,Farol] [--version 1.1.0] [--update] [--beta] [--dry-run]
+//
+//   (default)   new app: Store\<Name>.iq, texts from Store\store_description.txt, images from Store\
+//   --update    new version of an app that is already in the store (storeAppId in faces.json)
+//   --version   version to send; default = first line of RELEASE NOTES in store_description.txt
+//   --beta      mark as beta app (new apps only)
+//   --dry-run   fill everything, never submit
+//
+// The password is never handled here: when Garmin asks for a login, log in yourself in the Chrome window.
+
+const fs = require('fs');
+const path = require('path');
+const readline = require('readline/promises');
+const { chromium } = require('playwright-core');
+
+const BASE = 'https://apps-developer.garmin.com';
+const ROOT = path.resolve(__dirname, '..', '..');
+const FACES_DIR = path.join(ROOT, '01-WatchFaces');
+const CONFIG_FILE = path.join(__dirname, 'faces.json');
+const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
+
+// ---------- arguments ----------
+function parseArgs(argv) {
+  const a = { faces: [], update: false, beta: false, dryRun: false, version: null };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i].toLowerCase();
+    if (k === '--faces' || k === '-faces') a.faces = (argv[++i] || '').split(',').map(s => s.trim()).filter(Boolean);
+    else if (k === '--version' || k === '-version') a.version = argv[++i];
+    else if (k === '--update' || k === '-update') a.update = true;
+    else if (k === '--beta' || k === '-beta') a.beta = true;
+    else if (k === '--dry-run' || k === '-dryrun') a.dryRun = true;
+    else throw new Error(`Argumento desconhecido: ${argv[i]}`);
+  }
+  if (!a.faces.length) throw new Error('Indica os mostradores: --faces Serra,Farol');
+  return a;
+}
+
+// ---------- local data ----------
+function faceDir(name) {
+  const d = fs.readdirSync(FACES_DIR).find(n => n.replace(/^\d+-/, '') === name);
+  if (!d) throw new Error(`Não encontrei a pasta do mostrador "${name}" em ${FACES_DIR}`);
+  return path.join(FACES_DIR, d);
+}
+
+const HEADERS = ['APP NAME', 'CATEGORY', 'DESCRIPTION (PT)', 'DESCRIPTION (EN)', 'RELEASE NOTES', 'RELEASE NOTES (PT)'];
+function parseStoreText(file) {
+  const lines = fs.readFileSync(file, 'utf8').replace(/^﻿/, '').split(/\r?\n/);
+  const sec = {}; let cur = null;
+  for (const l of lines) {
+    if (HEADERS.includes(l.trim())) { cur = l.trim(); sec[cur] = []; continue; }
+    if (cur) sec[cur].push(l);
+  }
+  const get = h => (sec[h] || []).join('\n').trim();
+  return { name: get('APP NAME'), pt: get('DESCRIPTION (PT)'), en: get('DESCRIPTION (EN)'),
+           notesEn: get('RELEASE NOTES'), notesPt: get('RELEASE NOTES (PT)') };
+}
+
+function noteFor(notes, version) {
+  return notes.split('\n').map(s => s.trim()).find(s => s.startsWith(version + ' ')) || '';
+}
+
+function manifestId(dir) {
+  const m = fs.readFileSync(path.join(dir, 'Project', 'manifest.xml'), 'utf8').match(/<iq:application[^>]*\sid="([0-9a-f]+)"/i);
+  return m ? m[1] : null;
+}
+
+function loadFace(name, args, config) {
+  const dir = faceDir(name);
+  const store = path.join(dir, 'Store');
+  const t = parseStoreText(path.join(store, 'store_description.txt'));
+  const version = args.version || (t.notesEn.match(/^(\d+\.\d+\.\d+)/) || [])[1];
+  if (!version) throw new Error(`${name}: sem versão (usa --version ou RELEASE NOTES)`);
+  const whatsNewEn = noteFor(t.notesEn, version);
+  const whatsNewPt = noteFor(t.notesPt, version) || whatsNewEn;
+  if (!whatsNewEn && !args.dryRun) throw new Error(`${name}: a versão ${version} não tem linha em RELEASE NOTES`);
+  const cfg = (config.faces || {})[name] || {};
+  const files = { iq: path.join(store, `${name}.iq`), hero: path.join(store, 'hero_1440x720.png'),
+                  cover: path.join(store, 'icon_500.png'), screen: path.join(store, 'screenshot.png') };
+  for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
+  if (!t.en || !t.pt) throw new Error(`${name}: falta DESCRIPTION (EN) ou (PT) em store_description.txt`);
+  if (t.en.length > 4000 || t.pt.length > 4000) throw new Error(`${name}: descrição com mais de 4000 caracteres`);
+  if (!args.update && !cfg.category) throw new Error(`${name}: falta "category" em faces.json`);
+  if (args.update && !cfg.storeAppId) throw new Error(`${name}: falta "storeAppId" em faces.json`);
+  if (!args.update && cfg.storeAppId && !args.dryRun)
+    throw new Error(`${name}: já está na loja (${cfg.storeAppId}); para uma versão nova usa --update`);
+  return { name, dir, version, whatsNewEn, whatsNewPt, title: t.name || name, en: t.en, pt: t.pt,
+           category: cfg.category, storeAppId: cfg.storeAppId, appId: manifestId(dir), files };
+}
+
+// ---------- browser helpers ----------
+const CDP_PORT = 9333;
+function chromePath() {
+  const c = [process.env.CHROME_PATH,
+    path.join(process.env['ProgramFiles'] || 'C:\\Program Files', 'Google\\Chrome\\Application\\chrome.exe'),
+    path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Google\\Chrome\\Application\\chrome.exe'),
+    path.join(process.env.LOCALAPPDATA || '', 'Google\\Chrome\\Application\\chrome.exe')].filter(Boolean);
+  const p = c.find(f => fs.existsSync(f));
+  if (!p) throw new Error('Não encontrei o Google Chrome (podes indicar o caminho em CHROME_PATH)');
+  return p;
+}
+
+async function startChrome() {
+  const { spawn } = require('child_process');
+  const chrome = spawn(chromePath(), [`--remote-debugging-port=${CDP_PORT}`, '--remote-debugging-address=127.0.0.1',
+    `--user-data-dir=${PROFILE_DIR}`, '--no-first-run', '--no-default-browser-check', '--start-maximized', 'about:blank'],
+    { detached: false, stdio: 'ignore' });
+  for (let i = 0; i < 60; i++) {
+    try {
+      const r = await fetch(`http://127.0.0.1:${CDP_PORT}/json/version`);
+      if (r.ok) return { browser: await chromium.connectOverCDP(`http://127.0.0.1:${CDP_PORT}`), chrome };
+    } catch { /* not ready yet */ }
+    await new Promise(r => setTimeout(r, 500));
+  }
+  chrome.kill();
+  throw new Error('O Chrome não arrancou (a porta 9333 está ocupada ou o perfil já está aberto?)');
+}
+let rl;
+async function ask(q) { return (await rl.question(q)).trim().toLowerCase(); }
+
+async function ensureLoggedIn(page) {
+  await page.goto(`${BASE}/developer/dashboard`);
+  const ok = page.getByRole('heading', { name: 'Developer Dashboard' });
+  if (await ok.waitFor({ timeout: 20000 }).then(() => true, () => false)) { console.log('Sessão da Garmin ativa.'); return; }
+  console.log('\n>> Faz login na janela do Chrome (a palavra-passe é escrita por ti, não pelo script).');
+  console.log('   Fico à espera até aparecer o Developer Dashboard...');
+  // after the login Garmin may add a locale to the address (/en-US/developer/dashboard), so wait for the page itself
+  await ok.waitFor({ timeout: 15 * 60000 });
+}
+
+async function waitVerified(page, expectedId) {
+  const main = page.locator('main');
+  const t0 = Date.now();
+  while (Date.now() - t0 < 5 * 60000) {
+    const txt = await main.innerText().catch(() => '');
+    if (/Status:\s*Verified/i.test(txt)) {
+      const id = (txt.match(/Manifest AppID:\s*([0-9a-f]+)/i) || [])[1];
+      if (expectedId && id && id.toLowerCase() !== expectedId.toLowerCase())
+        throw new Error(`O .iq tem o AppID ${id}, mas o manifest.xml diz ${expectedId}`);
+      return txt;
+    }
+    if (/(error|invalid|failed|not valid)/i.test(txt) && !/Loading/i.test(txt)) {
+      const alert = await page.locator('[role=alert], .alert, .error').allInnerTexts().catch(() => []);
+      if (alert.join('').trim()) throw new Error('A Garmin recusou o ficheiro: ' + alert.join(' | '));
+    }
+    await page.waitForTimeout(1500);
+  }
+  throw new Error('A verificação do .iq demorou mais de 5 minutos');
+}
+
+// Garmin shows field errors in red under the field (e.g. "The manifest app ID is already in use by another app.")
+async function fieldErrors(page) {
+  return page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll('main *')) {
+      if (el.children.length) continue;
+      const t = (el.textContent || '').trim();
+      if (!t || t.length > 200) continue;
+      const c = getComputedStyle(el).color.match(/\d+/g) || [];
+      if (+c[0] > 150 && +c[1] < 80 && +c[2] < 80 && el.offsetParent) out.push(t);
+    }
+    return [...new Set(out)];
+  });
+}
+
+async function afterFile(page, what) {
+  await page.waitForTimeout(2500);
+  const errs = await fieldErrors(page);
+  if (errs.length) throw new Error(`A Garmin recusou ${what}: ${errs.join(' | ')}`);
+}
+
+async function previews(page) {
+  return page.$$eval('main img[alt=preview]', imgs => imgs.map(i => `${i.naturalWidth}x${i.naturalHeight}`));
+}
+
+async function waitPreviews(page, wanted) {
+  for (let i = 0; i < 40; i++) {
+    const p = await previews(page);
+    if (wanted.every(w => p.includes(w))) return p;
+    await page.waitForTimeout(500);
+  }
+  return previews(page);
+}
+
+// ---------- new app ----------
+async function uploadNew(page, f, args) {
+  await page.goto(`${BASE}/developer/upload`);
+  await page.locator('#fileInput').waitFor({ state: 'attached' });
+  console.log(`\n${f.name}: a carregar ${path.basename(f.files.iq)} (versão ${f.version})...`);
+  await page.setInputFiles('#fileInput', f.files.iq);
+  await page.getByLabel(/App Version/).fill(f.version);
+  if (args.beta) await page.getByLabel('This app is for testing purposes only.').check();
+  await afterFile(page, 'o ficheiro .iq');
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  console.log('  a Garmin está a verificar o ficheiro...');
+  await waitVerified(page, f.appId);
+  await page.locator('#app-title-en').waitFor();
+  console.log('  verificado; a preencher textos, opções e imagens...');
+
+  // English
+  await page.fill('#app-title-en', f.title);
+  await page.fill('#app-desc-en', f.en);
+  await page.fill('#app-whats-new-en', f.whatsNewEn);
+  // store settings
+  await page.selectOption('#app-cat', { label: f.category });
+  for (const id of ['privacy-no', 'antplusprofiles-no', 'regionallimits-no', 'iconsForDevice-no',
+                    'review-notification-yes', 'migration-yes', 'merchantPaymentModel-no']) await page.check('#' + id);
+  const cfg = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
+  await page.fill('#email', cfg.contactEmail);
+  await page.fill('#sourceCode', cfg.sourceCodeUrl);
+  // Portuguese (Portugal)
+  await page.selectOption('#lang-select', 'pt_PT');
+  await page.locator('#lang-select').locator('xpath=following::button[1]').click();
+  await page.locator('#app-title-pt_PT').waitFor();
+  await page.fill('#app-title-pt_PT', f.title);
+  await page.fill('#app-desc-pt_PT', f.pt);
+  await page.fill('#app-whats-new-pt_PT', f.whatsNewPt);
+  // back to English: the hero image goes in the English tab
+  await page.getByRole('button', { name: 'English', exact: true }).click();
+  await page.locator('#app-title-en').waitFor();
+  // images: with the English tab open the image inputs are hero, cover, screen images
+  const imgInputs = page.locator('main input[type=file]:not(#fileInput)');
+  await imgInputs.nth(0).setInputFiles(f.files.hero);
+  await imgInputs.nth(1).setInputFiles(f.files.cover);
+  await imgInputs.nth(2).setInputFiles(f.files.screen);
+  const p = await waitPreviews(page, ['1440x720', '500x500', '520x520']);
+
+  // check what the form holds now
+  const s = await page.evaluate(() => {
+    const v = id => document.getElementById(id)?.value || '';
+    return { title: v('app-title-en'), en: v('app-desc-en').length, wn: v('app-whats-new-en'),
+             cat: document.getElementById('app-cat')?.selectedOptions[0]?.text,
+             radios: [...document.querySelectorAll('main input[type=radio]:checked')].map(r => r.id),
+             langs: [...document.querySelectorAll('main button')].map(b => b.textContent.trim()).filter(t => /^(English|Português \(Portugal\))$/.test(t)) };
+  });
+  const problems = [];
+  if (s.title !== f.title) problems.push('título EN');
+  if (s.en !== f.en.length) problems.push(`descrição EN (${s.en} vs ${f.en.length})`);
+  if (s.cat !== f.category) problems.push('categoria');
+  if (!s.langs.includes('Português (Portugal)')) problems.push('idioma PT');
+  for (const w of ['1440x720', '500x500', '520x520']) if (!p.includes(w)) problems.push('imagem ' + w);
+  console.log(`\n${f.name} ${f.version}${args.beta ? ' (BETA)' : ''}: formulário preenchido`);
+  console.log(`  título "${s.title}", categoria ${s.cat}, idiomas ${s.langs.join(' + ')}, imagens ${p.join(' ')}`);
+  console.log(`  novidades: "${s.wn}" / "${f.whatsNewPt}"`);
+  console.log(`  opções: ${s.radios.join(', ')}`);
+  if (problems.length) { console.log('  !! A REVER: ' + problems.join(', ')); }
+  if (args.dryRun) { console.log('  --dry-run: não submeto.'); return null; }
+  if (await ask(`Submeter ${f.name} ${f.version} na loja? (s/N) `) !== 's') { console.log('  Não submetido.'); return null; }
+  await page.getByRole('button', { name: 'Submit', exact: true }).click();
+  await page.waitForURL(/\/apps\/[0-9a-f-]{36}/, { timeout: 5 * 60000 });
+  const storeId = page.url().match(/\/apps\/([0-9a-f-]{36})/)[1];
+  console.log(`  Submetido: ${BASE}/apps/${storeId}`);
+  return storeId;
+}
+
+// ---------- new version of an existing app ----------
+async function uploadUpdate(page, f, args) {
+  await page.goto(`${BASE}/apps/${f.storeAppId}`);
+  await page.getByRole('button', { name: 'Upload New Version' }).click();
+  await page.locator('#app-version').waitFor();
+  const latest = ((await page.locator('main').innerText()).match(/Latest app version:\s*([^\s)]+)/) || [])[1];
+  console.log(`\n${f.name}: versão na loja ${latest || '?'} -> nova ${f.version}`);
+  if (latest === f.version) throw new Error(`${f.name}: a loja já tem a versão ${f.version}`);
+  await page.setInputFiles('#fileInput', f.files.iq);
+  await page.fill('#app-version', f.version);
+  await afterFile(page, 'o ficheiro ou a versão');
+  if (args.dryRun) { console.log('  --dry-run: ficheiro e versão preenchidos, não envio.'); return null; }
+  if (await ask(`Enviar e publicar ${f.name} ${f.version} ("Upload and publish")? (s/N) `) !== 's') { console.log('  Não enviado.'); return null; }
+  await page.getByRole('button', { name: 'Upload and publish' }).click();
+  // Garmin may show a second step (What's New) or go straight back to the app page
+  const t0 = Date.now();
+  while (Date.now() - t0 < 5 * 60000) {
+    if (/\/apps\/[0-9a-f-]{36}$/.test(page.url())) { console.log(`  Enviado: ${page.url()}`); return f.storeAppId; }
+    if (await page.locator('#app-whats-new-en').isVisible().catch(() => false)) {
+      await page.fill('#app-whats-new-en', f.whatsNewEn);
+      if (await page.locator('#app-whats-new-pt_PT').count()) await page.fill('#app-whats-new-pt_PT', f.whatsNewPt);
+      const btn = page.locator('main button').filter({ hasText: /^(Submit|Publish|Upload and publish|Save)$/ }).last();
+      const label = (await btn.innerText()).trim();
+      console.log(`  Passo 2: novidades preenchidas ("${f.whatsNewEn}").`);
+      if (await ask(`Carregar em "${label}" para concluir ${f.name} ${f.version}? (s/N) `) !== 's') { console.log('  Não concluído.'); return null; }
+      await btn.click();
+      await page.waitForURL(/\/apps\/[0-9a-f-]{36}$/, { timeout: 5 * 60000 });
+      console.log(`  Enviado: ${page.url()}`);
+      return f.storeAppId;
+    }
+    await page.waitForTimeout(1500);
+  }
+  throw new Error('Sem resposta da Garmin depois de 5 minutos; vê a janela do Chrome.');
+}
+
+// ---------- main ----------
+(async () => {
+  let args, config;
+  try {
+    args = parseArgs(process.argv.slice(2));
+    config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
+  } catch (e) { console.error(e.message); process.exit(2); }
+  const faces = [];
+  for (const n of args.faces) {
+    try { faces.push(loadFace(n, args, config)); } catch (e) { console.error(e.message); process.exit(2); }
+  }
+  console.log('A enviar: ' + faces.map(f => `${f.name} ${f.version}`).join(', ') + (args.update ? ' (nova versão)' : ' (app nova)'));
+
+  rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  // Garmin's login page refuses a browser started in automation mode, so Chrome is started as a normal
+  // program (own profile, debugging port on 127.0.0.1) and the script only connects to it.
+  const { browser, chrome } = await startChrome();
+  const ctx = browser.contexts()[0];
+  const page = ctx.pages()[0] || await ctx.newPage();
+  page.setDefaultTimeout(60000);
+  const results = [];
+  try {
+    await ensureLoggedIn(page);
+    for (const f of faces) {
+      try {
+        const id = args.update ? await uploadUpdate(page, f, args) : await uploadNew(page, f, args);
+        results.push(`${f.name}: ${id ? 'enviado' : 'não enviado'}`);
+        if (id && !args.update) {
+          const c = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
+          c.faces[f.name] = { ...(c.faces[f.name] || {}), storeAppId: id };
+          fs.writeFileSync(CONFIG_FILE, JSON.stringify(c, null, 2) + '\n');
+        }
+      } catch (e) {
+        results.push(`${f.name}: ERRO - ${e.message}`);
+        console.error(`  ERRO em ${f.name}: ${e.message}`);
+      }
+    }
+  } finally {
+    console.log('\nResumo:\n  ' + results.join('\n  '));
+    await ask('\nEnter para fechar o Chrome... ');
+    rl.close();
+    try { const s = await browser.newBrowserCDPSession(); await s.send('Browser.close'); } catch { chrome.kill(); }
+  }
+})();

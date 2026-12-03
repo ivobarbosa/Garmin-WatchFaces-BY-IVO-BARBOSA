@@ -52,6 +52,7 @@ marcas no ecrã (burn-in), que estes mostradores não têm.
     build-all.ps1        compila todos para todos os relógios suportados, mostra erros e avisos
     build-release.ps1    release de um mostrador (todos os relógios, ou -Device a,b)
     build-store.ps1      exporta os pacotes da loja Connect IQ (.iq) para Store\
+    upload-store.ps1     preenche o formulário de envio da loja Connect IQ e pergunta antes de cada Submit (precisa de Node.js + Chrome)
     build-manuals.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuals\source
     common\              código comum da personalização e geradores (letras da hora, definições)
 03-Manuals\              BUILDING.md, manuais de instalação (PDF, EN e PT) e as fontes HTML

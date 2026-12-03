@@ -43,3 +43,6 @@ Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
 1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.0.0 - Primeira versao.

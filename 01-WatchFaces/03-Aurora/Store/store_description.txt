@@ -35,3 +35,7 @@ Fonts: Roboto and Anton (SIL Open Font License).
 RELEASE NOTES
 1.1.0 - Customisation: time font (LCD, Garmin, Condensed, Italic), colours and data fields.
 1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.1.0 - Personalizacao: letra da hora (LCD, Garmin, Condensada, Italico), cores e dados de cada posicao.
+1.0.0 - Primeira versao.
