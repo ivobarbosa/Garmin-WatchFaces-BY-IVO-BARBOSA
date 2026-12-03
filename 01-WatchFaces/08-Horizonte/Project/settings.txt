@@ -1,0 +1,14 @@
+# Horizonte settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+Horizonte
+LetraHora|Letra da hora|font|2
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|0
+CorDestaque|Cor de destaque (marcas, dia, dois pontos, segundos)|color|4
+LadoEsq|Ao lado da hora, esquerda|data|7
+LadoDir|Ao lado da hora, direita|data|8
+SobEsq|Sob a hora, esquerda (Nenhum = nascer/pôr do sol)|data|12
+SobCentro|Sob a hora, centro (gráfico das últimas 12 h: passos, frequência cardíaca, Body Battery, stress, altitude)|data|0
+SobDir|Sob a hora, direita (Nenhum = meteorologia)|data|12
+ArcoEsq|Arco esquerdo|arc|2
+ArcoDir|Arco direito|arc|0
+Faixa|Faixa colorida em baixo|arc|3

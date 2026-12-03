@@ -1,0 +1,48 @@
+APP NAME
+Serra
+
+CATEGORY
+Watch Face
+
+DESCRIPTION (PT)
+Serra e um mostrador utilitario com muita informacao num so ecra, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+
+- Hora grande e legivel, com barra vertical dos segundos quando levantas o pulso
+- Escala de 24 horas com marcador da hora do dia
+- Bandas laterais que acendem de amarelo a vermelho: objetivo de passos e bateria
+- Meteorologia atual (sol, lua, nuvens, chuva, neve) e temperatura, dentro de um anel com o Body Battery
+- Frequencia cardiaca, calorias, passos, andares, distancia e bateria
+- AM/PM, alarme e notificacoes
+- Proximo nascer ou por do sol e altitude
+- Grafico em degraus da altitude das ultimas 4 horas
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque, bandas, anel e dado de cada posicao
+
+Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+A meteorologia vem do telemovel. O grafico de altitude aparece quando o relogio tem historico de altitude.
+
+Criado por Ivo Barbosa.
+Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Tipos de letra: Roboto e Anton (SIL Open Font License).
+
+DESCRIPTION (EN)
+Serra is a data-rich utility watch face designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+
+- Large, readable time with a vertical seconds bar on wrist turn
+- 24-hour scale with a time-of-day marker
+- Edge bands that light from yellow to red: step goal and battery
+- Current weather (sun, moon, cloud, rain, snow) and temperature inside a Body Battery ring
+- Heart rate, calories, steps, floors, distance and battery
+- AM/PM, alarm and notifications
+- Next sunrise or sunset and altitude
+- Stepped chart of the altitude over the last 4 hours
+- Customisable on the watch and in the Connect IQ app: time font and colours, accent colour, bands, ring and the data in each field
+
+Sunrise/sunset need a recent location (GPS or phone weather).
+Weather comes from the phone. The altitude chart appears once the watch has altitude history.
+
+Created by Ivo Barbosa.
+Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Fonts: Roboto and Anton (SIL Open Font License).
+
+RELEASE NOTES
+1.0.0 - First version.

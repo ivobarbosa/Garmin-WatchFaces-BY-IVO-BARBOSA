@@ -1,0 +1,9 @@
+# Farol settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+# The 4 row values and the hour hatching are extra settings (FarolView.mc + resources/*/farol_*.xml)
+Farol
+LetraHora|Letra da hora|font|2
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|1
+CorDestaque|Cor de destaque (segundos, notificações, ícones)|color|1
+ArcoCima|Arco de cima|arc|2
+ArcoBaixo|Arco de baixo|arc|0

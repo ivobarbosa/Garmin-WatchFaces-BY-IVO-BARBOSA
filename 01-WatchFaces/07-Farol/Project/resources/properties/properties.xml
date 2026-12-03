@@ -1,0 +1,8 @@
+<properties>
+    <property id="LetraHora" type="number">2</property>
+    <property id="CorHoras" type="number">0</property>
+    <property id="CorMinutos" type="number">1</property>
+    <property id="CorDestaque" type="number">1</property>
+    <property id="ArcoCima" type="number">2</property>
+    <property id="ArcoBaixo" type="number">0</property>
+</properties>

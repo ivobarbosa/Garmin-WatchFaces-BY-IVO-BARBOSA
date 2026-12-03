@@ -1,0 +1,45 @@
+APP NAME
+Meridiano
+
+CATEGORY
+Watch Face
+
+DESCRIPTION (PT)
+Meridiano e um mostrador utilitario com um anel de 24 horas que mostra o dia e a noite, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+
+- Anel de 24 horas com o arco do dia (do nascer ao por do sol) e um marcador da hora atual
+- Hora grande e legivel, segundos quando levantas o pulso, AM/PM no modo 12 h
+- Bateria, meteorologia (icone e temperatura) e data
+- Calorias e grafico dos passos dos ultimos 7 dias
+- Andares subidos, frequencia cardiaca e Body Battery
+- Passos, proximo nascer ou por do sol e tempo que falta ate ele
+- Estado do Bluetooth e do alarme
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque e dado de cada posicao
+- Data em portugues
+
+O nascer/por do sol e o arco do dia precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+
+Criado por Ivo Barbosa.
+Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Tipos de letra: Roboto e Anton (SIL Open Font License).
+
+DESCRIPTION (EN)
+Meridiano is a utility watch face with a 24-hour ring that shows day and night, designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+
+- 24-hour ring with the daylight arc (sunrise to sunset) and a marker at the current time of day
+- Large, readable time with seconds on wrist turn, AM/PM in 12 h mode
+- Battery, weather (icon and temperature) and date
+- Calories and a chart of the steps of the last 7 days
+- Floors climbed, heart rate and Body Battery
+- Steps, next sunrise or sunset and the time left until it
+- Bluetooth and alarm status
+- Customisable on the watch and in the Connect IQ app: time font and colours, accent colour and the data in each field
+
+Sunrise/sunset and the daylight arc need a recent location (GPS or phone weather).
+
+Created by Ivo Barbosa.
+Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Fonts: Roboto and Anton (SIL Open Font License).
+
+RELEASE NOTES
+1.0.0 - First version.

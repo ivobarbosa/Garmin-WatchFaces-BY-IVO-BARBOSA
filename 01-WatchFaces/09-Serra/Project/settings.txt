@@ -1,0 +1,14 @@
+# Serra settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+Serra
+LetraHora|Letra da hora|font|2
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|1
+CorDestaque|Cor de destaque (dois pontos, segundos, marcador 24 h)|color|4
+BandaEsq|Banda esquerda|arc|1
+BandaDir|Banda direita|arc|0
+Anel|Anel da meteorologia|arc|2
+Dir1|Direita em cima|data|1
+Dir2|Direita em baixo|data|3
+Coluna1|Coluna 1|data|7
+Coluna2|Coluna 2|data|9
+Coluna3|Coluna 3|data|6

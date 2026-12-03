@@ -1,0 +1,14 @@
+<properties>
+    <property id="LetraHora" type="number">2</property>
+    <property id="CorHoras" type="number">0</property>
+    <property id="CorMinutos" type="number">0</property>
+    <property id="CorDestaque" type="number">4</property>
+    <property id="LadoEsq" type="number">7</property>
+    <property id="LadoDir" type="number">8</property>
+    <property id="SobEsq" type="number">12</property>
+    <property id="SobCentro" type="number">0</property>
+    <property id="SobDir" type="number">12</property>
+    <property id="ArcoEsq" type="number">2</property>
+    <property id="ArcoDir" type="number">0</property>
+    <property id="Faixa" type="number">3</property>
+</properties>

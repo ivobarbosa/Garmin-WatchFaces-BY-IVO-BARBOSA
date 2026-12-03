@@ -13,6 +13,11 @@ e o dado mostrado em cada posição, arco ou anel.
 | ![Solar](01-WatchFaces/01-Solar/Design/simulator.png) | ![Brasa](01-WatchFaces/02-Brasa/Design/simulator.png) | ![Aurora](01-WatchFaces/03-Aurora/Design/simulator.png) | ![Cume](01-WatchFaces/04-Cume/Design/simulator.png) | ![Cumeada](01-WatchFaces/05-Cumeada/Design/simulator.png) |
 | simples, foco solar | tons quentes, anel de marcas | horas empilhadas + barras | outdoor, perfil de elevação | LCD + grelha de dados |
 
+| Meridiano | Farol | Horizonte | Serra |
+|:-:|:-:|:-:|:-:|
+| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) |
+| anel de 24 h dia/noite | hora forte em duas cores | disco azul, anel cardíaco | bandas laterais, escala de 24 h |
+
 Capturas do simulador do Connect IQ com as opções por omissão.
 
 ## Relógios suportados

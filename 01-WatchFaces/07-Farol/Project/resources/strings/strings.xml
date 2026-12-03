@@ -1,0 +1,30 @@
+<strings>
+    <string id="AppName">Farol</string>
+    <string id="T_LetraHora">Letra da hora</string>
+    <string id="F0">Segmentos (LCD)</string>
+    <string id="F1">Garmin</string>
+    <string id="F2">Condensada</string>
+    <string id="F3">Itálico</string>
+    <string id="T_CorHoras">Cor das horas</string>
+    <string id="C0">Branco</string>
+    <string id="C1">Laranja</string>
+    <string id="C2">Verde-água</string>
+    <string id="C3">Azul</string>
+    <string id="C4">Vermelho</string>
+    <string id="C5">Amarelo</string>
+    <string id="C6">Verde</string>
+    <string id="C7">Rosa</string>
+    <string id="C8">Cinzento</string>
+    <string id="T_CorMinutos">Cor dos minutos</string>
+    <string id="T_CorDestaque">Cor de destaque (segundos, notificações, ícones)</string>
+    <string id="T_ArcoCima">Arco de cima</string>
+    <string id="A0">Bateria</string>
+    <string id="A1">Objetivo de passos</string>
+    <string id="A2">Body Battery</string>
+    <string id="A3">Stress</string>
+    <string id="A4">Andares</string>
+    <string id="A5">Minutos de intensidade</string>
+    <string id="A6">Intensidade solar</string>
+    <string id="A7">Nenhum</string>
+    <string id="T_ArcoBaixo">Arco de baixo</string>
+</strings>

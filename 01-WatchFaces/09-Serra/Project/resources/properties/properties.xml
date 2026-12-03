@@ -1,0 +1,14 @@
+<properties>
+    <property id="LetraHora" type="number">2</property>
+    <property id="CorHoras" type="number">0</property>
+    <property id="CorMinutos" type="number">1</property>
+    <property id="CorDestaque" type="number">4</property>
+    <property id="BandaEsq" type="number">1</property>
+    <property id="BandaDir" type="number">0</property>
+    <property id="Anel" type="number">2</property>
+    <property id="Dir1" type="number">1</property>
+    <property id="Dir2" type="number">3</property>
+    <property id="Coluna1" type="number">7</property>
+    <property id="Coluna2" type="number">9</property>
+    <property id="Coluna3" type="number">6</property>
+</properties>

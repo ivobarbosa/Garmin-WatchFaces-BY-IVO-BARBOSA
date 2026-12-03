@@ -1,0 +1,7 @@
+<properties>
+    <property id="Linha1Esq" type="number">0</property>
+    <property id="Linha1Dir" type="number">1</property>
+    <property id="Linha2Esq" type="number">3</property>
+    <property id="Linha2Dir" type="number">2</property>
+    <property id="Riscas" type="boolean">true</property>
+</properties>

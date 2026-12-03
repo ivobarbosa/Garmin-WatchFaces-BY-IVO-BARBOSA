@@ -1,0 +1,26 @@
+Publishing Meridiano on the Connect IQ Store
+
+1. EXPORT the .iq package
+   Double-click "Build store packages (all).bat" in the repository root (exports every watch face), or
+   in this watch face Project folder:
+     monkeyc -e -f monkey.jungle -o Meridiano.iq -y ..\..\..\02-Tools\developer_key -r -w
+   (or VS Code with 01-WatchFaces\06-Meridiano\Project open > Ctrl+Shift+P > "Monkey C: Export Project")
+   Save the .iq file in this folder (01-WatchFaces\06-Meridiano\Store).
+   The .iq contains every supported device listed in manifest.xml (fenix 7/7S/7X and Pro, fenix 8 Solar,
+   fenix 9 Pro Solar, tactix 7/8, Enduro 2/3): one upload covers all of them and each watch gets its own build.
+
+2. UPLOAD
+   https://apps-developer.garmin.com/en-US/developer/dashboard > sign in with the Garmin account > "Upload an App"
+   - File: the .iq from step 1
+   - Version: see the release notes in store_description.txt
+   - Leave "Beta App" unticked to publish for everyone (Garmin reviews the app first).
+     A beta app is only visible to your account and can never become public
+     (publishing it later needs a new "id" in manifest.xml).
+   - Free. Charging for an app requires the EU "trader" verification (DSA).
+
+3. STORE LISTING
+   - Name, description and release notes: store_description.txt (plain text only, no emojis)
+   - Icon: icon_500.png
+   - Screenshots: take them in the simulator (File > Save Screenshot) and save them in this folder
+
+Do not use "Garmin" or "fenix" in the app name.

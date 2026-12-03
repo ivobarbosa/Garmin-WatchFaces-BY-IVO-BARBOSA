@@ -1,0 +1,39 @@
+<strings>
+    <string id="AppName">Meridiano</string>
+    <string id="T_LetraHora">Letra da hora</string>
+    <string id="F0">Segmentos (LCD)</string>
+    <string id="F1">Garmin</string>
+    <string id="F2">Condensada</string>
+    <string id="F3">Itálico</string>
+    <string id="T_CorHoras">Cor das horas</string>
+    <string id="C0">Branco</string>
+    <string id="C1">Laranja</string>
+    <string id="C2">Verde-água</string>
+    <string id="C3">Azul</string>
+    <string id="C4">Vermelho</string>
+    <string id="C5">Amarelo</string>
+    <string id="C6">Verde</string>
+    <string id="C7">Rosa</string>
+    <string id="C8">Cinzento</string>
+    <string id="T_CorMinutos">Cor dos minutos</string>
+    <string id="T_CorDestaque">Cor de destaque (arco do dia, segundos, marcador)</string>
+    <string id="T_Linha1">Linha central 1</string>
+    <string id="D0">Passos</string>
+    <string id="D1">Frequência cardíaca</string>
+    <string id="D2">Body Battery</string>
+    <string id="D3">Calorias</string>
+    <string id="D4">Stress</string>
+    <string id="D5">Altitude</string>
+    <string id="D6">Bateria</string>
+    <string id="D7">Andares</string>
+    <string id="D8">Minutos de intensidade</string>
+    <string id="D9">Distância</string>
+    <string id="D10">Notificações</string>
+    <string id="D11">Intensidade solar</string>
+    <string id="D12">Nenhum</string>
+    <string id="T_Linha2">Linha central 2</string>
+    <string id="T_Linha3">Linha central 3</string>
+    <string id="T_GrelhaEsq">Grelha esquerda</string>
+    <string id="T_GrelhaDir">Grelha direita (Nenhum = nascer/pôr do sol)</string>
+    <string id="T_Rodape">Em baixo (Nenhum = tempo até ao nascer/pôr do sol)</string>
+</strings>

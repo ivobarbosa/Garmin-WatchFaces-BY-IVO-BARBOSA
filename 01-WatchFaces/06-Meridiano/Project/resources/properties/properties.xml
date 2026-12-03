@@ -1,0 +1,12 @@
+<properties>
+    <property id="LetraHora" type="number">2</property>
+    <property id="CorHoras" type="number">0</property>
+    <property id="CorMinutos" type="number">0</property>
+    <property id="CorDestaque" type="number">1</property>
+    <property id="Linha1" type="number">7</property>
+    <property id="Linha2" type="number">1</property>
+    <property id="Linha3" type="number">2</property>
+    <property id="GrelhaEsq" type="number">0</property>
+    <property id="GrelhaDir" type="number">12</property>
+    <property id="Rodape" type="number">12</property>
+</properties>

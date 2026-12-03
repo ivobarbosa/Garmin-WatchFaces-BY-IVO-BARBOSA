@@ -1,0 +1,50 @@
+APP NAME
+Horizonte
+
+CATEGORY
+Watch Face
+
+DESCRIPTION (PT)
+Horizonte e um mostrador elegante e cheio de informacao, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+
+- Disco azul-marinho dentro de um anel de minutos com marcas de destaque a cada 5 minutos
+- Hora grande e legivel, segundos quando levantas o pulso
+- Bateria, passos com barra do objetivo e data
+- Anel da frequencia cardiaca colorido pela tua zona
+- Proximo nascer ou por do sol e temperatura com icone do tempo
+- Grafico dos passos das ultimas 12 horas (uma barra por hora)
+- Dois arcos em segmentos: Body Battery e bateria
+- Faixa colorida com o nivel de stress
+- Andares e minutos de intensidade ao lado da hora
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque, dados ao lado da hora, as tres posicoes por baixo da hora, os arcos e a faixa
+
+Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+A temperatura vem da meteorologia do telemovel.
+
+Criado por Ivo Barbosa.
+Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Tipos de letra: Roboto e Anton (SIL Open Font License).
+
+DESCRIPTION (EN)
+Horizonte is a stylish, data-rich watch face designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+
+- Navy disc inside a minute ring with accent ticks every 5 minutes
+- Large, readable time with seconds on wrist turn
+- Battery, steps with goal bar and date
+- Heart rate ring coloured by your heart rate zone
+- Next sunrise or sunset and temperature with a weather icon
+- Steps of the last 12 hours as a histogram (one bar per hour)
+- Two segmented gauges: Body Battery and battery
+- Colour strip with the stress level
+- Floors and intensity minutes beside the time
+- Customisable on the watch and in the Connect IQ app: time font and colours, accent colour, the fields beside the time, the three slots under the time, the gauges and the strip
+
+Sunrise/sunset need a recent location (GPS or phone weather).
+The temperature comes from the phone weather.
+
+Created by Ivo Barbosa.
+Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Fonts: Roboto and Anton (SIL Open Font License).
+
+RELEASE NOTES
+1.0.0 - First version.

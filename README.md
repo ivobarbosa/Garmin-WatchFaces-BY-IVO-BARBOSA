@@ -13,6 +13,11 @@ and the data shown in each field, arc or ring.
 | ![Solar](01-WatchFaces/01-Solar/Design/simulator.png) | ![Brasa](01-WatchFaces/02-Brasa/Design/simulator.png) | ![Aurora](01-WatchFaces/03-Aurora/Design/simulator.png) | ![Cume](01-WatchFaces/04-Cume/Design/simulator.png) | ![Cumeada](01-WatchFaces/05-Cumeada/Design/simulator.png) |
 | simple, solar focus | warm tones, tick ring | stacked time + bars | outdoor, elevation profile | LCD + data grid |
 
+| Meridiano | Farol | Horizonte | Serra |
+|:-:|:-:|:-:|:-:|
+| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) |
+| 24-hour day/night ring | bold two-colour time | navy dial, heart-rate ring | side bands, 24-hour scale |
+
 Connect IQ simulator screenshots with the default settings.
 
 ## Supported watches

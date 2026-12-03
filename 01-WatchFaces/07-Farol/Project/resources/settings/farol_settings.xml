@@ -1,0 +1,81 @@
+<settings>
+    <setting propertyKey="@Properties.Linha1Esq" title="@Strings.X_Linha1Esq">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.R0</listEntry>
+            <listEntry value="1">@Strings.R1</listEntry>
+            <listEntry value="2">@Strings.R2</listEntry>
+            <listEntry value="3">@Strings.R3</listEntry>
+            <listEntry value="4">@Strings.R4</listEntry>
+            <listEntry value="5">@Strings.R5</listEntry>
+            <listEntry value="6">@Strings.R6</listEntry>
+            <listEntry value="7">@Strings.R7</listEntry>
+            <listEntry value="8">@Strings.R8</listEntry>
+            <listEntry value="9">@Strings.R9</listEntry>
+            <listEntry value="10">@Strings.R10</listEntry>
+            <listEntry value="11">@Strings.R11</listEntry>
+            <listEntry value="12">@Strings.R12</listEntry>
+            <listEntry value="13">@Strings.R13</listEntry>
+            <listEntry value="14">@Strings.R14</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Linha1Dir" title="@Strings.X_Linha1Dir">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.R0</listEntry>
+            <listEntry value="1">@Strings.R1</listEntry>
+            <listEntry value="2">@Strings.R2</listEntry>
+            <listEntry value="3">@Strings.R3</listEntry>
+            <listEntry value="4">@Strings.R4</listEntry>
+            <listEntry value="5">@Strings.R5</listEntry>
+            <listEntry value="6">@Strings.R6</listEntry>
+            <listEntry value="7">@Strings.R7</listEntry>
+            <listEntry value="8">@Strings.R8</listEntry>
+            <listEntry value="9">@Strings.R9</listEntry>
+            <listEntry value="10">@Strings.R10</listEntry>
+            <listEntry value="11">@Strings.R11</listEntry>
+            <listEntry value="12">@Strings.R12</listEntry>
+            <listEntry value="13">@Strings.R13</listEntry>
+            <listEntry value="14">@Strings.R14</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Linha2Esq" title="@Strings.X_Linha2Esq">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.R0</listEntry>
+            <listEntry value="1">@Strings.R1</listEntry>
+            <listEntry value="2">@Strings.R2</listEntry>
+            <listEntry value="3">@Strings.R3</listEntry>
+            <listEntry value="4">@Strings.R4</listEntry>
+            <listEntry value="5">@Strings.R5</listEntry>
+            <listEntry value="6">@Strings.R6</listEntry>
+            <listEntry value="7">@Strings.R7</listEntry>
+            <listEntry value="8">@Strings.R8</listEntry>
+            <listEntry value="9">@Strings.R9</listEntry>
+            <listEntry value="10">@Strings.R10</listEntry>
+            <listEntry value="11">@Strings.R11</listEntry>
+            <listEntry value="12">@Strings.R12</listEntry>
+            <listEntry value="13">@Strings.R13</listEntry>
+            <listEntry value="14">@Strings.R14</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Linha2Dir" title="@Strings.X_Linha2Dir">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.R0</listEntry>
+            <listEntry value="1">@Strings.R1</listEntry>
+            <listEntry value="2">@Strings.R2</listEntry>
+            <listEntry value="3">@Strings.R3</listEntry>
+            <listEntry value="4">@Strings.R4</listEntry>
+            <listEntry value="5">@Strings.R5</listEntry>
+            <listEntry value="6">@Strings.R6</listEntry>
+            <listEntry value="7">@Strings.R7</listEntry>
+            <listEntry value="8">@Strings.R8</listEntry>
+            <listEntry value="9">@Strings.R9</listEntry>
+            <listEntry value="10">@Strings.R10</listEntry>
+            <listEntry value="11">@Strings.R11</listEntry>
+            <listEntry value="12">@Strings.R12</listEntry>
+            <listEntry value="13">@Strings.R13</listEntry>
+            <listEntry value="14">@Strings.R14</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Riscas" title="@Strings.X_Riscas">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

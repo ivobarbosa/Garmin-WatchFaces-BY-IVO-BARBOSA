@@ -1,0 +1,12 @@
+# Meridiano settings (gen_settings.ps1) - Key|Title shown on the watch|type|default
+Meridiano
+LetraHora|Letra da hora|font|2
+CorHoras|Cor das horas|color|0
+CorMinutos|Cor dos minutos|color|0
+CorDestaque|Cor de destaque (arco do dia, segundos, marcador)|color|1
+Linha1|Linha central 1|data|7
+Linha2|Linha central 2|data|1
+Linha3|Linha central 3|data|2
+GrelhaEsq|Grelha esquerda|data|0
+GrelhaDir|Grelha direita (Nenhum = nascer/pôr do sol)|data|12
+Rodape|Em baixo (Nenhum = tempo até ao nascer/pôr do sol)|data|12

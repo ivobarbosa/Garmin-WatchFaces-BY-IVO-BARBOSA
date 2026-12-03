@@ -1,0 +1,22 @@
+<strings>
+    <string id="X_Linha1Esq">Linha 1 à esquerda</string>
+    <string id="X_Linha1Dir">Linha 1 à direita</string>
+    <string id="X_Linha2Esq">Linha 2 à esquerda</string>
+    <string id="X_Linha2Dir">Linha 2 à direita</string>
+    <string id="X_Riscas">Riscas nas horas</string>
+    <string id="R0">Nascer/pôr do sol</string>
+    <string id="R1">Temperatura</string>
+    <string id="R2">Passos</string>
+    <string id="R3">Frequência cardíaca</string>
+    <string id="R4">Body Battery</string>
+    <string id="R5">Calorias</string>
+    <string id="R6">Stress</string>
+    <string id="R7">Altitude</string>
+    <string id="R8">Bateria</string>
+    <string id="R9">Andares</string>
+    <string id="R10">Minutos de intensidade</string>
+    <string id="R11">Distância</string>
+    <string id="R12">Notificações</string>
+    <string id="R13">Intensidade solar</string>
+    <string id="R14">Nenhum</string>
+</strings>

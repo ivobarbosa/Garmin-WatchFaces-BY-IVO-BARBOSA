@@ -1,0 +1,49 @@
+<strings>
+    <string id="AppName">Horizonte</string>
+    <string id="T_LetraHora">Letra da hora</string>
+    <string id="F0">Segmentos (LCD)</string>
+    <string id="F1">Garmin</string>
+    <string id="F2">Condensada</string>
+    <string id="F3">Itálico</string>
+    <string id="T_CorHoras">Cor das horas</string>
+    <string id="C0">Branco</string>
+    <string id="C1">Laranja</string>
+    <string id="C2">Verde-água</string>
+    <string id="C3">Azul</string>
+    <string id="C4">Vermelho</string>
+    <string id="C5">Amarelo</string>
+    <string id="C6">Verde</string>
+    <string id="C7">Rosa</string>
+    <string id="C8">Cinzento</string>
+    <string id="T_CorMinutos">Cor dos minutos</string>
+    <string id="T_CorDestaque">Cor de destaque (marcas, dia, dois pontos, segundos)</string>
+    <string id="T_LadoEsq">Ao lado da hora, esquerda</string>
+    <string id="D0">Passos</string>
+    <string id="D1">Frequência cardíaca</string>
+    <string id="D2">Body Battery</string>
+    <string id="D3">Calorias</string>
+    <string id="D4">Stress</string>
+    <string id="D5">Altitude</string>
+    <string id="D6">Bateria</string>
+    <string id="D7">Andares</string>
+    <string id="D8">Minutos de intensidade</string>
+    <string id="D9">Distância</string>
+    <string id="D10">Notificações</string>
+    <string id="D11">Intensidade solar</string>
+    <string id="D12">Nenhum</string>
+    <string id="T_LadoDir">Ao lado da hora, direita</string>
+    <string id="T_SobEsq">Sob a hora, esquerda (Nenhum = nascer/pôr do sol)</string>
+    <string id="T_SobCentro">Sob a hora, centro (gráfico das últimas 12 h: passos, frequência cardíaca, Body Battery, stress, altitude)</string>
+    <string id="T_SobDir">Sob a hora, direita (Nenhum = meteorologia)</string>
+    <string id="T_ArcoEsq">Arco esquerdo</string>
+    <string id="A0">Bateria</string>
+    <string id="A1">Objetivo de passos</string>
+    <string id="A2">Body Battery</string>
+    <string id="A3">Stress</string>
+    <string id="A4">Andares</string>
+    <string id="A5">Minutos de intensidade</string>
+    <string id="A6">Intensidade solar</string>
+    <string id="A7">Nenhum</string>
+    <string id="T_ArcoDir">Arco direito</string>
+    <string id="T_Faixa">Faixa colorida em baixo</string>
+</strings>
