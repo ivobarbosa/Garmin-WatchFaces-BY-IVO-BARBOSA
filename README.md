@@ -3,7 +3,7 @@
 **English** · [Português](README.pt.md)
 
 Original watch faces written in **Monkey C** with the Connect IQ SDK.
-Every face scales to the round MIP (memory-in-pixel) screens of the fēnix and Enduro watches listed below,
+Every face scales to the round MIP (memory-in-pixel) screens of the fēnix, tactix and Enduro watches listed below,
 and can be customised on the watch and in the Connect IQ app:
 time font (LCD segments, Garmin, Condensed, Italic), colours for hours, minutes and accent,
 and the data shown in each field, arc or ring.
@@ -20,12 +20,12 @@ Connect IQ simulator screenshots with the default settings.
 |---|---|---|
 | 240×240 | fēnix 7S | `fenix7s` |
 | | fēnix 7S Pro | `fenix7spro` |
-| 260×260 | fēnix 7 / quatix 7 | `fenix7` |
+| 260×260 | fēnix 7 | `fenix7` |
 | | fēnix 7 Pro | `fenix7pro` |
 | | fēnix 7 Pro – Solar Edition (no Wi-Fi) | `fenix7pronowifi` |
 | | fēnix 8 Solar 47 mm | `fenix8solar47mm` |
 | | fēnix 9 Pro Solar 47 mm | `fenix9prosolar47mm` |
-| 280×280 | fēnix 7X / tactix 7 / quatix 7X Solar / Enduro 2 | `fenix7x` |
+| 280×280 | fēnix 7X / tactix 7 / Enduro 2 | `fenix7x` |
 | | fēnix 7X Pro | `fenix7xpro` |
 | | fēnix 7X Pro – Solar Edition (no Wi-Fi) | `fenix7xpronowifi` |
 | | fēnix 8 Solar 51 mm / tactix 8 Solar 51 mm | `fenix8solar51mm` |

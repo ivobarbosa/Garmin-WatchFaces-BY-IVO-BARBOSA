@@ -7,7 +7,7 @@ Publishing Solar on the Connect IQ Store
    (or VS Code with 01-WatchFaces\01-Solar\Project open > Ctrl+Shift+P > "Monkey C: Export Project")
    Save the .iq file in this folder (01-WatchFaces\01-Solar\Store).
    The .iq contains every supported device listed in manifest.xml (fenix 7/7S/7X and Pro, fenix 8 Solar,
-   fenix 9 Pro Solar, Enduro 3): one upload covers all of them and each watch gets its own build.
+   fenix 9 Pro Solar, tactix 7/8, Enduro 2/3): one upload covers all of them and each watch gets its own build.
 
 2. UPLOAD
    https://apps-developer.garmin.com/en-US/developer/dashboard > sign in with the Garmin account > "Upload an App"

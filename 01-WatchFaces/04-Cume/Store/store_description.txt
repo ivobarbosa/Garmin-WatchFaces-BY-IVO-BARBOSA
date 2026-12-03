@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Cume e um mostrador outdoor com muita informacao num so ecra, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar e Enduro 3 (ecra MIP).
+Cume e um mostrador outdoor com muita informacao num so ecra, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
 
 - Hora grande e legivel, segundos quando levantas o pulso
 - Nascer e por do sol
@@ -25,7 +25,7 @@ Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Cume is a data-rich outdoor watch face designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar and Enduro 3 watches (MIP screen).
+Cume is a data-rich outdoor watch face designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
 
 - Large, readable time with seconds on wrist turn
 - Sunrise and sunset times
