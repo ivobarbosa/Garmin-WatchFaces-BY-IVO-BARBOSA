@@ -25,8 +25,8 @@ A `.prg` only runs on the device it was built for, so releases are kept per devi
    (needed for the simulator; the build scripts already use the key on their own).
 
 ## Build everything at once (recommended)
-In the repository root:
-- **`Build all.bat`** (double-click) – builds the 5 watch faces for every device in their manifests and shows,
+In the `Watches` folder (the watch face project inside the repository):
+- **`Build all.bat`** (double-click) – builds all the watch faces for every device in their manifests and shows,
   per watch face and device, **OK/FAILED** and the number of **warnings** and **errors** (goal: 0 warnings).
 - **`Build releases (all).bat`** – the same, and updates `Release\<device>\<Name>.prg` of every watch face and device.
 
@@ -52,13 +52,13 @@ Result: the **Release** folder contains **only** one folder per device, each wit
 (e.g. `Release\fenix7spro\Cume.prg`).
 Intermediate build files go to a temporary folder that is deleted at the end; any old file in Release is removed.
 The script is `02-Tools\build-release.ps1`; the shortcut is `Project\.vscode\tasks.json`.
-To build only some devices, from the repository root:
+To build only some devices, from the `Watches` folder:
 ```
 powershell -ExecutionPolicy Bypass -File 02-Tools\build-release.ps1 -Project 01-WatchFaces\04-Cume\Project -Device fenix7pro,enduro3
 ```
 
 ## Store packages (.iq) for the Connect IQ Store
-Double-click **`Build store packages (all).bat`** in the root (or run `02-Tools\build-store.ps1 [-Faces Cume]`).
+Double-click **`Build store packages (all).bat`** in the `Watches` folder (or run `02-Tools\build-store.ps1 [-Faces Cume]`).
 It exports `01-WatchFaces\<NN-Name>\Store\<Name>.iq` (all supported devices of the manifest in one package).
 The .iq files are not committed (`*.iq` is in `.gitignore`). Publishing steps: `Store\HOW-TO-PUBLISH.txt` of each watch face.
 
@@ -113,7 +113,7 @@ Run these in the watch face `Project` folder:
   (its LCD digits are polygons drawn in code).
 - Backgrounds: Aurora, Cume and Cumeada no longer use a background bitmap (`bg.png`); the background is drawn in
   code so that it scales to every screen. For Aurora and Cume, `gen.py` now only generates the launcher icon.
-- Installation guides (PDF): `powershell -ExecutionPolicy Bypass -File 02-Tools\build-manuals.ps1` (from the root)
+- Installation guides (PDF): `powershell -ExecutionPolicy Bypass -File 02-Tools\build-manuals.ps1` (from the `Watches` folder)
 
 ## Troubleshooting
 - "Compiler not found" → open the Connect IQ SDK Manager and check there is an active SDK ("Use as Active SDK").

@@ -1,11 +1,12 @@
-# Developer key - NEVER publish
-02-Tools/developer_key
+# Developer key - NEVER publish (any folder: Watches, Apps, ...)
+**/developer_key
+**/developer_key.*
 *.der
 *.pem
 
 # SDK Manager installer (download it from the Garmin website)
-02-Tools/connectiq-sdk-manager-windows/
-02-Tools/connectiq-sdk-manager-windows*.zip
+**/connectiq-sdk-manager-windows/
+**/connectiq-sdk-manager-windows*.zip
 
 # Temporary leftovers and intermediate build files
 _to_delete/
@@ -18,9 +19,9 @@ __pycache__/
 HANDOFF.md
 
 # Texts sent in the Connect IQ Store upload forms (local only)
-01-WatchFaces/*/Textos da loja*.txt
+**/Textos da loja*.txt
 
 # Store upload script: npm packages and its own Chrome profile (holds the Garmin login)
-02-Tools/store-upload/node_modules/
-02-Tools/store-upload/.chrome-profile/
-02-Tools/store-upload/package-lock.json
+**/store-upload/node_modules/
+**/store-upload/.chrome-profile/
+**/store-upload/package-lock.json
