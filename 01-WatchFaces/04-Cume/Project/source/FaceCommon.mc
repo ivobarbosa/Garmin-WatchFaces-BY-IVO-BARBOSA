@@ -7,10 +7,39 @@ import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.WatchUi;
+
+// ===================================================================
+// Screen scale: the layouts are designed for 260x260 and scaled to the device
+// (240 px: fēnix 7S / 7S Pro; 260 px: fēnix 7 / 7 Pro / 8 Solar 47 mm; 280 px: fēnix 7X / 7X Pro / 8 Solar 51 mm)
+// ===================================================================
+module FaceScale {
+    var k as Float = 1.0;
+
+    // call from onLayout
+    function init(dc as Graphics.Dc) as Void {
+        k = dc.getWidth() / 260.0;
+    }
+
+    // design value (260 px screen) -> device pixels
+    function s(v as Numeric) as Number {
+        return Math.round(v * k).toNumber();
+    }
+
+    // polygon [[x, y], ...] designed for 260 px -> device pixels
+    function poly(pts as Array) as Array<Array<Number>> {
+        var out = new Array<Array<Number>>[pts.size()];
+        for (var i = 0; i < pts.size(); i++) {
+            var p = pts[i] as Array;
+            out[i] = [s(p[0] as Numeric), s(p[1] as Numeric)];
+        }
+        return out;
+    }
+}
 
 // ===================================================================
 // Options

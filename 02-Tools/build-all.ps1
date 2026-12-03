@@ -1,14 +1,14 @@
 # Builds every watch face (01-WatchFaces\*\Project) for the given devices and prints a summary.
 # Exits with code 1 if any build fails; warnings are counted and shown (goal: 0 warnings).
 # Usage:
-#   build-all.ps1                         build all for fenix7pro and fenix7pronowifi
-#   build-all.ps1 -Release                also update Release\<Name>.prg (fenix7pro) of each watch face
+#   build-all.ps1                         build all watch faces for every device in their manifest.xml
+#   build-all.ps1 -Release                also update Release\<device>\<Name>.prg of each watch face
 #   build-all.ps1 -Faces Cume,Solar       only these watch faces (name with or without number)
 #   build-all.ps1 -Devices fenix7pro      only one device
 # Author: Ivo Barbosa
 param(
     [Alias("Mostradores")][string[]]$Faces = @(),
-    [string[]]$Devices = @("fenix7pro", "fenix7pronowifi"),
+    [string[]]$Devices = @(),
     [switch]$Release
 )
 $ErrorActionPreference = "Continue"
@@ -46,7 +46,11 @@ try {
     foreach ($f in $dirs) {
         $name = $f.Name -replace '^\d+-', ''
         $jungle = Join-Path $f.FullName "Project\monkey.jungle"
-        foreach ($d in $Devices) {
+        $devs = $Devices
+        if ($devs.Count -eq 0) {
+            $devs = @([regex]::Matches((Get-Content (Join-Path $f.FullName "Project\manifest.xml") -Raw), 'iq:product id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+        }
+        foreach ($d in $devs) {
             $out = Join-Path $tmp "$name-$d.prg"
             $lines = & $monkeyc -d $d -f $jungle -o $out -y $key -w 2>&1 | ForEach-Object { "$_" }
             $code = $LASTEXITCODE
@@ -54,7 +58,7 @@ try {
             $err  = @($lines | Where-Object { $_ -match "^ERROR" })
             $ok = ($code -eq 0 -and (Test-Path $out))
             $color = if (-not $ok) { "Red" } elseif ($warn.Count -gt 0) { "Yellow" } else { "Green" }
-            Write-Host ("{0,-10} {1,-16} {2,-6} warnings: {3}  errors: {4}" -f $name, $d, $(if ($ok) { "OK" } else { "FAILED" }), $warn.Count, $err.Count) -ForegroundColor $color
+            Write-Host ("{0,-10} {1,-19} {2,-6} warnings: {3}  errors: {4}" -f $name, $d, $(if ($ok) { "OK" } else { "FAILED" }), $warn.Count, $err.Count) -ForegroundColor $color
             foreach ($l in ($err + $warn)) { Write-Host ("    " + ($l -replace '^.*\\source\\', '')) -ForegroundColor $color }
             if (-not $ok -and $err.Count -eq 0) { $lines | Select-Object -Last 5 | ForEach-Object { Write-Host "    $_" -ForegroundColor Red } }
             $results += [pscustomobject]@{ Name = $name; Device = $d; Ok = $ok; Warnings = $warn.Count; Prg = $out; Folder = $f.FullName }
@@ -62,13 +66,22 @@ try {
     }
 
     if ($Release) {
+        # Release\<device>\<Name>.prg - a .prg only runs on the device it was built for
         Write-Host ""
-        foreach ($r in ($results | Where-Object { $_.Device -eq "fenix7pro" -and $_.Ok })) {
-            $rel = Join-Path $r.Folder "Release"
+        foreach ($g in ($results | Where-Object { $_.Ok } | Group-Object Folder)) {
+            $rel = Join-Path $g.Name "Release"
             New-Item -ItemType Directory -Force -Path $rel | Out-Null
-            Get-ChildItem $rel -Force | Where-Object { $_.Name -ne "$($r.Name).prg" } | Remove-Item -Recurse -Force
-            Copy-Item $r.Prg (Join-Path $rel "$($r.Name).prg") -Force
-            Write-Host "Release -> $rel\$($r.Name).prg" -ForegroundColor Green
+            $keep = @($g.Group | ForEach-Object { $_.Device })
+            # remove old files and folders of devices that were not built now (only on a full build)
+            if ($Devices.Count -eq 0) {
+                Get-ChildItem $rel -Force | Where-Object { -not ($_.PSIsContainer -and $keep -contains $_.Name) } | Remove-Item -Recurse -Force
+            }
+            foreach ($r in $g.Group) {
+                $dir = Join-Path $rel $r.Device
+                New-Item -ItemType Directory -Force -Path $dir | Out-Null
+                Copy-Item $r.Prg (Join-Path $dir "$($r.Name).prg") -Force
+            }
+            Write-Host ("Release -> {0}\<device>\{1}.prg ({2} devices)" -f $rel, $g.Group[0].Name, $g.Group.Count) -ForegroundColor Green
         }
     }
 }

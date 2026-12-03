@@ -80,13 +80,12 @@ sunI(C+44,C+44,(255,220,0)); bell(C+96,C+44,(200,200,200))
 CH_X0,CH_X1,CH_YB,CH_H=C-80,C+80,206,20
 d.line((CH_X0*S,CH_YB*S,CH_X1*S,CH_YB*S),fill=(70,70,70),width=S)
 # (bottom data: icons and values drawn in code - customisable)
-im.resize((N,N),Image.LANCZOS).save(f"{R}/drawables/bg.png")
+# background drawn in code (CumeView.mc) - no bg.png
 
 # (arcs, time and time fonts: drawn in code - see settings.txt; fonts: gen_fonts, height 51)
 
 # ---------------- XML ----------------
-B=['    <bitmap id="LauncherIcon" filename="launcher_icon.png" />',
-   '    <bitmap id="Bg" filename="bg.png" dithering="none" />']
+B=['    <bitmap id="LauncherIcon" filename="launcher_icon.png" />']
 open(f"{R}/drawables/drawables.xml","w").write("<drawables>\n"+"\n".join(B)+"\n</drawables>\n")
 ic=Image.new("RGB",(40,40),(20,18,16)); idr=ImageDraw.Draw(ic)
 idr.polygon([(4,32),(16,10),(22,20),(27,14),(36,32)],fill=(255,120,20)); idr.line([(4,32),(36,32)],fill=(0,230,200),width=2)

@@ -3,8 +3,8 @@
 **English** · [Português](README.pt.md)
 
 Original watch faces written in **Monkey C** with the Connect IQ SDK.
-Currently supported: **fēnix 7 Pro** (Solar/Sapphire, with and without Wi-Fi – 47 mm, 260×260 MIP).
-More models may be added later. Every face can be customised on the watch and in the Connect IQ app:
+Every face scales to the round MIP (memory-in-pixel) screens of the fēnix and Enduro watches listed below,
+and can be customised on the watch and in the Connect IQ app:
 time font (LCD segments, Garmin, Condensed, Italic), colours for hours, minutes and accent,
 and the data shown in each field, arc or ring.
 
@@ -15,17 +15,37 @@ and the data shown in each field, arc or ring.
 
 Connect IQ simulator screenshots with the default settings.
 
+## Supported watches
+| Screen | Watches | `Release\` folder |
+|---|---|---|
+| 240×240 | fēnix 7S | `fenix7s` |
+| | fēnix 7S Pro | `fenix7spro` |
+| 260×260 | fēnix 7 / quatix 7 | `fenix7` |
+| | fēnix 7 Pro | `fenix7pro` |
+| | fēnix 7 Pro – Solar Edition (no Wi-Fi) | `fenix7pronowifi` |
+| | fēnix 8 Solar 47 mm | `fenix8solar47mm` |
+| | fēnix 9 Pro Solar 47 mm | `fenix9prosolar47mm` |
+| 280×280 | fēnix 7X / tactix 7 / quatix 7X Solar / Enduro 2 | `fenix7x` |
+| | fēnix 7X Pro | `fenix7xpro` |
+| | fēnix 7X Pro – Solar Edition (no Wi-Fi) | `fenix7xpronowifi` |
+| | fēnix 8 Solar 51 mm / tactix 8 Solar 51 mm | `fenix8solar51mm` |
+| | fēnix 9 Pro Solar 51 mm | `fenix9prosolar51mm` |
+| | Enduro 3 | `enduro3` |
+
+AMOLED models (epix, fēnix 8 AMOLED, Forerunner) are not supported: they need burn-in protection,
+which these faces do not have.
+
 ## Layout
 ```
 01-WatchFaces\<NN-Name>\
-    Build release.bat    double-click: builds Release\<Name>.prg
+    Build release.bat    double-click: builds Release\<device>\<Name>.prg for every supported watch
     Project\             source code (open in VS Code with the Monkey C extension)
-    Release\             <Name>.prg ready to install
+    Release\<device>\    <Name>.prg ready to install, one folder per watch model (e.g. Release\fenix7pro\)
     Design\              design proposal and simulator screenshot
     Store\               Connect IQ Store texts and images
 02-Tools\
-    build-all.ps1        builds all faces (fenix7pro and fenix7pronowifi), shows errors and warnings
-    build-release.ps1    builds the release of one face
+    build-all.ps1        builds all faces for every supported watch, shows errors and warnings
+    build-release.ps1    builds the release of one face (all its watches, or -Device a,b)
     build-store.ps1      exports the Connect IQ Store packages (.iq) into Store\
     build-manuals.ps1    builds the installation guides (PDF) from 03-Manuals\source
     common\              shared customisation code and generators (time fonts, settings)
@@ -34,18 +54,20 @@ Build all.bat / Build releases (all).bat / Build store packages (all).bat    dou
 ```
 
 ## Build
-Requirements: Java JDK, Connect IQ SDK Manager (an active SDK + the fēnix 7 Pro devices) and your own
+Requirements: Java JDK, Connect IQ SDK Manager (an active SDK + the devices in the table above) and your own
 developer key at `02-Tools\developer_key` (not included in the repository).
 
-- Double-click `Build all.bat` (check) or `Build releases (all).bat` (update `Release\`).
-- Or: `powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume]`
+- Double-click `Build all.bat` (check) or `Build releases (all).bat` (update `Release\<device>\`).
+- Or: `powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume] [-Devices fenix7pro,enduro3]`
 
 Step-by-step guide: [03-Manuals/BUILDING.md](03-Manuals/BUILDING.md).
 
 ## Install
 📄 **Installation guide (PDF):** [English](03-Manuals/Installation-Guide-EN.pdf) · [Português](03-Manuals/Installation-Guide-PT.pdf)
 
-In short: connect the watch over USB and copy the `.prg` from `Release\` to `GARMIN\APPS\`.
+In short: in the face's `Release\` folder pick the folder of your watch model (see the table above),
+connect the watch over USB and copy the `.prg` from that folder to `GARMIN\APPS\`.
+A `.prg` only runs on the model it was built for.
 On the watch: hold UP/MENU → Watch Face → pick the face. To customise it: … → Customize.
 
 ## Author

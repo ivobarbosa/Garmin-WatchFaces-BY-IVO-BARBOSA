@@ -20,8 +20,25 @@
 </div>
 
 <h2>1. Supported watches</h2>
-<p><b>fēnix 7 Pro</b> – Solar and Sapphire Solar editions, with or without Wi-Fi (47 mm, 260 × 260 screen).
-The watch faces will not appear on other models.</p>
+<p>Garmin watches with a round MIP screen of 240, 260 or 280 pixels. Each model has its own file,
+in the <span class="path">Release</span> folder shown in the last column.</p>
+<table class="compact">
+  <tr><th>Screen</th><th>Watch</th><th>Folder in Release</th></tr>
+  <tr><td rowspan="2">240 × 240</td><td>fēnix 7S</td><td><span class="path">fenix7s</span></td></tr>
+  <tr><td>fēnix 7S Pro</td><td><span class="path">fenix7spro</span></td></tr>
+  <tr><td rowspan="5">260 × 260</td><td>fēnix 7 / quatix 7</td><td><span class="path">fenix7</span></td></tr>
+  <tr><td>fēnix 7 Pro</td><td><span class="path">fenix7pro</span></td></tr>
+  <tr><td>fēnix 7 Pro – Solar Edition (no Wi-Fi)</td><td><span class="path">fenix7pronowifi</span></td></tr>
+  <tr><td>fēnix 8 Solar 47 mm</td><td><span class="path">fenix8solar47mm</span></td></tr>
+  <tr><td>fēnix 9 Pro Solar 47 mm</td><td><span class="path">fenix9prosolar47mm</span></td></tr>
+  <tr><td rowspan="6">280 × 280</td><td>fēnix 7X / tactix 7 / quatix 7X Solar / Enduro 2</td><td><span class="path">fenix7x</span></td></tr>
+  <tr><td>fēnix 7X Pro</td><td><span class="path">fenix7xpro</span></td></tr>
+  <tr><td>fēnix 7X Pro – Solar Edition (no Wi-Fi)</td><td><span class="path">fenix7xpronowifi</span></td></tr>
+  <tr><td>fēnix 8 Solar 51 mm / tactix 8 Solar 51 mm</td><td><span class="path">fenix8solar51mm</span></td></tr>
+  <tr><td>fēnix 9 Pro Solar 51 mm</td><td><span class="path">fenix9prosolar51mm</span></td></tr>
+  <tr><td>Enduro 3</td><td><span class="path">enduro3</span></td></tr>
+</table>
+<div class="box warn">AMOLED models (epix, fēnix 8 AMOLED, Forerunner) are not supported. A file built for one model does not work on another.</div>
 
 <h2>2. What you need</h2>
 <ul>
@@ -33,7 +50,7 @@ The watch faces will not appear on other models.</p>
 <h2>3. Download the watch face file</h2>
 <ol>
   <li>Open <a href="https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA">github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA</a>.</li>
-  <li>Go to <span class="path">01-WatchFaces</span> → the watch face folder (e.g. <span class="path">04-Cume</span>) → <span class="path">Release</span>.</li>
+  <li>Go to <span class="path">01-WatchFaces</span> → the watch face folder (e.g. <span class="path">04-Cume</span>) → <span class="path">Release</span> → the folder of your model (section 1, e.g. <span class="path">fenix7pro</span>).</li>
   <li>Click the <code>.prg</code> file (e.g. <span class="path">Cume.prg</span>) and then the <b>Download raw file</b> button (↓).</li>
 </ol>
 <div class="box info">You can install several watch faces: repeat the steps for each <code>.prg</code> file.</div>
@@ -94,7 +111,7 @@ Settings in the Connect IQ phone app are only available when the watch face is i
 <h2>8. Troubleshooting</h2>
 <table>
   <tr><th>Problem</th><th>Solution</th></tr>
-  <tr><td>The watch face does not appear in the list</td><td>Check the model (section 1), that the file is in <b>GARMIN\Apps</b> and that you disconnected the cable. Restart the watch.</td></tr>
+  <tr><td>The watch face does not appear in the list</td><td>Check the model and that the file came from its folder (section 1), that the file is in <b>GARMIN\Apps</b> and that you disconnected the cable. Restart the watch.</td></tr>
   <tr><td>The watch does not show up on the computer</td><td>Use a data USB cable (the original one), try another USB port. On a Mac, use an MTP tool.</td></tr>
   <tr><td>A field shows <span style="white-space:nowrap">“--”</span></td><td>The value is not available yet (e.g. heart rate before a reading, altitude without history). It fills in after a few minutes.</td></tr>
   <tr><td>Sunrise/sunset show <span style="white-space:nowrap">“--:--”</span> (Cume)</td><td>The watch needs a recent location: do a GPS activity or sync with the phone.</td></tr>

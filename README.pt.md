@@ -3,8 +3,8 @@
 [English](README.md) · **Português**
 
 Mostradores (watch faces) originais escritos em **Monkey C** com o Connect IQ SDK.
-Relógios suportados de momento: **fēnix 7 Pro** (Solar/Sapphire, com e sem Wi-Fi – 47 mm, 260×260 MIP).
-Outros modelos poderão ser acrescentados. Todos são personalizáveis no relógio e na app Connect IQ:
+Todos se adaptam aos ecrãs redondos MIP (memory-in-pixel) dos relógios fēnix e Enduro indicados abaixo,
+e são personalizáveis no relógio e na app Connect IQ:
 letra da hora (Segmentos LCD, Garmin, Condensada, Itálico), cores das horas, dos minutos e de destaque,
 e o dado mostrado em cada posição, arco ou anel.
 
@@ -15,17 +15,37 @@ e o dado mostrado em cada posição, arco ou anel.
 
 Capturas do simulador do Connect IQ com as opções por omissão.
 
+## Relógios suportados
+| Ecrã | Relógios | Pasta em `Release\` |
+|---|---|---|
+| 240×240 | fēnix 7S | `fenix7s` |
+| | fēnix 7S Pro | `fenix7spro` |
+| 260×260 | fēnix 7 / quatix 7 | `fenix7` |
+| | fēnix 7 Pro | `fenix7pro` |
+| | fēnix 7 Pro – Solar Edition (sem Wi-Fi) | `fenix7pronowifi` |
+| | fēnix 8 Solar 47 mm | `fenix8solar47mm` |
+| | fēnix 9 Pro Solar 47 mm | `fenix9prosolar47mm` |
+| 280×280 | fēnix 7X / tactix 7 / quatix 7X Solar / Enduro 2 | `fenix7x` |
+| | fēnix 7X Pro | `fenix7xpro` |
+| | fēnix 7X Pro – Solar Edition (sem Wi-Fi) | `fenix7xpronowifi` |
+| | fēnix 8 Solar 51 mm / tactix 8 Solar 51 mm | `fenix8solar51mm` |
+| | fēnix 9 Pro Solar 51 mm | `fenix9prosolar51mm` |
+| | Enduro 3 | `enduro3` |
+
+Os modelos AMOLED (epix, fēnix 8 AMOLED, Forerunner) não são suportados: precisam de proteção contra
+marcas no ecrã (burn-in), que estes mostradores não têm.
+
 ## Organização
 ```
 01-WatchFaces\<NN-Nome>\
-    Build release.bat    duplo clique: gera Release\<Nome>.prg
+    Build release.bat    duplo clique: gera Release\<dispositivo>\<Nome>.prg para todos os relógios suportados
     Project\             código-fonte (abrir no VS Code com a extensão Monkey C)
-    Release\             <Nome>.prg pronto a instalar
+    Release\<dispositivo>\  <Nome>.prg pronto a instalar, uma pasta por modelo (ex.: Release\fenix7pro\)
     Design\              proposta e captura do simulador
     Store\               textos e imagens para a loja Connect IQ
 02-Tools\
-    build-all.ps1        compila todos (fenix7pro e fenix7pronowifi), mostra erros e avisos
-    build-release.ps1    release de um mostrador
+    build-all.ps1        compila todos para todos os relógios suportados, mostra erros e avisos
+    build-release.ps1    release de um mostrador (todos os relógios, ou -Device a,b)
     build-store.ps1      exporta os pacotes da loja Connect IQ (.iq) para Store\
     build-manuals.ps1    gera os manuais de instalação (PDF) a partir de 03-Manuals\source
     common\              código comum da personalização e geradores (letras da hora, definições)
@@ -34,18 +54,20 @@ Build all.bat / Build releases (all).bat / Build store packages (all).bat    ata
 ```
 
 ## Compilar
-Requisitos: Java JDK, Connect IQ SDK Manager (SDK ativo + dispositivos fēnix 7 Pro) e uma chave de
+Requisitos: Java JDK, Connect IQ SDK Manager (SDK ativo + os dispositivos da tabela acima) e uma chave de
 programador própria em `02-Tools\developer_key` (não incluída no repositório).
 
-- Duplo clique em `Build all.bat` (verificar) ou `Build releases (all).bat` (atualizar `Release\`).
-- Ou: `powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume]`
+- Duplo clique em `Build all.bat` (verificar) ou `Build releases (all).bat` (atualizar `Release\<dispositivo>\`).
+- Ou: `powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume] [-Devices fenix7pro,enduro3]`
 
 Detalhes (em inglês): [03-Manuals/BUILDING.md](03-Manuals/BUILDING.md).
 
 ## Instalar
 📄 **Manual de instalação (PDF):** [Português](03-Manuals/Installation-Guide-PT.pdf) · [English](03-Manuals/Installation-Guide-EN.pdf)
 
-Em resumo: ligar o relógio por USB e copiar o `.prg` de `Release\` para `GARMIN\APPS\`.
+Em resumo: na pasta `Release\` do mostrador escolher a pasta do modelo do relógio (ver a tabela acima),
+ligar o relógio por USB e copiar o `.prg` dessa pasta para `GARMIN\APPS\`.
+Cada `.prg` só funciona no modelo para o qual foi compilado.
 No relógio: manter UP/MENU → Mostrador → escolher. Para personalizar: … → Personalizar.
 
 ## Autor

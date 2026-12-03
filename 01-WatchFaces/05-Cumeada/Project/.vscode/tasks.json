@@ -12,9 +12,7 @@
                 "-File",
                 "${workspaceFolder}\\..\\..\\..\\02-Tools\\build-release.ps1",
                 "-Project",
-                "${workspaceFolder}",
-                "-Device",
-                "fenix7pro"
+                "${workspaceFolder}"
             ],
             "group": {
                 "kind": "build",

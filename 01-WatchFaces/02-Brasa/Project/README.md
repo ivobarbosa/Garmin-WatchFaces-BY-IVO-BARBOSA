@@ -1,4 +1,7 @@
-# Brasa – watch face for the fēnix 7 Pro (47 mm)
+# Brasa – watch face for fēnix and Enduro MIP watches
+
+Scales to the round MIP screens of 240, 260 and 280 px: fēnix 7S/7/7X (and Pro), fēnix 8 Solar, fēnix 9 Pro Solar
+and Enduro 3 – full list in the [main README](../../../README.md#supported-watches).
 
 **Author:** Ivo Barbosa  
 **Support (buy me a coffee):** https://ko-fi.com/ivobarbosa
@@ -16,10 +19,13 @@ Time font (LCD segments, Garmin, Condensed, Italic), hour, minute and accent col
 and the data of the tick ring.
 - `settings.txt` – list of settings and defaults; after editing it, in this folder run
   `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`
-- `resources/fonts/` – time fonts, generated with `gen_fonts.ps1 -Height 52` (same folder)
+- `resources/fonts/` – time fonts for 260 px, generated with `gen_fonts.ps1 -Height 52` (same folder);
+  `resources-round-240x240/fonts/` and `resources-round-280x280/fonts/` – the same at `-Height 48` and `-Height 56`
+  (add `-Resources resources-round-240x240` / `-Resources resources-round-280x280`)
 - `source/FaceCommon.mc` – shared code (copy of `02-Tools\common`)
 - `source/BrasaView.mc` – drawing
 
 ## Build and install
 See [BUILDING.md](../../../03-Manuals/BUILDING.md) and the installation guide in `03-Manuals`.
-Quick: double-click `..\Build release.bat` → copy `..\Release\Brasa.prg` to `GARMIN\Apps` on the watch.
+Quick: double-click `..\Build release.bat` (builds every supported watch) → copy `..\Release\<device>\Brasa.prg`,
+from the folder of your watch model (e.g. `fenix7pro`), to `GARMIN\Apps` on the watch.

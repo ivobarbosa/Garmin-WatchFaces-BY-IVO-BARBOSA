@@ -9,13 +9,14 @@
 # Author: Ivo Barbosa
 param(
     [Parameter(Mandatory = $true)][Alias("Altura")][int]$Height,
-    [Alias("Projeto")][string]$Project = (Get-Location).Path
+    [Alias("Projeto")][string]$Project = (Get-Location).Path,
+    [string]$Resources = "resources"      # e.g. resources-round-240x240 for a per-resolution copy
 )
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
 $H    = $Height
-$out  = Join-Path $Project "resources\fonts"
+$out  = Join-Path $Project "$Resources\fonts"
 $base = Join-Path $PSScriptRoot "base_fonts"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 

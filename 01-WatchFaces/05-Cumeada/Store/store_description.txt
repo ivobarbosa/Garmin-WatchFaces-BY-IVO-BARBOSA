@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Mostrador outdoor com numeros LCD e muita informacao num so ecra, pensado para o fenix 7 Pro Solar.
+Mostrador outdoor com numeros LCD e muita informacao num so ecra, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar e Enduro 3 (ecra MIP).
 
 - Hora em LCD por segmentos, segundos com o pulso levantado
 - Dias da semana e data
@@ -19,7 +19,7 @@ Criado por Ivo Barbosa.
 Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
 
 DESCRIPTION (EN)
-Data-rich outdoor face with LCD-style numerals, designed for the fenix 7 Pro Solar.
+Data-rich outdoor face with LCD-style numerals, designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar and Enduro 3 watches (MIP screen).
 
 - LCD segment time, seconds on wrist turn
 - Weekday strip and date

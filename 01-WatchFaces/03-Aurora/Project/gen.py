@@ -54,13 +54,12 @@ def sun(x,y,c):
 # (icons, values and bars of the 3 data rows are drawn in code - customisable)
 sun(C-24,224,(255,220,0))
 bg=im.resize((N,N),Image.LANCZOS)
-bg.save(f"{R}/drawables/bg.png")
+# background drawn in code (AuroraView.mc) - no bg.png
 
 # (time and bars are drawn in code: font and colours chosen in the menu - see settings.txt)
 
 # ---------------- Resource XML ----------------
-bmps=['    <bitmap id="LauncherIcon" filename="launcher_icon.png" />',
-      '    <bitmap id="Bg" filename="bg.png" dithering="none" />']
+bmps=['    <bitmap id="LauncherIcon" filename="launcher_icon.png" />']
 open(f"{R}/drawables/drawables.xml","w").write("<drawables>\n"+"\n".join(bmps)+"\n</drawables>\n")
 
 # launcher icon

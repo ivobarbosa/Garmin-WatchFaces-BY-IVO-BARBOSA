@@ -23,7 +23,7 @@ BAR_W=58
 CH_X0,CH_X1,CH_YB,CH_H=C-54,C+30,226,14
 d.line((CH_X0*S,CH_YB*S,CH_X1*S,CH_YB*S),fill=DK,width=S)
 BY=240
-bg=im.resize((N,N),Image.LANCZOS); bg.save(f"{R}/drawables/bg.png")
+# background drawn in code (CumeadaView.mc) - no bg.png
 
 # ---------- time digits: polygons (drawn in code so the colour can be chosen in the menu) ----------
 SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg'}
@@ -53,7 +53,7 @@ masks=[sum(1<<"abcdefg".index(c) for c in SEG[str(n)]) for n in range(10)]
 ic=Image.new("RGB",(40,40),(0,0,0)); idr=ImageDraw.Draw(ic)
 idr.polygon([(3,30),(12,16),(17,23),(24,10),(37,30)],fill=(0,170,170)); idr.line([(3,30),(12,16),(17,23),(24,10),(37,30)],fill=OR,width=2)
 ic.save(f"{R}/drawables/launcher_icon.png")
-B=['    <bitmap id="LauncherIcon" filename="launcher_icon.png" />','    <bitmap id="Bg" filename="bg.png" dithering="none" />']
+B=['    <bitmap id="LauncherIcon" filename="launcher_icon.png" />']
 open(f"{R}/drawables/drawables.xml","w").write("<drawables>\n"+"\n".join(B)+"\n</drawables>\n")
 def mc(v):
     if isinstance(v,(list,tuple)): return "["+", ".join(mc(x) for x in v)+"]"

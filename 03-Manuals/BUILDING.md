@@ -1,8 +1,23 @@
 # Building the watch faces (.prg)
 
+## Supported devices
+Every watch face lists these 13 Connect IQ devices in its `manifest.xml` (all round MIP screens):
+
+| Screen | Device ids |
+|---|---|
+| 240×240 | `fenix7s`, `fenix7spro` |
+| 260×260 | `fenix7`, `fenix7pro`, `fenix7pronowifi`, `fenix8solar47mm`, `fenix9prosolar47mm` |
+| 280×280 | `fenix7x`, `fenix7xpro`, `fenix7xpronowifi`, `fenix8solar51mm`, `fenix9prosolar51mm`, `enduro3` |
+
+The layouts are designed at 260 px and scaled in code (`FaceScale.s()` in `FaceCommon.mc`, `sc()` in `CumeadaView.mc`).
+AMOLED models (epix, fēnix 8 AMOLED, Forerunner) are not supported: they would need burn-in protection.
+
+A `.prg` only runs on the device it was built for, so releases are kept per device:
+`01-WatchFaces\<NN-Name>\Release\<device id>\<Name>.prg` (e.g. `Release\fenix7spro\Cume.prg`).
+
 ## Before the first build (once)
 1. Install the Java JDK, the [Connect IQ SDK Manager](https://developer.garmin.com/connect-iq/sdk/)
-   (activate an SDK with **Use as Active SDK** and download the **fēnix 7 Pro** devices) and VS Code with the
+   (activate an SDK with **Use as Active SDK** and download the devices listed above) and VS Code with the
    **Monkey C** extension.
 2. Create your own developer key (`Ctrl+Shift+P` → **Monkey C: Generate a Developer Key**) and save it as
    `02-Tools\developer_key` (it is not in the repository and must never be shared).
@@ -11,49 +26,75 @@
 
 ## Build everything at once (recommended)
 In the repository root:
-- **`Build all.bat`** (double-click) – builds the 5 watch faces for `fenix7pro` and `fenix7pronowifi` and shows,
+- **`Build all.bat`** (double-click) – builds the 5 watch faces for every device in their manifests and shows,
   per watch face and device, **OK/FAILED** and the number of **warnings** and **errors** (goal: 0 warnings).
-- **`Build releases (all).bat`** – the same, and updates `Release\<Name>.prg` of every watch face.
+- **`Build releases (all).bat`** – the same, and updates `Release\<device>\<Name>.prg` of every watch face and device.
 
 From the command line (options):
 ```
-powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume,Solar] [-Devices fenix7pro]
+powershell -ExecutionPolicy Bypass -File 02-Tools\build-all.ps1 [-Release] [-Faces Cume,Solar] [-Devices fenix7pro,fenix7spro]
 ```
+By default every device of each manifest is built; `-Devices` restricts the build to the given ids.
 Exits with code 1 if any build fails. Script: `02-Tools\build-all.ps1`.
 
 ## Build one release – double-click
 In the watch face folder (e.g. `01-WatchFaces\04-Cume\`) **double-click `Build release.bat`**.
-A window opens, builds for the fēnix 7 Pro and leaves only `<Name>.prg` in `Release\`.
-At the end a green **OK -> ...** line appears; press a key to close. VS Code is not needed.
+A window opens, builds for every device in the manifest and leaves one `<device>\<Name>.prg` per device in `Release\`.
+At the end green **OK -> ...** lines appear; press a key to close. VS Code is not needed.
 
 ## Build one release – inside VS Code
 1. **File → Open Folder…** → choose the watch face **Project** folder, e.g. `01-WatchFaces\04-Cume\Project`
    (open it directly in Windows, not through a "WSL" window).
-2. Press **`Ctrl+Shift+B`** (or `Ctrl+Shift+P` → **Tasks: Run Build Task**). It builds for `fenix7pro`.
-3. Wait for the green **OK -> ...\Release\<Name>.prg** line in the bottom panel.
+2. Press **`Ctrl+Shift+B`** (or `Ctrl+Shift+P` → **Tasks: Run Build Task**). It builds for every device in the manifest.
+3. Wait for the green **OK -> ...\Release\<device>\<Name>.prg** lines in the bottom panel.
 
-Result: the **Release** folder contains **only** `<Name>.prg` (e.g. `Cume.prg`).
+Result: the **Release** folder contains **only** one folder per device, each with `<Name>.prg`
+(e.g. `Release\fenix7spro\Cume.prg`).
 Intermediate build files go to a temporary folder that is deleted at the end; any old file in Release is removed.
 The script is `02-Tools\build-release.ps1`; the shortcut is `Project\.vscode\tasks.json`.
+To build only some devices, from the repository root:
+```
+powershell -ExecutionPolicy Bypass -File 02-Tools\build-release.ps1 -Project 01-WatchFaces\04-Cume\Project -Device fenix7pro,enduro3
+```
 
 ## Store packages (.iq) for the Connect IQ Store
 Double-click **`Build store packages (all).bat`** in the root (or run `02-Tools\build-store.ps1 [-Faces Cume]`).
-It exports `01-WatchFaces\<NN-Name>\Store\<Name>.iq` (all devices of the manifest in one package).
+It exports `01-WatchFaces\<NN-Name>\Store\<Name>.iq` (all supported devices of the manifest in one package).
 The .iq files are not committed (`*.iq` is in `.gitignore`). Publishing steps: `Store\HOW-TO-PUBLISH.txt` of each watch face.
 
 ## Test in the simulator (optional)
-`Ctrl+Shift+P` → **Monkey C: Run** → `fenix7pro`.
+`Ctrl+Shift+P` → **Monkey C: Run** → pick a device (e.g. `fenix7s` for 240 px, `fenix7pro` for 260 px,
+`enduro3` for 280 px).
 
 ## Install on the watch
 See the installation guide: [Installation-Guide-EN.pdf](Installation-Guide-EN.pdf).
-In short: connect the watch over USB, copy the `.prg` to `GARMIN\Apps`, disconnect, then hold **UP·MENU** →
-**Watch Face** → pick the watch face.
+In short: take the `.prg` from `Release\<device>\` of your watch model, connect the watch over USB, copy it to
+`GARMIN\Apps`, disconnect, then hold **UP·MENU** → **Watch Face** → pick the watch face.
 
 ## Regenerate generated files
-Run these in the watch face `Project` folder (Solar, Brasa, Aurora and Cume):
-- Settings (after editing `settings.txt`): `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`
-- Time fonts: `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_fonts.ps1 -Height 52`
-  (heights: Solar 52, Brasa 52, Aurora 61, Cume 51)
+Run these in the watch face `Project` folder:
+- Settings (Solar, Brasa, Aurora and Cume; after editing `settings.txt`):
+  `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`
+- Time fonts: one set per screen size. `resources\fonts` is the 260 px set; `resources-round-240x240\fonts` and
+  `resources-round-280x280\fonts` replace it on the 240 and 280 px watches. Example (Solar):
+  ```
+  powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_fonts.ps1 -Height 52
+  powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_fonts.ps1 -Height 48 -Resources resources-round-240x240
+  powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_fonts.ps1 -Height 56 -Resources resources-round-280x280
+  ```
+
+  | Watch face | 260 px | 240 px | 280 px |
+  |---|---|---|---|
+  | Solar | 52 | 48 | 56 |
+  | Brasa | 52 | 48 | 56 |
+  | Aurora | 61 | 56 | 66 |
+  | Cume | 51 | 47 | 55 |
+  | Cumeada | `gen.py` | 54 | 62 |
+
+  Cumeada: the 260 px fonts come from its `gen.py`; the 240/280 px folders keep only `hora_cond` and `hora_ital`
+  (its LCD digits are polygons drawn in code).
+- Backgrounds: Aurora, Cume and Cumeada no longer use a background bitmap (`bg.png`); the background is drawn in
+  code so that it scales to every screen. For Aurora and Cume, `gen.py` now only generates the launcher icon.
 - Installation guides (PDF): `powershell -ExecutionPolicy Bypass -File 02-Tools\build-manuals.ps1` (from the root)
 
 ## Troubleshooting
@@ -61,6 +102,7 @@ Run these in the watch face `Project` folder (Solar, Brasa, Aurora and Cume):
 - "java" not recognised → install/reinstall the Java JDK and restart the PC.
 - "developer key" / "private key" → check that `02-Tools\developer_key` exists.
 - `Ctrl+Shift+B` shows no task → the open folder is not the watch face `Project` folder.
+- A device is missing → download it in the Connect IQ SDK Manager (**Devices**).
 
 ## Manual alternative (extension menu)
 `Ctrl+Shift+P` → **Monkey C: Build for Device** → choose the device → choose a folder.

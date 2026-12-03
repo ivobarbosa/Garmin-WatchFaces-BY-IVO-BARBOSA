@@ -18,27 +18,38 @@ import Toybox.WatchUi;
 
 class CumeadaView extends WatchUi.WatchFace {
 
-    const C = 130;
+    var C = 130;          // screen centre (device pixels)
     const COL_WHITE = 0xFFFFFF;
     const COL_GREY  = 0xAAAAAA;
     const COL_DARK  = 0x555555;
     const COL_RED   = 0xFF0000;
     const COL_BLUE  = 0x00AAFF;
     const COL_CHART = 0x005555;
-    const ARC_R = 121;
-    const ARC_W = 7;
+    var ARC_R = 121;
+    var ARC_W = 7;
 
     // icon/bar colour of each data type (same order as CumeadaOptions.DATA_NAMES)
     const DATA_COLORS = [0x00FFAA, 0xFF0000, 0x00AAFF, 0xFF5500, 0xFFAA00, 0xAAAAAA, 0x00FF00,
                          0xAAFF55, 0xFFFF00, 0xFF55AA, 0xFFFFFF, 0xFFFF00, 0x555555];
 
-    // 2x2 grid positions: [x, y] of the cell corner
+    // 2x2 grid positions (260 px design): [x, y] of the cell corner
     const CELLS = [[34, 162], [138, 162], [34, 192], [138, 192]];
 
     const WAVE = [[-8, 0], [-7, 4], [-5, 3], [-4, -2], [-3, -4], [-2, -1], [0, 3], [1, 3], [2, -1], [4, -4], [5, -2], [6, 2], [8, 4]];
     const RAYS = [[5, 0, 8, 0], [4, 4, 6, 6], [0, 5, 0, 8], [-4, 4, -6, 6], [-5, 0, -8, 0], [-4, -4, -6, -6], [0, -5, 0, -8], [4, -4, 6, -6]];
 
-    var bg;
+    var k = 1.0;          // screen scale (device width / 260)
+    // layout scaled to the device in onLayout (CumeadaLayout is designed for 260 px)
+    var segPolys as Array = [];
+    var colon as Array = [];
+    var secX = 0;
+    var secY = 0;
+    var barW = 58;
+    var chX0 = 76;
+    var chX1 = 160;
+    var chYB = 226;
+    var chH = 14;
+    var statusY = 240;
     var hourFont = null;      // loaded project font (Condensed/Italic)
     var hourFontIdx = -1;
     var awake = true;
@@ -53,8 +64,40 @@ class CumeadaView extends WatchUi.WatchFace {
     function initialize() { WatchFace.initialize(); }
 
     function onLayout(dc) {
-        bg = WatchUi.loadResource(Rez.Drawables.Bg);
+        C = dc.getWidth() / 2;
+        k = dc.getWidth() / 260.0;
+        ARC_R = sc(121);
+        ARC_W = sc(7);
+        segPolys = new [4];
+        for (var pos = 0; pos < 4; pos++) {
+            var src = CumeadaLayout.SEG_POLYS[pos];
+            var dst = new [7];
+            for (var g = 0; g < 7; g++) {
+                var pts = src[g];
+                var out = new [pts.size()];
+                for (var i = 0; i < pts.size(); i++) { out[i] = [sc(pts[i][0]), sc(pts[i][1])]; }
+                dst[g] = out;
+            }
+            segPolys[pos] = dst;
+        }
+        colon = new [2];
+        for (var i = 0; i < 2; i++) {
+            var c = CumeadaLayout.COLON[i];
+            colon[i] = [sc(c[0]), sc(c[1]), sc(c[2]), sc(c[3])];
+        }
+        secX = sc(CumeadaLayout.SEC_X);
+        secY = sc(CumeadaLayout.SEC_Y);
+        barW = sc(CumeadaLayout.BAR_W);
+        chX0 = sc(CumeadaLayout.CH_X0);
+        chX1 = sc(CumeadaLayout.CH_X1);
+        chYB = sc(CumeadaLayout.CH_YB);
+        chH = sc(CumeadaLayout.CH_H);
+        statusY = sc(CumeadaLayout.BY);
+        lastSlow = -100;     // recompute the elevation points at this scale
     }
+
+    // design value (260 px screen) -> device pixels
+    function sc(v) { return Math.round(v * k).toNumber(); }
 
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
@@ -78,7 +121,9 @@ class CumeadaView extends WatchUi.WatchFace {
         var colM = CumeadaOptions.color(CumeadaOptions.COR_MINUTOS);
         var colA = CumeadaOptions.color(CumeadaOptions.COR_DESTAQUE);
 
-        dc.drawBitmap(0, 0, bg);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        drawBackground(dc);
 
         // ---- Arcs (data chosen in the menu) ----
         var arcL = CumeadaOptions.ARC_TO_DATA[CumeadaOptions.get(CumeadaOptions.ARCO_ESQ)];
@@ -91,13 +136,13 @@ class CumeadaView extends WatchUi.WatchFace {
         var todayPos = (info.day_of_week + 5) % 7;     // Monday = 0
         for (var i = 0; i < 7; i++) {
             dc.setColor(i == todayPos ? colA : COL_GREY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(C + (i - 3) * 16, 35, Graphics.FONT_XTINY, dayLetters[(i + 1) % 7], mm);
+            dc.drawText(C + sc((i - 3) * 16), sc(35), Graphics.FONT_XTINY, dayLetters[(i + 1) % 7], mm);
         }
-        var tx = C + (todayPos - 3) * 16;
+        var tx = C + sc((todayPos - 3) * 16);
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon([[tx - 4, 45], [tx + 4, 45], [tx, 49]]);
+        dc.fillPolygon([[tx - 4, sc(45)], [tx + 4, sc(45)], [tx, sc(45) + 4]]);
         dc.setColor(colM, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C, 62, Graphics.FONT_TINY,
+        dc.drawText(C, sc(62), Graphics.FONT_TINY,
             days[info.day_of_week - 1] + " " + info.day.format("%d") + " " + months[info.month - 1], mm);
 
         // ---- Time (font and colours chosen in the menu) ----
@@ -107,7 +152,7 @@ class CumeadaView extends WatchUi.WatchFace {
             if (hour == 0) { hour = 12; }
         }
         var letra = CumeadaOptions.get(CumeadaOptions.LETRA_HORA);
-        var secX = CumeadaLayout.SEC_X;
+        var sx = secX;
         if (letra == 0) {
             // LCD segments (polygons)
             drawDigit(dc, 0, hour / 10, colH);
@@ -116,50 +161,50 @@ class CumeadaView extends WatchUi.WatchFace {
             drawDigit(dc, 3, clock.min % 10, colM);
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
             for (var k = 0; k < 2; k++) {
-                var r = CumeadaLayout.COLON[k];
+                var r = colon[k] as Array<Number>;
                 dc.fillRectangle(r[0], r[1], r[2], r[3]);
             }
         } else {
-            secX = drawTimeText(dc, letra, hour.format("%02d"), clock.min.format("%02d"), colH, colM, colA);
+            sx = drawTimeText(dc, letra, hour.format("%02d"), clock.min.format("%02d"), colH, colM, colA);
         }
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
         if (awake) {
-            dc.drawText(secX, CumeadaLayout.SEC_Y, Graphics.FONT_XTINY, clock.sec.format("%02d"), lm);
+            dc.drawText(sx, secY, Graphics.FONT_XTINY, clock.sec.format("%02d"), lm);
         }
-        dc.fillRectangle(C - 104, 144, 208, 1);
+        dc.fillRectangle(C - sc(104), sc(144), sc(208), 1);
 
         // ---- 2x2 grid (data chosen in the menu for each field) ----
         for (var p = 0; p < 4; p++) {
             var t = CumeadaOptions.get(CumeadaOptions.DADO1 + p);
             if (t == CumeadaOptions.DATA_NONE) { continue; }
-            var x0 = CELLS[p][0];
-            var y0 = CELLS[p][1];
+            var x0 = sc(CELLS[p][0]);
+            var y0 = sc(CELLS[p][1]);
             var v = dataValue(t, act, stats, settings);
-            drawIcon(dc, t, x0 + 8, y0 - 1);
+            drawIcon(dc, t, x0 + sc(8), y0 - 1);
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x0 + 20, y0, Graphics.FONT_SMALL, v[0], lm);
-            if (v[1] != null) { drawBar(dc, x0 + 20, y0 + 12, v[1], DATA_COLORS[t]); }
+            dc.drawText(x0 + sc(20), y0, Graphics.FONT_SMALL, v[0], lm);
+            if (v[1] != null) { drawBar(dc, x0 + sc(20), y0 + sc(12), v[1], DATA_COLORS[t]); }
         }
 
         // ---- Bluetooth (left of the elevation profile) ----
-        drawBluetooth(dc, CumeadaLayout.CH_X0 - 10, 219, settings.phoneConnected ? COL_BLUE : COL_DARK);
+        drawBluetooth(dc, chX0 - sc(10), sc(219), settings.phoneConnected ? COL_BLUE : COL_DARK);
 
         // ---- Elevation profile + altitude ----
         drawElevation(dc, colA);
         var alt = getAltitude();
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(CumeadaLayout.CH_X1 + 6, 219, Graphics.FONT_XTINY, alt != null ? alt.format("%d") + "m" : "--", lm);
+        dc.drawText(chX1 + sc(6), sc(219), Graphics.FONT_XTINY, alt != null ? alt.format("%d") + "m" : "--", lm);
 
         // ---- Status: notifications and battery ----
-        var by = CumeadaLayout.BY;
-        drawIcon(dc, 10, C - 26, by);
+        var by = statusY;
+        drawIcon(dc, 10, C - sc(26), by);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - 17, by, Graphics.FONT_XTINY, settings.notificationCount.format("%d"), lm);
+        dc.drawText(C - sc(17), by, Graphics.FONT_XTINY, settings.notificationCount.format("%d"), lm);
         var batt = stats.battery;
         var bcol = batt <= 20 ? COL_RED : 0x00FFAA;
-        drawBatteryIcon(dc, C + 8, by, batt, bcol);
+        drawBatteryIcon(dc, C + sc(8), by, batt, bcol);
         dc.setColor(bcol, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C + 19, by, Graphics.FONT_XTINY, batt.format("%d") + "%", lm);
+        dc.drawText(C + sc(19), by, Graphics.FONT_XTINY, batt.format("%d") + "%", lm);
     }
 
     // ---------- Data ----------
@@ -215,6 +260,30 @@ class CumeadaView extends WatchUi.WatchFace {
 
     // ---------- Drawing ----------
 
+    // fixed background: arc tracks, ticks (not over the arcs), divider lines, chart axis
+    function drawBackground(dc) {
+        dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(ARC_W);
+        dc.drawArc(C, C, ARC_R, Graphics.ARC_CLOCKWISE, 225, 135);
+        dc.drawArc(C, C, ARC_R, Graphics.ARC_COUNTER_CLOCKWISE, 315, 45);
+        var rOut = sc(125);
+        for (var i = 0; i < 120; i++) {
+            var deg = i * 3;
+            if ((deg >= 45 && deg <= 135) || (deg >= 225 && deg <= 315)) { continue; }
+            var a = Math.toRadians(deg - 90);
+            var major = (i % 10 == 0);
+            var r1 = sc(major ? 113 : 118);
+            dc.setColor(major ? COL_WHITE : COL_DARK, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(major ? 2 : 1);
+            dc.drawLine(C + r1 * Math.cos(a), C + r1 * Math.sin(a), C + rOut * Math.cos(a), C + rOut * Math.sin(a));
+        }
+        dc.setPenWidth(1);
+        dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(C, sc(150), 1, sc(56));
+        dc.fillRectangle(C - sc(100), sc(177), sc(200), 1);
+        dc.drawLine(chX0, chYB, chX1, chYB);
+    }
+
     // Time with a font (Garmin, Condensed or Italic); returns the x for the seconds
     function drawTimeText(dc, letra, hStr, mStr, colH, colM, colA) {
         var font = Graphics.FONT_NUMBER_HOT;
@@ -229,8 +298,8 @@ class CumeadaView extends WatchUi.WatchFace {
         var wH = dc.getTextWidthInPixels(hStr, font);
         var wC = dc.getTextWidthInPixels(":", font);
         var wM = dc.getTextWidthInPixels(mStr, font);
-        var x = C - 8 - (wH + wC + wM) / 2;
-        var y = 106;                                   // vertical centre of the time area
+        var x = C - sc(8) - (wH + wC + wM) / 2;
+        var y = sc(106);                                   // vertical centre of the time area
         var just = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(colH, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, font, hStr, just);
@@ -243,7 +312,7 @@ class CumeadaView extends WatchUi.WatchFace {
 
     function drawDigit(dc, pos, d, color) {
         var mask = CumeadaLayout.DIGIT_MASK[d];
-        var polys = CumeadaLayout.SEG_POLYS[pos];
+        var polys = segPolys[pos] as Array;
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         for (var s = 0; s < 7; s++) {
             if ((mask & (1 << s)) != 0) { dc.fillPolygon(polys[s]); }
@@ -274,10 +343,10 @@ class CumeadaView extends WatchUi.WatchFace {
 
     function drawBar(dc, x, y, pct, color) {
         dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x, y, CumeadaLayout.BAR_W, 3);
+        dc.fillRectangle(x, y, barW, 3);
         if (pct > 1.0) { pct = 1.0; }
         if (pct <= 0.0) { return; }
-        var w = (CumeadaLayout.BAR_W * pct).toNumber();
+        var w = (barW * pct).toNumber();
         if (w < 2) { w = 2; }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(x, y, w, 3);
@@ -366,9 +435,9 @@ class CumeadaView extends WatchUi.WatchFace {
         if (elevPts == null) { return; }
         var ep = elevPts as Array<Array<Number>>;
         var n = ep.size();
-        var poly = [[CumeadaLayout.CH_X0, CumeadaLayout.CH_YB]];
+        var poly = [[chX0, chYB]];
         for (var i = 0; i < n; i++) { poly.add(ep[i]); }
-        poly.add([CumeadaLayout.CH_X1, CumeadaLayout.CH_YB]);
+        poly.add([chX1, chYB]);
         dc.setColor(COL_CHART, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon(poly);
         dc.setColor(lineColor, Graphics.COLOR_TRANSPARENT);
@@ -417,12 +486,12 @@ class CumeadaView extends WatchUi.WatchFace {
         }
         var range = mx - mn;
         if (range < 20.0) { mn -= (20.0 - range) / 2; range = 20.0; }
-        var w = CumeadaLayout.CH_X1 - CumeadaLayout.CH_X0;
-        var h = CumeadaLayout.CH_H - 3;
+        var w = chX1 - chX0;
+        var h = chH - 3;
         elevPts = new Array<Array<Number>>[buckets];
         for (var b = 0; b < buckets; b++) {
-            var x = CumeadaLayout.CH_X0 + (w * b) / (buckets - 1);
-            var y = CumeadaLayout.CH_YB - 2 - (h * (pts[b] - mn) / range).toNumber();
+            var x = chX0 + (w * b) / (buckets - 1);
+            var y = chYB - 2 - (h * (pts[b] - mn) / range).toNumber();
             elevPts[b] = [x, y];
         }
     }

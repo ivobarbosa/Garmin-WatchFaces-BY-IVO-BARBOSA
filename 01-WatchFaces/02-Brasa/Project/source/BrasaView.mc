@@ -39,7 +39,11 @@ class BrasaView extends WatchUi.WatchFace {
     function onLayout(dc) {
         cx = dc.getWidth() / 2;
         cy = dc.getHeight() / 2;
+        FaceScale.init(dc);
     }
+
+    // design value (260 px screen) -> device pixels
+    function s(v) { return FaceScale.s(v); }
 
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
@@ -65,49 +69,49 @@ class BrasaView extends WatchUi.WatchFace {
         var today = shortInfo.day_of_week - 1; // 0 = Sunday
         for (var i = 0; i < 7; i++) {
             dc.setColor(i == today ? colA : C_DARK, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx + (i - 3) * 17, 42, Graphics.FONT_XTINY, dayLetters[i], center);
+            dc.drawText(cx + s((i - 3) * 17), s(42), Graphics.FONT_XTINY, dayLetters[i], center);
         }
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(cx + (today - 3) * 17 - 5, 52, 10, 2);
+        dc.fillRectangle(cx + s((today - 3) * 17) - 5, s(52), 10, 2);
 
         // ---- Date ----
         var medInfo = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         dc.setColor(C_GREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, 70, Graphics.FONT_TINY, (medInfo.day.format("%d") + " " + medInfo.month).toUpper(), center);
+        dc.drawText(cx, s(70), Graphics.FONT_TINY, (medInfo.day.format("%d") + " " + medInfo.month).toUpper(), center);
 
         // ---- Time ----
         var clock = System.getClockTime();
-        var ty = cy - 2;
+        var ty = cy - s(2);
         var xEnd = hourFont.drawTime(dc, cx, ty, FaceOptions.get(FaceConfig.LETRAHORA),
             FaceHourFont.hourText(clock), clock.min.format("%02d"), colH, C_DARK, colM);
         if (awake) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xEnd + 3, ty - 22, Graphics.FONT_XTINY, clock.sec.format("%02d"), just);
+            dc.drawText(xEnd + 3, ty - s(22), Graphics.FONT_XTINY, clock.sec.format("%02d"), just);
         }
 
         // ---- Data row (3 fields) ----
         for (var p = 0; p < 3; p++) {
             var t = FaceOptions.get(FaceConfig.DADO1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
-            var x = cx + (p - 1) * 62;
-            FaceData.drawIcon(dc, t, x, 172);
+            var x = cx + s((p - 1) * 62);
+            FaceData.drawIcon(dc, t, x, s(172));
             var txt = (t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0];
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x, 192, Graphics.FONT_TINY, txt, center);
+            dc.drawText(x, s(192), Graphics.FONT_TINY, txt, center);
         }
 
         // ---- Battery + solar (fixed) ----
         var stats = System.getSystemStats();
         var batt = stats.battery;
         var bCol = batt <= 20 ? C_RED : (batt <= 50 ? C_AMBER : C_WHITE);
-        drawBattery(dc, cx - 50, 224, batt, bCol);
+        drawBattery(dc, cx - s(50), s(224), batt, bCol);
         dc.setColor(bCol, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx - 34, 224, Graphics.FONT_XTINY, batt.format("%d") + "%", just);
+        dc.drawText(cx - s(34), s(224), Graphics.FONT_XTINY, batt.format("%d") + "%", just);
 
         var solar = (stats has :solarIntensity) ? stats.solarIntensity : null;
-        drawSun(dc, cx + 16, 224, C_YELLOW);
+        drawSun(dc, cx + s(16), s(224), C_YELLOW);
         dc.setColor(C_YELLOW, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx + 28, 224, Graphics.FONT_XTINY,
+        dc.drawText(cx + s(28), s(224), Graphics.FONT_XTINY,
             (solar != null && solar >= 0) ? solar.format("%d") + "%" : "--", just);
     }
 
@@ -118,7 +122,7 @@ class BrasaView extends WatchUi.WatchFace {
         var lit = (pct * 60).toNumber();
         for (var i = 0; i < 60; i++) {
             var a = Math.toRadians(i * 6 - 90);
-            var rIn = (i % 5 == 0) ? 114 : 119;
+            var rIn = s((i % 5 == 0) ? 114 : 119);
             var col = C_DARK;
             if (i < lit) {
                 if (i < 15)      { col = C_YELLOW; }
@@ -129,7 +133,7 @@ class BrasaView extends WatchUi.WatchFace {
             dc.setColor(col, Graphics.COLOR_TRANSPARENT);
             dc.setPenWidth(i % 5 == 0 ? 4 : 3);
             dc.drawLine(cx + rIn * Math.cos(a), cy + rIn * Math.sin(a),
-                        cx + 128 * Math.cos(a), cy + 128 * Math.sin(a));
+                        cx + s(128) * Math.cos(a), cy + s(128) * Math.sin(a));
         }
         dc.setPenWidth(1);
     }
