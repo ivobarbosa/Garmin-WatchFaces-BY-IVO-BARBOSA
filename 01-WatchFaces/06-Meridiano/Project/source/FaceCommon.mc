@@ -242,14 +242,20 @@ module FaceData {
 
     function bodyBattery() {
         if ((Toybox has :SensorHistory) && (SensorHistory has :getBodyBatteryHistory)) {
-            return firstValue(SensorHistory.getBodyBatteryHistory({:period => 1}));
+            return firstValue(SensorHistory.getBodyBatteryHistory({:period => new Time.Duration(7200), :order => SensorHistory.ORDER_NEWEST_FIRST}));
         }
         return null;
     }
 
+    // current stress: ActivityMonitor (API 5+) first, then the newest valid sample of the last 2 hours
+    // (the newest sample is often empty: stress is not measured while moving)
     function stress() {
+        var act = ActivityMonitor.getInfo();
+        if (act != null && (act has :stressScore) && act.stressScore != null && act.stressScore >= 0) {
+            return act.stressScore;
+        }
         if ((Toybox has :SensorHistory) && (SensorHistory has :getStressHistory)) {
-            return firstValue(SensorHistory.getStressHistory({:period => 1}));
+            return firstValue(SensorHistory.getStressHistory({:period => new Time.Duration(7200), :order => SensorHistory.ORDER_NEWEST_FIRST}));
         }
         return null;
     }
@@ -263,10 +269,14 @@ module FaceData {
         return null;
     }
 
+    // newest valid sample of a sensor history (skips empty samples, at most 120)
     function firstValue(it) {
         if (it == null) { return null; }
-        var s = it.next();
-        if (s != null && s.data != null) { return s.data.toNumber(); }
+        for (var i = 0; i < 120; i++) {
+            var s = it.next();
+            if (s == null) { return null; }
+            if (s.data != null && s.data >= 0) { return s.data.toNumber(); }
+        }
         return null;
     }
 
