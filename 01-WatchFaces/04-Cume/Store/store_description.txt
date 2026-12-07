@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Cume e um mostrador outdoor com muita informacao num so ecra, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+Cume e um mostrador outdoor com muita informacao num so ecra, pensado para relogios redondos com ecra MIP (240 a 280 px).
 
 - Hora grande e legivel, segundos quando levantas o pulso
 - Nascer e por do sol
@@ -21,11 +21,11 @@ Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do te
 O perfil de elevacao aparece quando o relogio tem historico de altitude.
 
 Criado por Ivo Barbosa.
-Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Cume is a data-rich outdoor watch face designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+Cume is a data-rich outdoor watch face designed for round watches with a MIP screen (240 to 280 px).
 
 - Large, readable time with seconds on wrist turn
 - Sunrise and sunset times
@@ -40,13 +40,13 @@ Sunrise/sunset need a recent location (GPS or phone weather).
 The elevation profile appears once the watch has altitude history.
 
 Created by Ivo Barbosa.
-Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
-1.1.0 - Customisation: time font (LCD, Garmin, Condensed, Italic), colours and data fields.
+1.1.0 - Customisation: time font (LCD, System, Condensed, Italic), colours and data fields.
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
-1.1.0 - Personalizacao: letra da hora (LCD, Garmin, Condensada, Italico), cores e dados de cada posicao.
+1.1.0 - Personalizacao: letra da hora (LCD, Sistema, Condensada, Italico), cores e dados de cada posicao.
 1.0.0 - Primeira versao.

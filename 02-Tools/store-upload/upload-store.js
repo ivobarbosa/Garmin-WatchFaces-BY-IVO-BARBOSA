@@ -4,9 +4,13 @@
 // watch face from its Store\ folder and ASKS IN THE CONSOLE before every Submit / publish.
 //
 //   node upload-store.js --faces Serra[,Farol] [--version 1.1.0] [--update] [--beta] [--dry-run]
+//   --yes       answer "s" to the Submit questions (only when you have already decided to submit)
 //
 //   (default)   new app: Store\<Name>.iq, texts from Store\store_description.txt, images from Store\
 //   --update    new version of an app that is already in the store (storeAppId in faces.json)
+//   --resubmit  edit the details of an app in the store (descriptions, What's New, contact email) and submit
+//               them again, e.g. after a rejection; the .iq and the images are not changed
+//   --cover     with --resubmit: also replace the cover image (store list icon) with Store\icon_500.png
 //   --version   version to send; default = first line of RELEASE NOTES in store_description.txt
 //   --beta      mark as beta app (new apps only)
 //   --dry-run   fill everything, never submit
@@ -26,14 +30,17 @@ const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
 
 // ---------- arguments ----------
 function parseArgs(argv) {
-  const a = { faces: [], update: false, beta: false, dryRun: false, version: null };
+  const a = { faces: [], update: false, resubmit: false, cover: false, beta: false, dryRun: false, yes: false, version: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].toLowerCase();
     if (k === '--faces' || k === '-faces') a.faces = (argv[++i] || '').split(',').map(s => s.trim()).filter(Boolean);
     else if (k === '--version' || k === '-version') a.version = argv[++i];
     else if (k === '--update' || k === '-update') a.update = true;
+    else if (k === '--resubmit' || k === '-resubmit') a.resubmit = true;
+    else if (k === '--cover' || k === '-cover') a.cover = true;
     else if (k === '--beta' || k === '-beta') a.beta = true;
     else if (k === '--dry-run' || k === '-dryrun') a.dryRun = true;
+    else if (k === '--yes' || k === '-yes') a.yes = true;   // answer "s" to every question (the user already confirmed)
     else throw new Error(`Argumento desconhecido: ${argv[i]}`);
   }
   if (!a.faces.length) throw new Error('Indica os mostradores: --faces Serra,Farol');
@@ -81,12 +88,13 @@ function loadFace(name, args, config) {
   const cfg = (config.faces || {})[name] || {};
   const files = { iq: path.join(store, `${name}.iq`), hero: path.join(store, 'hero_1440x720.png'),
                   cover: path.join(store, 'icon_500.png'), screen: path.join(store, 'screenshot.png') };
-  for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
+  if (args.resubmit && args.cover && !fs.existsSync(files.cover)) throw new Error(`${name}: falta ${files.cover}`);
+  if (!args.resubmit) for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
   if (!t.en || !t.pt) throw new Error(`${name}: falta DESCRIPTION (EN) ou (PT) em store_description.txt`);
   if (t.en.length > 4000 || t.pt.length > 4000) throw new Error(`${name}: descrição com mais de 4000 caracteres`);
-  if (!args.update && !cfg.category) throw new Error(`${name}: falta "category" em faces.json`);
-  if (args.update && !cfg.storeAppId) throw new Error(`${name}: falta "storeAppId" em faces.json`);
-  if (!args.update && cfg.storeAppId && !args.dryRun)
+  if (!args.update && !args.resubmit && !cfg.category) throw new Error(`${name}: falta "category" em faces.json`);
+  if ((args.update || args.resubmit) && !cfg.storeAppId) throw new Error(`${name}: falta "storeAppId" em faces.json`);
+  if (!args.update && !args.resubmit && cfg.storeAppId && !args.dryRun)
     throw new Error(`${name}: já está na loja (${cfg.storeAppId}); para uma versão nova usa --update`);
   return { name, dir, version, whatsNewEn, whatsNewPt, title: t.name || name, en: t.en, pt: t.pt,
            category: cfg.category, storeAppId: cfg.storeAppId, appId: manifestId(dir), files };
@@ -120,7 +128,11 @@ async function startChrome() {
   throw new Error('O Chrome não arrancou (a porta 9333 está ocupada ou o perfil já está aberto?)');
 }
 let rl;
-async function ask(q) { return (await rl.question(q)).trim().toLowerCase(); }
+let AUTO_YES = false;   // set by --yes
+async function ask(q) {
+  if (AUTO_YES) { console.log(q + 's (--yes)'); return 's'; }
+  return (await rl.question(q)).trim().toLowerCase();
+}
 
 async function ensureLoggedIn(page) {
   await page.goto(`${BASE}/developer/dashboard`);
@@ -210,7 +222,7 @@ async function uploadNew(page, f, args) {
   for (const id of ['privacy-no', 'antplusprofiles-no', 'regionallimits-no', 'iconsForDevice-no',
                     'review-notification-yes', 'migration-yes', 'merchantPaymentModel-no']) await page.check('#' + id);
   const cfg = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
-  await page.fill('#email', cfg.contactEmail);
+  await page.fill('#email', contactEmail());
   await page.fill('#sourceCode', cfg.sourceCodeUrl);
   // Portuguese (Portugal)
   await page.selectOption('#lang-select', 'pt_PT');
@@ -257,6 +269,69 @@ async function uploadNew(page, f, args) {
   return storeId;
 }
 
+// ---------- edit the details of an app in the store and submit them again (e.g. after a rejection) ----------
+// Updates the EN/PT descriptions, What's New and the contact email; the .iq and the images stay as they are.
+async function resubmit(page, f, args) {
+  await page.goto(`${BASE}/apps/${f.storeAppId}`);
+  await page.waitForTimeout(3000);
+  const status = (await page.locator('body').innerText()).match(/App (rejected|pending|approved)/i);
+  console.log(`\n${f.name}: estado na loja: ${status ? status[0] : '?'}`);
+  await page.getByRole('button', { name: 'Edit Details' }).click();
+  await page.locator('#app-desc-en').waitFor();
+  // only the open language tab is in the page. The Portuguese (Portugal) tab button comes after the language
+  // list (the footer also has a "Português (Portugal)" button that changes the site language)
+  const ptTab = page.locator('#lang-select').locator('xpath=following::button[normalize-space()="Português (Portugal)"][1]');
+  const enTab = page.locator('#lang-select').locator('xpath=following::button[normalize-space()="English"][1]');
+  const val = id => page.evaluate(i => document.getElementById(i)?.value || '', id);
+  // Portuguese first, then English (and check that the Portuguese text survives the tab change)
+  await ptTab.click();
+  await page.locator('#app-desc-pt_PT').waitFor();
+  await page.fill('#app-desc-pt_PT', f.pt);
+  if (await page.locator('#app-whats-new-pt_PT').count()) await page.fill('#app-whats-new-pt_PT', f.whatsNewPt);
+  await enTab.click();
+  await page.locator('#app-desc-en').waitFor();
+  await page.fill('#app-desc-en', f.en);
+  await page.fill('#app-whats-new-en', f.whatsNewEn);
+  await page.fill('#email', contactEmail());
+  await ptTab.click();
+  await page.locator('#app-desc-pt_PT').waitFor();
+  const pt = await val('app-desc-pt_PT');
+  await enTab.click();
+  await page.locator('#app-desc-en').waitFor();
+  const s = { en: await val('app-desc-en'), wn: await val('app-whats-new-en'), email: await val('email') };
+  console.log(`  descrição EN: "${s.en.split('\n')[0].slice(0, 110)}..." (${s.en.length} caracteres)`);
+  console.log(`  descrição PT: "${pt.split('\n')[0].slice(0, 110)}..." (${pt.length} caracteres)`);
+  console.log(`  novidades: "${s.wn}"; email preenchido: ${s.email ? 'sim' : 'NÃO'}`);
+  if (s.en !== f.en || pt !== f.pt || !s.email) throw new Error('o formulário não ficou com os textos esperados; vê a janela do Chrome');
+  if (args.cover) {
+    // --cover: replace the cover image (store list icon) with Store\icon_500.png. Its file input is the first one
+    // after the "Cover Image & Icons" heading (with the English tab open).
+    const sel = '//*[self::h2 or self::h3 or self::h4][contains(normalize-space(),"Cover Image")]';
+    const before = await page.locator(`xpath=${sel}/following::img[@alt="preview"][1]`).getAttribute('src');
+    await page.locator(`xpath=${sel}/following::input[@type="file"][1]`).setInputFiles(f.files.cover);
+    await afterFile(page, 'a imagem de capa');
+    const prev = page.locator(`xpath=${sel}/following::img[@alt="preview"][1]`);
+    const t0 = Date.now();
+    let info = null;
+    while (Date.now() - t0 < 30000) {
+      info = await prev.evaluate(e => ({ src: e.src, w: e.naturalWidth, h: e.naturalHeight })).catch(() => null);
+      if (info && info.src !== before && info.w > 0) break;
+      await page.waitForTimeout(500);
+    }
+    if (!info || info.src === before || info.w !== 500 || info.h !== 500)
+      throw new Error(`a capa não foi trocada (pré-visualização: ${info ? info.w + 'x' + info.h : '?'})`);
+    console.log(`  capa: ${path.basename(f.files.cover)} carregada (${info.w}x${info.h})`);
+  }
+  if (args.dryRun) { console.log('  --dry-run: formulário preenchido, não submeto.'); return null; }
+  if (await ask(`Submeter de novo ${f.name} para revisão? (s/N) `) !== 's') { console.log('  Não submetido.'); return null; }
+  await page.locator('main button').filter({ hasText: /^Submit$/ }).last().click();
+  await page.waitForURL(/\/apps\/[0-9a-f-]{36}$/, { timeout: 5 * 60000 }).catch(() => {});
+  const errs = await fieldErrors(page);
+  if (errs.length) throw new Error('a Garmin mostrou erros: ' + errs.join(' | '));
+  console.log(`  Submetido: ${page.url()}`);
+  return f.storeAppId;
+}
+
 // ---------- new version of an existing app ----------
 async function uploadUpdate(page, f, args) {
   await page.goto(`${BASE}/apps/${f.storeAppId}`);
@@ -292,18 +367,29 @@ async function uploadUpdate(page, f, args) {
   throw new Error('Sem resposta da Garmin depois de 5 minutos; vê a janela do Chrome.');
 }
 
+// The store contact email (Garmin sends the review result there) lives only on this PC, in contact.local.json
+// ({ "contactEmail": "..." }, ignored by git), so it never goes to GitHub.
+const LOCAL_FILE = path.join(__dirname, 'contact.local.json');
+function contactEmail() {
+  const e = fs.existsSync(LOCAL_FILE) ? JSON.parse(fs.readFileSync(LOCAL_FILE, 'utf8')).contactEmail : null;
+  if (!e) throw new Error(`Falta o email de contacto em ${LOCAL_FILE} ({ "contactEmail": "..." })`);
+  return e;
+}
+
 // ---------- main ----------
 (async () => {
   let args, config;
   try {
     args = parseArgs(process.argv.slice(2));
+    AUTO_YES = args.yes;
     config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
+    if (!args.dryRun) contactEmail();   // fail early if the local contact email is missing
   } catch (e) { console.error(e.message); process.exit(2); }
   const faces = [];
   for (const n of args.faces) {
     try { faces.push(loadFace(n, args, config)); } catch (e) { console.error(e.message); process.exit(2); }
   }
-  console.log('A enviar: ' + faces.map(f => `${f.name} ${f.version}`).join(', ') + (args.update ? ' (nova versão)' : ' (app nova)'));
+  console.log('A enviar: ' + faces.map(f => `${f.name} ${f.version}`).join(', ') + (args.resubmit ? ' (editar e submeter de novo)' : args.update ? ' (nova versão)' : ' (app nova)'));
 
   rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   // Garmin's login page refuses a browser started in automation mode, so Chrome is started as a normal
@@ -317,9 +403,9 @@ async function uploadUpdate(page, f, args) {
     await ensureLoggedIn(page);
     for (const f of faces) {
       try {
-        const id = args.update ? await uploadUpdate(page, f, args) : await uploadNew(page, f, args);
+        const id = args.resubmit ? await resubmit(page, f, args) : args.update ? await uploadUpdate(page, f, args) : await uploadNew(page, f, args);
         results.push(`${f.name}: ${id ? 'enviado' : 'não enviado'}`);
-        if (id && !args.update) {
+        if (id && !args.update && !args.resubmit) {
           const c = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
           c.faces[f.name] = { ...(c.faces[f.name] || {}), storeAppId: id };
           fs.writeFileSync(CONFIG_FILE, JSON.stringify(c, null, 2) + '\n');

@@ -15,7 +15,7 @@ Mostrador em tons quentes com anel de marcas que acende com os passos.
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e do anel
 
 Criado por Ivo Barbosa.
-Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Warm-toned face with a tick ring that lights up with your steps.
@@ -28,12 +28,12 @@ Warm-toned face with a tick ring that lights up with your steps.
 - Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and in the ring
 
 Created by Ivo Barbosa.
-Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
-1.1.0 - Customisation: time font (LCD, Garmin, Condensed, Italic), colours and data fields.
+1.1.0 - Customisation: time font (LCD, System, Condensed, Italic), colours and data fields.
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
-1.1.0 - Personalizacao: letra da hora (LCD, Garmin, Condensada, Italico), cores e dados de cada posicao.
+1.1.0 - Personalizacao: letra da hora (LCD, Sistema, Condensada, Italico), cores e dados de cada posicao.
 1.0.0 - Primeira versao.

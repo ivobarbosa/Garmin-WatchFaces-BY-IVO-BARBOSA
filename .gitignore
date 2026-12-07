@@ -25,3 +25,4 @@ HANDOFF.md
 **/store-upload/node_modules/
 **/store-upload/.chrome-profile/
 **/store-upload/package-lock.json
+**/store-upload/contact.local.json

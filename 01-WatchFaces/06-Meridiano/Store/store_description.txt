@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Meridiano e um mostrador utilitario com um anel de 24 horas que mostra o dia e a noite, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+Meridiano e um mostrador utilitario com um anel de 24 horas que mostra o dia e a noite, pensado para relogios redondos com ecra MIP (240 a 280 px).
 
 - Anel de 24 horas com o arco do dia (do nascer ao por do sol) e um marcador da hora atual
 - Hora grande e legivel, segundos quando levantas o pulso, AM/PM no modo 12 h
@@ -20,11 +20,11 @@ Meridiano e um mostrador utilitario com um anel de 24 horas que mostra o dia e a
 O nascer/por do sol e o arco do dia precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
 
 Criado por Ivo Barbosa.
-Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Meridiano is a utility watch face with a 24-hour ring that shows day and night, designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+Meridiano is a utility watch face with a 24-hour ring that shows day and night, designed for round watches with a MIP screen (240 to 280 px).
 
 - 24-hour ring with the daylight arc (sunrise to sunset) and a marker at the current time of day
 - Large, readable time with seconds on wrist turn, AM/PM in 12 h mode
@@ -38,11 +38,13 @@ Meridiano is a utility watch face with a 24-hour ring that shows day and night, 
 Sunrise/sunset and the daylight arc need a recent location (GPS or phone weather).
 
 Created by Ivo Barbosa.
-Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.0.1 - Stress and Body Battery now show the latest valid reading instead of "--".
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.0.1 - Stress e Body Battery mostram agora a ultima leitura valida em vez de "--".
 1.0.0 - Primeira versao.

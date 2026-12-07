@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Serra e um mostrador utilitario com muita informacao num so ecra, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+Serra e um mostrador utilitario com muita informacao num so ecra, pensado para relogios redondos com ecra MIP (240 a 280 px).
 
 - Hora grande e legivel, com barra vertical dos segundos quando levantas o pulso
 - Escala de 24 horas com marcador da hora do dia
@@ -21,11 +21,11 @@ Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do te
 A meteorologia vem do telemovel. O grafico de altitude aparece quando o relogio tem historico de altitude.
 
 Criado por Ivo Barbosa.
-Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Serra is a data-rich utility watch face designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+Serra is a data-rich utility watch face designed for round watches with a MIP screen (240 to 280 px).
 
 - Large, readable time with a vertical seconds bar on wrist turn
 - 24-hour scale with a time-of-day marker
@@ -41,7 +41,7 @@ Sunrise/sunset need a recent location (GPS or phone weather).
 Weather comes from the phone. The altitude chart appears once the watch has altitude history.
 
 Created by Ivo Barbosa.
-Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES

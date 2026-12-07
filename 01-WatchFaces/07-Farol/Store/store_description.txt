@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sobre fundo preto, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sobre fundo preto, pensado para relogios redondos com ecra MIP (240 a 280 px).
 
 - Hora muito grande: horas em branco (com riscas diagonais opcionais) e minutos em laranja
 - Segundos quando levantas o pulso e caixa com o numero de notificacoes
@@ -23,10 +23,10 @@ A temperatura vem da meteorologia do telemovel.
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 Criado por Ivo Barbosa.
-Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
-Farol is a bold, highly readable digital watch face with a two-tone time on a black background, designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+Farol is a bold, highly readable digital watch face with a two-tone time on a black background, designed for round watches with a MIP screen (240 to 280 px).
 
 - Very large time: white hours (with optional diagonal hatching) and orange minutes
 - Seconds on wrist turn and a notification count box
@@ -43,7 +43,7 @@ Temperature comes from the phone weather.
 Fonts: Roboto and Anton (SIL Open Font License).
 
 Created by Ivo Barbosa.
-Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
 1.0.0 - First version.

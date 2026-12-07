@@ -78,6 +78,14 @@ powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Cume -
   app id into `faces.json`.
 - `-Update`: new version of an app already in the store (`storeAppId` in `faces.json`); it asks before
   "Upload and publish". `-Version` defaults to the first line of `RELEASE NOTES`. `-Beta` marks a new app as beta.
+- `-Resubmit`: opens "Edit Details" of an app already in the store, fills the EN/PT descriptions, What's New and the
+  contact email again and asks before Submit (e.g. after a rejection). The .iq and the images are not changed.
+- `-Resubmit -Cover` also replaces the cover image (the store list icon) with `Store\icon_500.png`. Make the icon
+  from the real screen with `02-Tools\build-icons.ps1 [-Faces Meridiano]` (reads `Store\screenshot.png`, draws it
+  inside a watch case, 500x500). Editing the details of an approved app was published at once (no new review).
+- `-Yes` answers "s" to every question: only when you have already decided to submit.
+- Contact email: in `02-Tools\store-upload\contact.local.json` (`{ "contactEmail": "..." }`), only on this PC
+  (`.gitignore`). Garmin sends the review result (and the rejection reason) to that address.
 - Garmin refuses a second *new* app with the same manifest id ("The manifest app ID is already in use"): use `-Update`.
 
 ## Test in the simulator (optional)

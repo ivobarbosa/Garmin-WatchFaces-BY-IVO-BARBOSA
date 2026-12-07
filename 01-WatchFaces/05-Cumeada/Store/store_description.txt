@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Mostrador outdoor com numeros LCD e muita informacao num so ecra, pensado para os relogios fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix e Enduro (ecra MIP).
+Mostrador outdoor com numeros LCD e muita informacao num so ecra, pensado para relogios redondos com ecra MIP (240 a 280 px).
 
 - Hora em LCD por segmentos, segundos com o pulso levantado
 - Dias da semana e data
@@ -16,10 +16,10 @@ Mostrador outdoor com numeros LCD e muita informacao num so ecra, pensado para o
 - Personalizavel no relogio: cores das horas, minutos e destaque; dado de cada posicao e de cada arco
 
 Criado por Ivo Barbosa.
-Gostas do mostrador? Oferece-me um cafe: https://ko-fi.com/ivobarbosa
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
-Data-rich outdoor face with LCD-style numerals, designed for fenix 7, fenix 8 Solar, fenix 9 Pro Solar, tactix and Enduro watches (MIP screen).
+Data-rich outdoor face with LCD-style numerals, designed for round watches with a MIP screen (240 to 280 px).
 
 - LCD segment time, seconds on wrist turn
 - Weekday strip and date
@@ -30,7 +30,7 @@ Data-rich outdoor face with LCD-style numerals, designed for fenix 7, fenix 8 So
 - Customizable on the watch: hour, minute and accent colors; data shown in each slot and arc
 
 Created by Ivo Barbosa.
-Enjoy this face? Buy me a coffee: https://ko-fi.com/ivobarbosa
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
 1.0.0 - First version.
