@@ -39,12 +39,15 @@ foreach ($f in $dirs) {
     New-Item -ItemType Directory -Force -Path $store | Out-Null
     $out = Join-Path $store "$name.iq"
     if (Test-Path $out) { Remove-Item $out -Force }
+    $version = $null
+    try { $version = & (Join-Path $PSScriptRoot "common\gen_version.ps1") -Project (Join-Path $f.FullName "Project") } catch { Write-Host "$_" -ForegroundColor Red }
+    if (-not $version) { Write-Host "$name : no version" -ForegroundColor Red; exit 1 }
     $lines = & $monkeyc -e -f (Join-Path $f.FullName "Project\monkey.jungle") -o $out -y $key -r -w 2>&1 | ForEach-Object { "$_" }
     $ok = ($LASTEXITCODE -eq 0 -and (Test-Path $out))
     $warn = @($lines | Where-Object { $_ -match "WARNING" })
     $err  = @($lines | Where-Object { $_ -match "ERROR" })
     if ($ok) {
-        Write-Host ("{0,-10} OK     {1} ({2:N0} KB)  warnings: {3}" -f $name, $out, ((Get-Item $out).Length / 1KB), $warn.Count) -ForegroundColor $(if ($warn.Count) { "Yellow" } else { "Green" })
+        Write-Host ("{0,-10} {4,-7} OK     {1} ({2:N0} KB)  warnings: {3}" -f $name, $out, ((Get-Item $out).Length / 1KB), $warn.Count, $version) -ForegroundColor $(if ($warn.Count) { "Yellow" } else { "Green" })
     } else {
         $failed++
         Write-Host ("{0,-10} FAILED" -f $name) -ForegroundColor Red

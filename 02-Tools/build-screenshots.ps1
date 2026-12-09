@@ -51,6 +51,7 @@ foreach ($d in $dirs) {
     $name = $d.Name -replace '^\d\d-', ''
     if ($Faces -and $Faces -notcontains $name) { continue }
     $prg = Join-Path $tmp "$name.prg"
+    & (Join-Path $PSScriptRoot "common\gen_version.ps1") -Project (Join-Path $d.FullName "Project") | Out-Null
     $out = & $monkeyc -d fenix7pro -f (Join-Path $d.FullName "Project\monkey.jungle") -o $prg -y $key 2>&1 | ForEach-Object { "$_" }
     if (-not (Test-Path $prg)) { Write-Host "$name : build failed`n$($out -join "`n")" -ForegroundColor Red; continue }
     Start-Process -FilePath $monkeydo -ArgumentList "`"$prg`"", 'fenix7pro' -WindowStyle Hidden

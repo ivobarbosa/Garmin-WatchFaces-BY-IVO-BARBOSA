@@ -29,7 +29,9 @@ if (-not (Test-Path $monkeyc)) { throw "Compiler not found at $monkeyc - check t
 $all = @([regex]::Matches((Get-Content (Join-Path $proj "manifest.xml") -Raw), 'iq:product id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
 $devices = if ($Device.Count -gt 0) { $Device } else { $all }
 
-Write-Host "Watch face : $name"
+$version = & (Join-Path $PSScriptRoot "common\gen_version.ps1") -Project $proj
+
+Write-Host "Watch face : $name $version"
 Write-Host "Devices    : $($devices -join ', ')"
 Write-Host "SDK        : $sdk"
 

@@ -134,8 +134,15 @@ module FaceMenu {
         }
         return new WatchUi.MenuItem(label, sub, id, {});
     }
+
+    // last row of the menu: version and author (FaceInfo.mc, generated when building); selecting it does nothing
+    const ABOUT = 900;
+    function about() as WatchUi.MenuItem {
+        return new WatchUi.MenuItem("Versão " + FaceInfo.VERSION, "por " + FaceInfo.AUTHOR, ABOUT, {});
+    }
 }
 
+// each App adds the last row with withAbout(), after any extra items of the watch face
 class FaceSettingsMenu extends WatchUi.Menu2 {
     function initialize() {
         Menu2.initialize({:title => FaceConfig.TITLE});
@@ -144,6 +151,11 @@ class FaceSettingsMenu extends WatchUi.Menu2 {
             var cur = FaceOptions.get(i);
             addItem(FaceMenu.item(FaceConfig.KINDS[i], FaceConfig.TITLES[i], names[cur], i, cur));
         }
+    }
+
+    function withAbout() as FaceSettingsMenu {
+        addItem(FaceMenu.about());
+        return self;
     }
 }
 
@@ -154,6 +166,7 @@ class FaceSettingsDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item) {
         var i = item.getId() as Number;
+        if (i == FaceMenu.ABOUT) { return; }
         var names = FaceOptions.names(FaceConfig.KINDS[i]);
         var cur = FaceOptions.get(i);
         var sub = new WatchUi.Menu2({:title => FaceConfig.TITLES[i]});

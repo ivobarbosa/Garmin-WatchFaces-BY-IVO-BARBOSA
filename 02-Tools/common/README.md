@@ -8,6 +8,8 @@ Author: Ivo Barbosa · Support (buy me a coffee): https://ko-fi.com/ivobarbosa
   side arcs (`FaceArc.draw`), time font (`FaceHourFont.get`, `drawTime`, `hourText`).
 - `gen_settings.ps1` (Windows) / `gen_settings.py` (Python) – reads the watch face `settings.txt` and generates
   `resources/properties|settings|strings/*.xml` and `source/FaceConfig.mc`.
+- `gen_version.ps1` – writes `source/FaceInfo.mc` (version and author, last row of the on-watch menu) from the first line of
+  `RELEASE NOTES` in `Store/store_description.txt`. The build scripts call it; never edit the version by hand.
 - `gen_fonts.ps1` (Windows) / `gen_fonts.py` (Python, needs the Anton/Roboto fonts) – generates the time fonts
   `resources/fonts/hora_lcd|hora_cond|hora_ital` + `fonts.xml` with the requested height.
   The Windows version draws the LCD segments and resizes Condensed/Italic from `base_fonts/`.
@@ -22,7 +24,7 @@ Heights used: Solar 52, Brasa 52, Aurora 61, Cume 51.
 `settings.txt`: 1st line = app name; then `Key|Title|type|default`
 (type: `font`, `color`, `data`, `arc`; the title is shown on the watch – text in brackets only appears in the phone app).
 
-In the App class: `getSettingsView() { return [new FaceSettingsMenu(), new FaceSettingsDelegate()]; }` and
+In the App class: `getSettingsView() { return [new FaceSettingsMenu().withAbout(), new FaceSettingsDelegate()]; }` and
 `onSettingsChanged() { WatchUi.requestUpdate(); }`.
 
 Cumeada has its own files (CumeadaOptions/CumeadaSettings) and was the reference implementation.

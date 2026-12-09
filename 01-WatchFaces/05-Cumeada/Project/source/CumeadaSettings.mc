@@ -35,6 +35,12 @@ module CumeadaMenu {
         }
         return new WatchUi.MenuItem(label, sub, id, {});
     }
+
+    // last row of the menu: version and author (FaceInfo.mc, generated when building); selecting it does nothing
+    const ABOUT = 900;
+    function about() as WatchUi.MenuItem {
+        return new WatchUi.MenuItem("Versão " + FaceInfo.VERSION, "por " + FaceInfo.AUTHOR, ABOUT, {});
+    }
 }
 
 // Main menu: one row per setting, with the current value below
@@ -46,6 +52,7 @@ class CumeadaSettingsMenu extends WatchUi.Menu2 {
             var cur = CumeadaOptions.get(i);
             addItem(CumeadaMenu.item(CumeadaOptions.KINDS[i], CumeadaOptions.TITLES[i], names[cur], i, cur));
         }
+        addItem(CumeadaMenu.about());
     }
 }
 
@@ -57,6 +64,7 @@ class CumeadaSettingsDelegate extends WatchUi.Menu2InputDelegate {
     // opens the option list of the chosen setting
     function onSelect(item) {
         var i = item.getId() as Number;
+        if (i == CumeadaMenu.ABOUT) { return; }
         var names = CumeadaOptions.names(CumeadaOptions.KINDS[i]);
         var cur = CumeadaOptions.get(i);
         var sub = new WatchUi.Menu2({:title => CumeadaOptions.TITLES[i]});

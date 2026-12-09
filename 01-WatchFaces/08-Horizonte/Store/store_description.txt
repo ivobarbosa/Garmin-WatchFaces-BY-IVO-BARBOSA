@@ -47,11 +47,13 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
 1.0.2 - The colour settings on the watch show each colour next to its name. The "Garmin" time font is now called "System".
 1.0.1 - Stress and Body Battery show the latest valid reading instead of "--". Sunrise and sunset use the last known location when there is no GPS or weather location.
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
 1.0.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
 1.0.1 - Stress e Body Battery mostram a ultima leitura valida em vez de "--". Nascer e por do sol usam a ultima localizacao conhecida quando nao ha GPS nem localizacao da meteorologia.
 1.0.0 - Primeira versao.

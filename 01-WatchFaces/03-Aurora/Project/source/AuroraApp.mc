@@ -13,7 +13,7 @@ class AuroraApp extends Application.AppBase {
 
     // on-watch customisation menu (FaceCommon.mc)
     function getSettingsView() {
-        return [ new FaceSettingsMenu(), new FaceSettingsDelegate() ];
+        return [ new FaceSettingsMenu().withAbout(), new FaceSettingsDelegate() ];
     }
 
     // settings changed (on the watch or in the phone app)

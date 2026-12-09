@@ -100,7 +100,8 @@ Every change to a face ends with all of these, so the manuals, the pictures, Git
 2. Manuals: if a setting or what a face shows changed, update section 7 of `03-Manuals\source\manual-pt.html`
    and `manual-en.html`; then `02-Tools\build-manuals.ps1` (the pictures are always refreshed).
 3. Version: a new first line in `RELEASE NOTES` and `RELEASE NOTES (PT)` of `Store\store_description.txt`, then
-   `build-all.ps1 -Release` and `build-store.ps1`.
+   `build-all.ps1 -Release` and `build-store.ps1`. The build scripts compile that version into the last row of the
+   on-watch menu (`common\gen_version.ps1` → `source\FaceInfo.mc`), so write the new line before building.
 4. Commit and push to GitHub.
 5. Store: `upload-store.ps1 -Faces ... -Update -Yes`, then `-Resubmit -Cover -Yes` (Portuguese What's New, icon
    and screen image), then `-Status` to check.

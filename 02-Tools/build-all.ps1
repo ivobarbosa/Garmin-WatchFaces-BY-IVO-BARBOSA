@@ -46,6 +46,10 @@ try {
     foreach ($f in $dirs) {
         $name = $f.Name -replace '^\d+-', ''
         $jungle = Join-Path $f.FullName "Project\monkey.jungle"
+        $version = $null
+        try { $version = & (Join-Path $PSScriptRoot "common\gen_version.ps1") -Project (Join-Path $f.FullName "Project") } catch { Write-Host "$_" -ForegroundColor Red }
+        if (-not $version) { Write-Host "$name : no version" -ForegroundColor Red; exit 1 }
+        Write-Host "$name $version"
         $devs = $Devices
         if ($devs.Count -eq 0) {
             $devs = @([regex]::Matches((Get-Content (Join-Path $f.FullName "Project\manifest.xml") -Raw), 'iq:product id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })

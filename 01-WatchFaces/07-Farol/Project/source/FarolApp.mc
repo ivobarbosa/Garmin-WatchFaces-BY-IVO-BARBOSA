@@ -13,7 +13,7 @@ class FarolApp extends Application.AppBase {
 
     // on-watch customisation menu (FaceCommon.mc + the extra Farol items in FarolView.mc)
     function getSettingsView() {
-        return [ new FarolSettingsMenu(), new FarolSettingsDelegate() ];
+        return [ new FarolSettingsMenu().withAbout(), new FarolSettingsDelegate() ];
     }
 
     // settings changed (on the watch or in the phone app)
