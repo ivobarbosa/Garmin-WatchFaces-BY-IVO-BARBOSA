@@ -26,3 +26,6 @@ HANDOFF.md
 **/store-upload/.chrome-profile/
 **/store-upload/package-lock.json
 **/store-upload/contact.local.json
+
+# Promotion material (social posts, images) - local only
+04-Promotion/
