@@ -10,7 +10,7 @@
 //   --update    new version of an app that is already in the store (storeAppId in faces.json)
 //   --resubmit  edit the details of an app in the store (descriptions, What's New, contact email) and submit
 //               them again, e.g. after a rejection; the .iq and the images are not changed
-//   --cover     with --resubmit: also replace the cover image (store list icon) with Store\icon_500.png
+//   --cover     with --resubmit: also replace the cover image (Store\icon_500.png) and the screen image (Store\screenshot.png)
 //   --version   version to send; default = first line of RELEASE NOTES in store_description.txt
 //   --beta      mark as beta app (new apps only)
 //   --dry-run   fill everything, never submit
@@ -286,6 +286,25 @@ async function showStatus(page, f) {
   return null;
 }
 
+// replaces the first image under a heading of the Edit Details form and waits for its preview
+async function replaceImage(page, heading, file, size, what) {
+  const sel = `//*[self::h2 or self::h3 or self::h4][contains(normalize-space(),"${heading}")]`;
+  const prev = page.locator(`xpath=${sel}/following::img[@alt="preview"][1]`);
+  const before = await prev.getAttribute("src");
+  await page.locator(`xpath=${sel}/following::input[@type="file"][1]`).setInputFiles(file);
+  await afterFile(page, what);
+  const t0 = Date.now();
+  let info = null;
+  while (Date.now() - t0 < 30000) {
+    info = await prev.evaluate(e => ({ src: e.src, w: e.naturalWidth, h: e.naturalHeight })).catch(() => null);
+    if (info && info.src !== before && info.w > 0) break;
+    await page.waitForTimeout(500);
+  }
+  if (!info || info.src === before || info.w !== size || info.h !== size)
+    throw new Error(`${what} não foi trocada (pré-visualização: ${info ? info.w + "x" + info.h : "?"})`);
+  console.log(`  ${what}: ${path.basename(file)} carregada (${info.w}x${info.h})`);
+}
+
 async function resubmit(page, f, args) {
   await page.goto(`${BASE}/apps/${f.storeAppId}`);
   await page.waitForTimeout(3000);
@@ -319,23 +338,10 @@ async function resubmit(page, f, args) {
   console.log(`  novidades: "${s.wn}"; email preenchido: ${s.email ? 'sim' : 'NÃO'}`);
   if (s.en !== f.en || pt !== f.pt || !s.email) throw new Error('o formulário não ficou com os textos esperados; vê a janela do Chrome');
   if (args.cover) {
-    // --cover: replace the cover image (store list icon) with Store\icon_500.png. Its file input is the first one
-    // after the "Cover Image & Icons" heading (with the English tab open).
-    const sel = '//*[self::h2 or self::h3 or self::h4][contains(normalize-space(),"Cover Image")]';
-    const before = await page.locator(`xpath=${sel}/following::img[@alt="preview"][1]`).getAttribute('src');
-    await page.locator(`xpath=${sel}/following::input[@type="file"][1]`).setInputFiles(f.files.cover);
-    await afterFile(page, 'a imagem de capa');
-    const prev = page.locator(`xpath=${sel}/following::img[@alt="preview"][1]`);
-    const t0 = Date.now();
-    let info = null;
-    while (Date.now() - t0 < 30000) {
-      info = await prev.evaluate(e => ({ src: e.src, w: e.naturalWidth, h: e.naturalHeight })).catch(() => null);
-      if (info && info.src !== before && info.w > 0) break;
-      await page.waitForTimeout(500);
-    }
-    if (!info || info.src === before || info.w !== 500 || info.h !== 500)
-      throw new Error(`a capa não foi trocada (pré-visualização: ${info ? info.w + 'x' + info.h : '?'})`);
-    console.log(`  capa: ${path.basename(f.files.cover)} carregada (${info.w}x${info.h})`);
+    // --cover: replace the cover image (store list icon) with Store\icon_500.png and the first screen image with
+    // Store\screenshot.png. Each is the first file input after its heading (with the English tab open).
+    await replaceImage(page, "Cover Image", f.files.cover, 500, "a imagem de capa");
+    await replaceImage(page, "Screen Images", f.files.screen, 520, "a imagem do ecrã");
   }
   if (args.dryRun) { console.log('  --dry-run: formulário preenchido, não submeto.'); return null; }
   if (await ask(`Submeter de novo ${f.name} para revisão? (s/N) `) !== 's') { console.log('  Não submetido.'); return null; }

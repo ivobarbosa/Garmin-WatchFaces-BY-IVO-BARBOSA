@@ -80,7 +80,8 @@ powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Cume -
   "Upload and publish". `-Version` defaults to the first line of `RELEASE NOTES`. `-Beta` marks a new app as beta.
 - `-Resubmit`: opens "Edit Details" of an app already in the store, fills the EN/PT descriptions, What's New and the
   contact email again and asks before Submit (e.g. after a rejection). The .iq and the images are not changed.
-- `-Resubmit -Cover` also replaces the cover image (the store list icon) with `Store\icon_500.png`. Make the icon
+- `-Resubmit -Cover` also replaces the cover image (the store list icon) with `Store\icon_500.png` and the first
+  screen image with `Store\screenshot.png`. Make the icon
   from the real screen with `02-Tools\build-icons.ps1 [-Faces Meridiano]` (reads `Store\screenshot.png`, draws it
   inside a watch case, 500x500). Editing the details of an approved app was published at once (no new review).
 - `-Status` shows the state and the published version of each app (changes nothing). After `-Update` the store
@@ -90,6 +91,19 @@ powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Cume -
 - Contact email: in `02-Tools\store-upload\contact.local.json` (`{ "contactEmail": "..." }`), only on this PC
   (`.gitignore`). Garmin sends the review result (and the rejection reason) to that address.
 - Garmin refuses a second *new* app with the same manifest id ("The manifest app ID is already in use"): use `-Update`.
+
+## After changing a watch face (always)
+Every change to a face ends with all of these, so the manuals, the pictures, GitHub and the store never fall behind:
+1. Pictures: `02-Tools\build-screenshots.ps1 [-Faces Meridiano]`. It resets the simulator's app data (default
+   settings), runs each face on the fēnix 7 Pro and writes `Design\simulator.png` (260) and `Store\screenshot.png`
+   (520). Leave the simulator window uncovered while it runs. Then `02-Tools\build-icons.ps1` for the store icons.
+2. Manuals: if a setting or what a face shows changed, update section 7 of `03-Manuals\source\manual-pt.html`
+   and `manual-en.html`; then `02-Tools\build-manuals.ps1` (the pictures are always refreshed).
+3. Version: a new first line in `RELEASE NOTES` and `RELEASE NOTES (PT)` of `Store\store_description.txt`, then
+   `build-all.ps1 -Release` and `build-store.ps1`.
+4. Commit and push to GitHub.
+5. Store: `upload-store.ps1 -Faces ... -Update -Yes`, then `-Resubmit -Cover -Yes` (Portuguese What's New, icon
+   and screen image), then `-Status` to check.
 
 ## Test in the simulator (optional)
 `Ctrl+Shift+P` → **Monkey C: Run** → pick a device (e.g. `fenix7s` for 240 px, `fenix7pro` for 260 px,

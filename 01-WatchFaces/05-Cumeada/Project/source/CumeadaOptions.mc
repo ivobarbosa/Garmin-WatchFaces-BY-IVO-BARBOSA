@@ -20,7 +20,7 @@ module CumeadaOptions {
     const ARC_TO_DATA = [6, 0, 2, 4, 7, 8, 11, 12];
 
     // Fonts for the time digits
-    const FONT_NAMES = ["Segmentos (LCD)", "Garmin", "Condensada", "Itálico"];
+    const FONT_NAMES = ["Segmentos (LCD)", "Sistema", "Condensada", "Itálico"];
 
     // Settings: key (properties.xml), menu title, list type (0 colours, 1 data, 2 arcs, 3 font), default value
     const KEYS     = ["LetraHora", "CorHoras", "CorMinutos", "CorDestaque", "Dado1", "Dado2", "Dado3", "Dado4", "ArcoEsq", "ArcoDir"];

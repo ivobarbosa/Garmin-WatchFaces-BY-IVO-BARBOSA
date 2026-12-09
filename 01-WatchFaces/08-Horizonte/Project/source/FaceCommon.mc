@@ -63,7 +63,7 @@ module FaceOptions {
     const ARC_TO_DATA = [6, 0, 2, 4, 7, 8, 11, 12];
 
     // Time fonts
-    const FONT_NAMES = ["Segmentos (LCD)", "Garmin", "Condensada", "Itálico"];
+    const FONT_NAMES = ["Segmentos (LCD)", "Sistema", "Condensada", "Itálico"];
 
     // list type: 0 colours, 1 data, 2 arcs, 3 font
     function names(kind as Number) as Array<String> {
@@ -104,12 +104,45 @@ module FaceOptions {
 // On-watch customisation menu
 // (UP/MENU → Watch Face → <watch face> → Customize/Settings)
 // ===================================================================
+// colour sample shown in the menu: a filled circle in the colour, with a grey outline
+class FaceColorDot extends WatchUi.Drawable {
+    var col as Number;
+
+    function initialize(c as Number) {
+        Drawable.initialize({});
+        col = c;
+    }
+
+    function draw(dc as Graphics.Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var r = (w < h ? w : h) / 2 - 2;
+        if (r > 13) { r = 13; }
+        dc.setColor(col, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(w / 2, h / 2, r);
+        dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(w / 2, h / 2, r);
+    }
+}
+
+module FaceMenu {
+    // menu entry: colour lists (kind 0) get a colour sample before the name
+    function item(kind as Number, label as String, sub as String?, id as Number, value as Number) as WatchUi.MenuItem {
+        if (kind == 0) {
+            return new WatchUi.IconMenuItem(label, sub, id, new FaceColorDot(FaceOptions.COLOR_VALUES[value] as Number),
+                                            {:alignment => WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT});
+        }
+        return new WatchUi.MenuItem(label, sub, id, {});
+    }
+}
+
 class FaceSettingsMenu extends WatchUi.Menu2 {
     function initialize() {
         Menu2.initialize({:title => FaceConfig.TITLE});
         for (var i = 0; i < FaceConfig.KEYS.size(); i++) {
             var names = FaceOptions.names(FaceConfig.KINDS[i]);
-            addItem(new WatchUi.MenuItem(FaceConfig.TITLES[i], names[FaceOptions.get(i)], i, {}));
+            var cur = FaceOptions.get(i);
+            addItem(FaceMenu.item(FaceConfig.KINDS[i], FaceConfig.TITLES[i], names[cur], i, cur));
         }
     }
 }
@@ -125,7 +158,7 @@ class FaceSettingsDelegate extends WatchUi.Menu2InputDelegate {
         var cur = FaceOptions.get(i);
         var sub = new WatchUi.Menu2({:title => FaceConfig.TITLES[i]});
         for (var k = 0; k < names.size(); k++) {
-            sub.addItem(new WatchUi.MenuItem(names[k], k == cur ? "Atual" : null, k, {}));
+            sub.addItem(FaceMenu.item(FaceConfig.KINDS[i], names[k], k == cur ? "Atual" : null, k, k));
         }
         sub.setFocus(cur);
         WatchUi.pushView(sub, new FaceOptionDelegate(i, item), WatchUi.SLIDE_LEFT);
@@ -150,6 +183,7 @@ class FaceOptionDelegate extends WatchUi.Menu2InputDelegate {
         var v = item.getId() as Number;
         FaceOptions.set(idx, v);
         parentItem.setSubLabel(FaceOptions.names(FaceConfig.KINDS[idx])[v]);
+        if (parentItem instanceof WatchUi.IconMenuItem) { parentItem.setIcon(new FaceColorDot(FaceOptions.COLOR_VALUES[v])); }
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }

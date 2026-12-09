@@ -1,8 +1,41 @@
 // Cumeada - on-watch customisation menu
 // (on the watch: hold UP/MENU → Watch Face → Cumeada → Customize/Settings)
 // Author: Ivo Barbosa
+import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
+
+// colour sample shown in the menu: a filled circle in the colour, with a grey outline
+class CumeadaColorDot extends WatchUi.Drawable {
+    var col as Number;
+
+    function initialize(c as Number) {
+        Drawable.initialize({});
+        col = c;
+    }
+
+    function draw(dc as Graphics.Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var r = (w < h ? w : h) / 2 - 2;
+        if (r > 13) { r = 13; }
+        dc.setColor(col, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(w / 2, h / 2, r);
+        dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(w / 2, h / 2, r);
+    }
+}
+
+module CumeadaMenu {
+    // menu entry: colour lists (kind 0) get a colour sample before the name
+    function item(kind as Number, label as String, sub as String?, id as Number, value as Number) as WatchUi.MenuItem {
+        if (kind == 0) {
+            return new WatchUi.IconMenuItem(label, sub, id, new CumeadaColorDot(CumeadaOptions.COLOR_VALUES[value] as Number),
+                                            {:alignment => WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT});
+        }
+        return new WatchUi.MenuItem(label, sub, id, {});
+    }
+}
 
 // Main menu: one row per setting, with the current value below
 class CumeadaSettingsMenu extends WatchUi.Menu2 {
@@ -10,7 +43,8 @@ class CumeadaSettingsMenu extends WatchUi.Menu2 {
         Menu2.initialize({:title => "Cumeada"});
         for (var i = 0; i < CumeadaOptions.KEYS.size(); i++) {
             var names = CumeadaOptions.names(CumeadaOptions.KINDS[i]);
-            addItem(new WatchUi.MenuItem(CumeadaOptions.TITLES[i], names[CumeadaOptions.get(i)], i, {}));
+            var cur = CumeadaOptions.get(i);
+            addItem(CumeadaMenu.item(CumeadaOptions.KINDS[i], CumeadaOptions.TITLES[i], names[cur], i, cur));
         }
     }
 }
@@ -27,7 +61,7 @@ class CumeadaSettingsDelegate extends WatchUi.Menu2InputDelegate {
         var cur = CumeadaOptions.get(i);
         var sub = new WatchUi.Menu2({:title => CumeadaOptions.TITLES[i]});
         for (var k = 0; k < names.size(); k++) {
-            sub.addItem(new WatchUi.MenuItem(names[k], k == cur ? "Atual" : null, k, {}));
+            sub.addItem(CumeadaMenu.item(CumeadaOptions.KINDS[i], names[k], k == cur ? "Atual" : null, k, k));
         }
         sub.setFocus(cur);
         WatchUi.pushView(sub, new CumeadaOptionDelegate(i, item), WatchUi.SLIDE_LEFT);
@@ -53,6 +87,7 @@ class CumeadaOptionDelegate extends WatchUi.Menu2InputDelegate {
         var v = item.getId() as Number;
         CumeadaOptions.set(idx, v);
         parentItem.setSubLabel(CumeadaOptions.names(CumeadaOptions.KINDS[idx])[v]);
+        if (parentItem instanceof WatchUi.IconMenuItem) { parentItem.setIcon(new CumeadaColorDot(CumeadaOptions.COLOR_VALUES[v])); }
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
