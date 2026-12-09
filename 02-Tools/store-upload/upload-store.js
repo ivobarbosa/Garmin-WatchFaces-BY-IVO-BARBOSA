@@ -132,7 +132,7 @@ let rl;
 let AUTO_YES = false;   // set by --yes
 async function ask(q) {
   if (AUTO_YES) { console.log(q + 's (--yes)'); return 's'; }
-  return (await rl.question(q)).trim().toLowerCase();
+  try { return (await rl.question(q)).trim().toLowerCase(); } catch { return ''; }   // stdin closed (no console)
 }
 
 async function ensureLoggedIn(page) {
@@ -410,7 +410,7 @@ function contactEmail() {
   for (const n of args.faces) {
     try { faces.push(loadFace(n, args, config)); } catch (e) { console.error(e.message); process.exit(2); }
   }
-  console.log('A enviar: ' + faces.map(f => `${f.name} ${f.version}`).join(', ') + (args.resubmit ? ' (editar e submeter de novo)' : args.update ? ' (nova versão)' : ' (app nova)'));
+  console.log(args.status ? 'Estado na loja: ' + faces.map(f => f.name).join(', ') : 'A enviar: ' + faces.map(f => `${f.name} ${f.version}`).join(', ') + (args.resubmit ? ' (editar e submeter de novo)' : args.update ? ' (nova versão)' : ' (app nova)'));
 
   rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   // Garmin's login page refuses a browser started in automation mode, so Chrome is started as a normal
@@ -425,7 +425,7 @@ function contactEmail() {
     for (const f of faces) {
       try {
         const id = args.status ? await showStatus(page, f) : args.resubmit ? await resubmit(page, f, args) : args.update ? await uploadUpdate(page, f, args) : await uploadNew(page, f, args);
-        results.push(`${f.name}: ${id ? 'enviado' : 'não enviado'}`);
+        if (!args.status) results.push(`${f.name}: ${id ? 'enviado' : 'não enviado'}`);
         if (id && !args.update && !args.resubmit) {
           const c = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
           c.faces[f.name] = { ...(c.faces[f.name] || {}), storeAppId: id };
@@ -437,7 +437,7 @@ function contactEmail() {
       }
     }
   } finally {
-    console.log('\nResumo:\n  ' + results.join('\n  '));
+    if (results.length) console.log('\nResumo:\n  ' + results.join('\n  '));
     await ask('\nEnter para fechar o Chrome... ');
     rl.close();
     try { const s = await browser.newBrowserCDPSession(); await s.send('Browser.close'); } catch { chrome.kill(); }
