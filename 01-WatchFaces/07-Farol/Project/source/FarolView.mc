@@ -579,13 +579,7 @@ class FarolView extends WatchUi.WatchFace {
         sunTxt = "--";
         sunAt = null;
         if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = null;
-        var ai = Activity.getActivityInfo();
-        if (ai != null && ai.currentLocation != null) { loc = ai.currentLocation; }
-        if (loc == null) {
-            var cc = Weather.getCurrentConditions();
-            if (cc != null && cc.observationLocationPosition != null) { loc = cc.observationLocationPosition; }
-        }
+        var loc = FaceData.location();   // GPS, weather or the last known location
         if (loc == null) { return; }
         var now = Time.now();
         var sr = Weather.getSunrise(loc, now);

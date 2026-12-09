@@ -8,9 +8,11 @@ import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.Position;
 import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
+import Toybox.Weather;
 import Toybox.WatchUi;
 
 // ===================================================================
@@ -256,6 +258,33 @@ module FaceData {
         }
         if ((Toybox has :SensorHistory) && (SensorHistory has :getStressHistory)) {
             return firstValue(SensorHistory.getStressHistory({:period => new Time.Duration(7200), :order => SensorHistory.ORDER_NEWEST_FIRST}));
+        }
+        return null;
+    }
+
+    // location for the sunrise/sunset times: the activity GPS position, else the weather location, else the last
+    // known one (kept in Application.Storage), so the times do not disappear when both sources are empty
+    function location() {
+        var loc = null;
+        var ai = Activity.getActivityInfo();
+        if (ai != null && ai.currentLocation != null) { loc = ai.currentLocation; }
+        if (loc == null && (Toybox has :Weather)) {
+            var cc = Weather.getCurrentConditions();
+            if (cc != null && cc.observationLocationPosition != null) { loc = cc.observationLocationPosition; }
+        }
+        if (loc != null) {
+            var d = loc.toDegrees();
+            var old = Application.Storage.getValue("lastLoc");
+            // write only when it moved (about 1 km), to keep storage writes rare
+            if (!(old instanceof Lang.Array) || (old as Array).size() != 2
+                || ((old[0] as Float) - (d[0] as Float)).abs() > 0.01 || ((old[1] as Float) - (d[1] as Float)).abs() > 0.01) {
+                Application.Storage.setValue("lastLoc", [d[0].toFloat(), d[1].toFloat()]);
+            }
+            return loc;
+        }
+        var s = Application.Storage.getValue("lastLoc");
+        if (s instanceof Lang.Array && (s as Array).size() == 2) {
+            return new Position.Location({:latitude => s[0], :longitude => s[1], :format => :degrees});
         }
         return null;
     }

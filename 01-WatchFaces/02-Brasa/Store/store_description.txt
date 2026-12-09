@@ -31,9 +31,11 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.1.1 - Stress and Body Battery show the latest valid reading instead of "--".
 1.1.0 - Customisation: time font (LCD, System, Condensed, Italic), colours and data fields.
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.1.1 - Stress e Body Battery mostram a ultima leitura valida em vez de "--".
 1.1.0 - Personalizacao: letra da hora (LCD, Sistema, Condensada, Italico), cores e dados de cada posicao.
 1.0.0 - Primeira versao.

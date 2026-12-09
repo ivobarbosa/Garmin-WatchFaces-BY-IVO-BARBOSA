@@ -158,11 +158,11 @@ class MeridianoView extends WatchUi.WatchFace {
                 if (p == 0) { continue; }
                 // right field, "none": next sunrise / sunset
                 var rise = (ev == null) || (ev[1] as Boolean);
-                drawGroup(dc, cx, s(190), rise ? IC_RISE : IC_SET, rise ? "NASCER" : "OCASO", s(64), false, COL_LIGHT, colA);
+                drawLabel(dc, cx, p, rise ? IC_RISE : IC_SET, rise ? "NASCER" : "OCASO", colA);
                 drawGroup(dc, cx, s(208), IC_NONE, ev != null ? fmtMoment(ev[0] as Time.Moment, settings.is24Hour) : "--:--",
                           s(60), true, COL_WHITE, colA);
             } else {
-                drawGroup(dc, cx, s(190), t, labels[t], s(64), false, COL_LIGHT, colA);
+                drawLabel(dc, cx, p, t, labels[t], colA);
                 drawGroup(dc, cx, s(208), IC_NONE, FaceData.value(t)[0] as String, s(60), true, COL_WHITE, colA);
             }
         }
@@ -276,6 +276,17 @@ class MeridianoView extends WatchUi.WatchFace {
     }
 
     // icon + text centred on (cx, y); tries FONT_TINY (if big), then FONT_XTINY, then drops the icon
+    // label of a lower grid field (icon + name). A long name with its icon ("PASSOS", "STRESS", "NASCER") is wider
+    // than the field: move it outwards (away from the centre line) instead of dropping the icon
+    function drawLabel(dc, cx, p, icon, txt as String, colA) {
+        var w = ICON_W + GAP + dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+        // keep a small margin from the centre line
+        var inner = s(5) + w / 2;
+        if (p == 0 && cx > C - inner) { cx = C - inner; }
+        if (p == 1 && cx < C + inner) { cx = C + inner; }
+        drawGroup(dc, cx, s(190), icon, txt, w > s(64) ? w : s(64), false, COL_LIGHT, colA);
+    }
+
     function drawGroup(dc, cx, y, icon, txt as String, maxW, big, color, colA) {
         var font = big ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
         var iw = icon == IC_NONE ? 0 : ICON_W + GAP;
@@ -403,13 +414,7 @@ class MeridianoView extends WatchUi.WatchFace {
         riseMin = -1;
         setMin = -1;
         if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = null;
-        var ai = Activity.getActivityInfo();
-        if (ai != null && ai.currentLocation != null) { loc = ai.currentLocation; }
-        if (loc == null) {
-            var cc = Weather.getCurrentConditions();
-            if (cc != null && cc.observationLocationPosition != null) { loc = cc.observationLocationPosition; }
-        }
+        var loc = FaceData.location();   // GPS, weather or the last known location
         if (loc == null) { return; }
         var now = Time.now();
         sunRise = Weather.getSunrise(loc, now);
