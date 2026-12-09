@@ -1,5 +1,5 @@
 # Fills the Connect IQ Store upload form and asks before every Submit. Author: Ivo Barbosa
-#   upload-store.ps1 -Faces Serra[,Farol] [-Version 1.1.0] [-Update] [-Resubmit [-Cover]] [-Beta] [-DryRun] [-Yes]
+#   upload-store.ps1 -Faces Serra[,Farol] [-Version 1.1.0] [-Update] [-Resubmit [-Cover]] [-Status] [-Beta] [-DryRun] [-Yes]
 # Build the .iq first with build-store.ps1. On the first run Chrome opens the Garmin login: log in yourself.
 param(
     [Parameter(Mandatory = $true)][string[]]$Faces,
@@ -7,6 +7,7 @@ param(
     [switch]$Update,
     [switch]$Resubmit,
     [switch]$Cover,
+    [switch]$Status,
     [switch]$Beta,
     [switch]$DryRun,
     [switch]$Yes
@@ -23,6 +24,7 @@ if ($Version) { $a += '--version', $Version }
 if ($Update)  { $a += '--update' }
 if ($Resubmit) { $a += '--resubmit' }
 if ($Cover)    { $a += '--cover' }
+if ($Status)   { $a += '--status' }
 if ($Beta)    { $a += '--beta' }
 if ($DryRun)  { $a += '--dry-run' }
 if ($Yes)     { $a += '--yes' }

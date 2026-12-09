@@ -30,7 +30,7 @@ const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
 
 // ---------- arguments ----------
 function parseArgs(argv) {
-  const a = { faces: [], update: false, resubmit: false, cover: false, beta: false, dryRun: false, yes: false, version: null };
+  const a = { faces: [], update: false, resubmit: false, cover: false, status: false, beta: false, dryRun: false, yes: false, version: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].toLowerCase();
     if (k === '--faces' || k === '-faces') a.faces = (argv[++i] || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -38,6 +38,7 @@ function parseArgs(argv) {
     else if (k === '--update' || k === '-update') a.update = true;
     else if (k === '--resubmit' || k === '-resubmit') a.resubmit = true;
     else if (k === '--cover' || k === '-cover') a.cover = true;
+    else if (k === '--status' || k === '-status') a.status = true;
     else if (k === '--beta' || k === '-beta') a.beta = true;
     else if (k === '--dry-run' || k === '-dryrun') a.dryRun = true;
     else if (k === '--yes' || k === '-yes') a.yes = true;   // answer "s" to every question (the user already confirmed)
@@ -84,17 +85,17 @@ function loadFace(name, args, config) {
   if (!version) throw new Error(`${name}: sem versão (usa --version ou RELEASE NOTES)`);
   const whatsNewEn = noteFor(t.notesEn, version);
   const whatsNewPt = noteFor(t.notesPt, version) || whatsNewEn;
-  if (!whatsNewEn && !args.dryRun) throw new Error(`${name}: a versão ${version} não tem linha em RELEASE NOTES`);
+  if (!whatsNewEn && !args.dryRun && !args.status) throw new Error(`${name}: a versão ${version} não tem linha em RELEASE NOTES`);
   const cfg = (config.faces || {})[name] || {};
   const files = { iq: path.join(store, `${name}.iq`), hero: path.join(store, 'hero_1440x720.png'),
                   cover: path.join(store, 'icon_500.png'), screen: path.join(store, 'screenshot.png') };
   if (args.resubmit && args.cover && !fs.existsSync(files.cover)) throw new Error(`${name}: falta ${files.cover}`);
-  if (!args.resubmit) for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
+  if (!args.resubmit && !args.status) for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
   if (!t.en || !t.pt) throw new Error(`${name}: falta DESCRIPTION (EN) ou (PT) em store_description.txt`);
   if (t.en.length > 4000 || t.pt.length > 4000) throw new Error(`${name}: descrição com mais de 4000 caracteres`);
-  if (!args.update && !args.resubmit && !cfg.category) throw new Error(`${name}: falta "category" em faces.json`);
-  if ((args.update || args.resubmit) && !cfg.storeAppId) throw new Error(`${name}: falta "storeAppId" em faces.json`);
-  if (!args.update && !args.resubmit && cfg.storeAppId && !args.dryRun)
+  if (!args.update && !args.resubmit && !args.status && !cfg.category) throw new Error(`${name}: falta "category" em faces.json`);
+  if ((args.update || args.resubmit || args.status) && !cfg.storeAppId) throw new Error(`${name}: falta "storeAppId" em faces.json`);
+  if (!args.update && !args.resubmit && !args.status && cfg.storeAppId && !args.dryRun)
     throw new Error(`${name}: já está na loja (${cfg.storeAppId}); para uma versão nova usa --update`);
   return { name, dir, version, whatsNewEn, whatsNewPt, title: t.name || name, en: t.en, pt: t.pt,
            category: cfg.category, storeAppId: cfg.storeAppId, appId: manifestId(dir), files };
@@ -271,6 +272,20 @@ async function uploadNew(page, f, args) {
 
 // ---------- edit the details of an app in the store and submit them again (e.g. after a rejection) ----------
 // Updates the EN/PT descriptions, What's New and the contact email; the .iq and the images stay as they are.
+// ---------- --status: state of each app in the store (changes nothing) ----------
+async function showStatus(page, f) {
+  await page.goto(`${BASE}/apps/${f.storeAppId}`);
+  await page.getByRole('button', { name: 'Edit Details' }).waitFor().catch(() => {});
+  await page.waitForTimeout(2000);
+  const t = await page.locator('body').innerText();
+  const banner = (t.match(/App (rejected|pending|approved)[^\n]*/i) || [''])[0];
+  const ver = (t.match(/\nVersion\s*\n\s*([^\n]+)/) || [, '?'])[1].trim();
+  const rel = (t.match(/Latest Release\s*\n\s*([^\n]+)/) || [, '?'])[1].trim();
+  const pend = /pending scan|being scanned|pending review/i.test(t) ? ' (versão em análise)' : '';
+  console.log(`${f.name}: ${banner || 'sem aviso'}; versão ${ver}; publicada ${rel}${pend}`);
+  return null;
+}
+
 async function resubmit(page, f, args) {
   await page.goto(`${BASE}/apps/${f.storeAppId}`);
   await page.waitForTimeout(3000);
@@ -403,7 +418,7 @@ function contactEmail() {
     await ensureLoggedIn(page);
     for (const f of faces) {
       try {
-        const id = args.resubmit ? await resubmit(page, f, args) : args.update ? await uploadUpdate(page, f, args) : await uploadNew(page, f, args);
+        const id = args.status ? await showStatus(page, f) : args.resubmit ? await resubmit(page, f, args) : args.update ? await uploadUpdate(page, f, args) : await uploadNew(page, f, args);
         results.push(`${f.name}: ${id ? 'enviado' : 'não enviado'}`);
         if (id && !args.update && !args.resubmit) {
           const c = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));

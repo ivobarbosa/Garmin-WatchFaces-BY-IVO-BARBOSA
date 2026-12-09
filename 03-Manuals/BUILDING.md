@@ -83,6 +83,9 @@ powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Cume -
 - `-Resubmit -Cover` also replaces the cover image (the store list icon) with `Store\icon_500.png`. Make the icon
   from the real screen with `02-Tools\build-icons.ps1 [-Faces Meridiano]` (reads `Store\screenshot.png`, draws it
   inside a watch case, 500x500). Editing the details of an approved app was published at once (no new review).
+- `-Status` shows the state and the published version of each app (changes nothing). After `-Update` the store
+  records the new version at once ("Latest app version") but keeps showing the old one until Garmin has processed it.
+  `-Update` fills only the English What's New: run `-Resubmit` afterwards to fill the Portuguese one too.
 - `-Yes` answers "s" to every question: only when you have already decided to submit.
 - Contact email: in `02-Tools\store-upload\contact.local.json` (`{ "contactEmail": "..." }`), only on this PC
   (`.gitignore`). Garmin sends the review result (and the rejection reason) to that address.
