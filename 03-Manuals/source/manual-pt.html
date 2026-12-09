@@ -95,28 +95,165 @@
   <li>Escolher <b>Personalizar</b> (nalgumas versões do software: <b>Definições</b>).</li>
   <li>Escolher uma definição e uma opção com <span class="key">START</span>; <span class="key">BACK</span> para voltar. As alterações aplicam-se de imediato.</li>
 </ol>
-<table>
-  <tr><th>Definição</th><th>Opções</th></tr>
-  <tr><td>Letra da hora</td><td>Segmentos (LCD), Garmin (letra do relógio), Condensada, Itálico</td></tr>
-  <tr><td>Cor das horas · Cor dos minutos · Cor de destaque</td><td>Branco, Laranja, Verde-água, Azul, Vermelho, Amarelo, Verde, Rosa, Cinzento</td></tr>
-  <tr><td>Dados (topo, lados, linhas, colunas… conforme o mostrador)</td><td>Passos, Frequência cardíaca, Body Battery, Calorias, Stress, Altitude, Bateria, Andares, Minutos de intensidade, Distância, Notificações, Intensidade solar, Nenhum</td></tr>
-  <tr><td>Arcos / anel de marcas</td><td>Bateria, Objetivo de passos, Body Battery, Stress, Andares, Minutos de intensidade, Intensidade solar, Nenhum</td></tr>
+<p>Todos os mostradores usam as mesmas listas de opções. A secção 7 diz que definições tem cada mostrador e onde aparece cada uma.</p>
+<table class="opts">
+  <tr><th>Tipo de definição</th><th>Opções</th></tr>
+  <tr><td>Letra da hora</td><td>Segmentos (LCD, como num relógio digital antigo), Garmin (a letra do próprio relógio), Condensada (alta e estreita), Itálico</td></tr>
+  <tr><td>Cores</td><td><span class="sw" style="background:#fff"></span>Branco <span class="sw" style="background:#ffaa00"></span>Laranja <span class="sw" style="background:#00ffaa"></span>Verde-água <span class="sw" style="background:#00aaff"></span>Azul <span class="sw" style="background:#ff0000"></span>Vermelho <span class="sw" style="background:#ffff00"></span>Amarelo <span class="sw" style="background:#00ff00"></span>Verde <span class="sw" style="background:#ff55aa"></span>Rosa <span class="sw" style="background:#aaaaaa"></span>Cinzento</td></tr>
+  <tr><td>Dados</td><td>Passos, Frequência cardíaca, Body Battery, Calorias, Stress, Altitude, Bateria, Andares, Minutos de intensidade, Distância, Notificações, Intensidade solar, Nenhum</td></tr>
+  <tr><td>Arcos, anéis, bandas e faixas</td><td>Bateria, Objetivo de passos, Body Battery, Stress, Andares, Minutos de intensidade, Intensidade solar, Nenhum. Mostram a percentagem: quanto mais cheio, maior o valor.</td></tr>
 </table>
+<ul>
+  <li><b>Cor das horas</b> e <b>Cor dos minutos</b> pintam os dígitos da hora. A <b>Cor de destaque</b> pinta os pormenores de cada mostrador (indicados na secção 7).</li>
+  <li><b>Nenhum</b> deixa a posição vazia. Nalgumas posições mostra outra informação em vez disso (indicado na secção 7).</li>
+</ul>
 <div class="box info">As definições na app Connect IQ do telemóvel só estão disponíveis quando o mostrador é instalado a partir da loja Connect IQ.</div>
 
-<h2>7. Atualizar ou remover</h2>
+<h2 class="pb">7. Os mostradores e as suas definições</h2>
+<p>Para cada mostrador: o que mostra, as definições que tem e o valor de origem (“Por omissão”).</p>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/01-Solar/Store/icon_500.png"><div><h3>Solar</h3>
+<p>Mostrador digital simples e legível, com destaque para a energia solar: hora grande, data, intensidade solar, frequência cardíaca, Body Battery e passos, com dois arcos laterais.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Garmin</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Branco</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor da data</td><td>Laranja</td></tr>
+  <tr><td>Dado do topo</td><td>Valor por cima da hora</td><td>Intensidade solar</td></tr>
+  <tr><td>Dado à esquerda · Dado à direita</td><td>Valores de cada lado, por baixo da hora</td><td>Frequência cardíaca · Body Battery</td></tr>
+  <tr><td>Dado em baixo</td><td>Valor na parte de baixo do ecrã</td><td>Passos</td></tr>
+  <tr><td>Arco esquerdo · Arco direito</td><td>Arcos na borda, de cada lado</td><td>Bateria · Objetivo de passos</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/02-Brasa/Store/icon_500.png"><div><h3>Brasa</h3>
+<p>Mostrador em tons quentes: anel de 60 marcas do amarelo ao vermelho, dias da semana com o dia atual em destaque, hora com segundos quando levanta o pulso e três dados.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Garmin</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Laranja</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor do dia da semana atual e dos segundos</td><td>Laranja</td></tr>
+  <tr><td>Dado à esquerda · ao centro · à direita</td><td>Os três valores por baixo da hora</td><td>Altitude · Frequência cardíaca · Passos</td></tr>
+  <tr><td>Anel de marcas</td><td>O que o anel de 60 marcas à volta do ecrã mostra (as marcas acendem com o valor)</td><td>Objetivo de passos</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/03-Aurora/Store/icon_500.png"><div><h3>Aurora</h3>
+<p>Mostrador desportivo em verde-água, com as horas por cima dos minutos em números grandes, três linhas de dados com barras de progresso e um anel de marcas.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Itálico</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Verde-água</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor do anel, da data e dos segundos</td><td>Verde-água</td></tr>
+  <tr><td>Linha 1 · Linha 2 · Linha 3</td><td>As três linhas de dados, cada uma com a sua barra de progresso</td><td>Passos · Frequência cardíaca · Bateria</td></tr>
+  <tr><td>Anel de marcas</td><td>O que o anel de marcas à volta do ecrã mostra</td><td>Objetivo de passos</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/04-Cume/Store/icon_500.png"><div><h3>Cume</h3>
+<p>Mostrador outdoor com muita informação: hora grande, nascer e pôr do sol, perfil de elevação das últimas 4 horas, quatro colunas de dados, dois dados em baixo e dois arcos.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Condensada</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Laranja</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor da linha de separação e dos segundos</td><td>Verde-água</td></tr>
+  <tr><td>Coluna 1 · 2 · 3 · 4</td><td>As quatro colunas de dados por baixo da hora</td><td>Body Battery · Stress · Calorias · Andares</td></tr>
+  <tr><td>Em baixo à esquerda · à direita</td><td>Os dois valores na parte de baixo do ecrã</td><td>Altitude · Passos</td></tr>
+  <tr><td>Arco esquerdo · Arco direito</td><td>Arcos na borda, de cada lado</td><td>Bateria · Objetivo de passos</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/05-Cumeada/Store/icon_500.png"><div><h3>Cumeada</h3>
+<p>Mostrador outdoor com números LCD: dias da semana, data, quatro dados, perfil de elevação das últimas 4 horas, dois arcos e estado do Bluetooth, notificações e bateria.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Segmentos (LCD)</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Laranja</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor dos arcos, do dia da semana atual e do perfil de elevação</td><td>Verde-água</td></tr>
+  <tr><td>Posição 1 · 2 · 3 · 4</td><td>Os quatro dados: em cima à esquerda, em cima à direita, em baixo à esquerda, em baixo à direita</td><td>Passos · Frequência cardíaca · Body Battery · Calorias</td></tr>
+  <tr><td>Arco esquerdo · Arco direito</td><td>Arcos na borda, de cada lado</td><td>Bateria · Objetivo de passos</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/06-Meridiano/Store/icon_500.png"><div><h3>Meridiano</h3>
+<p>Mostrador utilitário com um anel de 24 horas que mostra o dia e a noite (o arco do dia vai do nascer ao pôr do sol), meteorologia, gráfico dos passos dos últimos 7 dias e três linhas de dados.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Condensada</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Branco</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor do arco do dia, dos segundos e do marcador da hora atual no anel</td><td>Laranja</td></tr>
+  <tr><td>Linha central 1 · 2 · 3</td><td>Os três valores na linha por baixo da hora</td><td>Andares · Frequência cardíaca · Body Battery</td></tr>
+  <tr><td>Grelha esquerda</td><td>Valor com nome e ícone, em baixo à esquerda</td><td>Passos</td></tr>
+  <tr><td>Grelha direita</td><td>Valor em baixo à direita. <b>Nenhum</b> mostra a hora do próximo nascer ou pôr do sol.</td><td>Nenhum (nascer/pôr do sol)</td></tr>
+  <tr><td>Em baixo</td><td>Valor junto à borda de baixo. <b>Nenhum</b> mostra o tempo que falta até ao próximo nascer ou pôr do sol.</td><td>Nenhum (tempo até ao nascer/pôr)</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/07-Farol/Store/icon_500.png"><div><h3>Farol</h3>
+<p>Mostrador digital forte e muito legível: hora muito grande em duas cores, ícones de estado, arco de cima em duas cores, arco de baixo em segmentos e duas linhas com quatro valores.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Condensada</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Laranja</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor dos segundos, da caixa das notificações e dos ícones</td><td>Laranja</td></tr>
+  <tr><td>Riscas nas horas</td><td>Liga ou desliga as riscas diagonais dentro dos dígitos das horas</td><td>Ligado</td></tr>
+  <tr><td>Arco de cima · Arco de baixo</td><td>O arco de cima (duas cores) e o arco de baixo (em segmentos)</td><td>Body Battery · Bateria</td></tr>
+  <tr><td>Linha 1 à esquerda · à direita<br>Linha 2 à esquerda · à direita</td><td>Os quatro valores das duas linhas. Além dos dados normais, podem mostrar <b>Nascer/pôr do sol</b> (hora do próximo) e <b>Temperatura</b> (com o ícone do tempo).</td><td>Nascer/pôr do sol · Temperatura<br>Frequência cardíaca · Passos</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/08-Horizonte/Store/icon_500.png"><div><h3>Horizonte</h3>
+<p>Mostrador elegante: disco azul-marinho dentro de um anel de minutos, anel da frequência cardíaca colorido pela zona, três posições por baixo da hora, dois arcos em segmentos e uma faixa colorida.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Condensada</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Branco</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor das marcas de 5 minutos, do dia, dos dois pontos e dos segundos</td><td>Vermelho</td></tr>
+  <tr><td>Ao lado da hora, esquerda · direita</td><td>Os dois valores pequenos de cada lado da hora</td><td>Andares · Minutos de intensidade</td></tr>
+  <tr><td>Sob a hora, esquerda</td><td>Valor por baixo da hora, à esquerda. <b>Nenhum</b> mostra o próximo nascer ou pôr do sol.</td><td>Nenhum (nascer/pôr do sol)</td></tr>
+  <tr><td>Sob a hora, centro</td><td>Gráfico das últimas 12 horas (uma barra por hora) para Passos, Frequência cardíaca, Body Battery, Stress ou Altitude; os outros dados mostram só o valor</td><td>Passos</td></tr>
+  <tr><td>Sob a hora, direita</td><td>Valor por baixo da hora, à direita. <b>Nenhum</b> mostra a meteorologia (ícone e temperatura).</td><td>Nenhum (meteorologia)</td></tr>
+  <tr><td>Arco esquerdo · Arco direito</td><td>Arcos em segmentos, de cada lado</td><td>Body Battery · Bateria</td></tr>
+  <tr><td>Faixa colorida em baixo</td><td>A faixa colorida junto à borda de baixo</td><td>Stress</td></tr>
+</table>
+</div>
+
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/09-Serra/Store/icon_500.png"><div><h3>Serra</h3>
+<p>Mostrador utilitário: escala de 24 horas, bandas laterais do amarelo ao vermelho, meteorologia dentro de um anel, gráfico em degraus da altitude das últimas 4 horas e cinco dados.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Condensada</td></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Branco · Laranja</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor dos dois pontos, dos segundos e do marcador na escala de 24 horas</td><td>Vermelho</td></tr>
+  <tr><td>Banda esquerda · Banda direita</td><td>As bandas verticais de cada lado (acendem do amarelo ao vermelho)</td><td>Objetivo de passos · Bateria</td></tr>
+  <tr><td>Anel da meteorologia</td><td>O anel à volta do ícone do tempo</td><td>Body Battery</td></tr>
+  <tr><td>Direita em cima · Direita em baixo</td><td>Os dois valores à direita da hora</td><td>Frequência cardíaca · Calorias</td></tr>
+  <tr><td>Coluna 1 · 2 · 3</td><td>As três colunas de dados em baixo</td><td>Andares · Distância · Bateria</td></tr>
+</table>
+</div>
+
+<h2>8. Atualizar ou remover</h2>
 <ul>
   <li><b>Atualizar:</b> copiar o novo <code>.prg</code> para <b>GARMIN\Apps</b>, substituindo o antigo. As definições mantêm-se.</li>
   <li><b>Remover:</b> escolher primeiro outro mostrador e depois apagar o ficheiro <code>.prg</code> de <b>GARMIN\Apps</b> por USB.</li>
 </ul>
 
-<h2>8. Problemas comuns</h2>
+<h2>9. Problemas comuns</h2>
 <table>
   <tr><th>Problema</th><th>Solução</th></tr>
   <tr><td>O mostrador não aparece na lista</td><td>Confirmar o modelo e que o ficheiro veio da pasta desse modelo (secção 1), que o ficheiro está em <b>GARMIN\Apps</b> e que o cabo foi desligado. Reiniciar o relógio.</td></tr>
   <tr><td>O relógio não aparece no computador</td><td>Usar um cabo USB de dados (o original) e experimentar outra porta USB. No Mac, usar uma aplicação MTP.</td></tr>
   <tr><td>Um dado mostra <span style="white-space:nowrap">“--”</span></td><td>O valor ainda não está disponível (ex.: frequência cardíaca antes da primeira leitura, altitude sem histórico). Aparece passados alguns minutos.</td></tr>
-  <tr><td>Nascer/pôr do sol com <span style="white-space:nowrap">“--:--”</span> (Cume)</td><td>O relógio precisa de uma localização recente: fazer uma atividade com GPS ou sincronizar com o telemóvel.</td></tr>
+  <tr><td>Nascer/pôr do sol com <span style="white-space:nowrap">“--:--”</span> (Cume, Meridiano, Farol, Horizonte, Serra)</td><td>O relógio ainda não conhece nenhuma localização: fazer uma atividade com GPS ou sincronizar com o telemóvel uma vez. Depois disso, o mostrador usa a última localização conhecida.</td></tr>
   <tr><td>Aparece um ícone “IQ” ou um erro</td><td>Copiar de novo o <code>.prg</code> (a transferência pode estar incompleta) e reiniciar o relógio.</td></tr>
 </table>
 

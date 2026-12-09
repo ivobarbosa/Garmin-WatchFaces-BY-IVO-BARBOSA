@@ -27,3 +27,12 @@ th { background: #f3f3f5; }
 a { color: #0a64c8; text-decoration: none; }
 .pb { break-before: page; }
 .compact th, .compact td { padding: 0.7mm 2mm; }
+.facebox { break-inside: avoid; margin-top: 5mm; }
+.face { display: flex; gap: 4mm; align-items: center; margin-bottom: 1.5mm; }
+.face img { flex: 0 0 28mm; width: 28mm; height: 28mm; border-radius: 4mm; }
+.face h3 { margin: 0 0 1mm; font-size: 13pt; }
+.face p { margin: 0; color: #444; }
+.set td:first-child { width: 30%; font-weight: 600; }
+.set td:last-child { width: 22%; }
+.sw { display: inline-block; width: 3.2mm; height: 3.2mm; border-radius: 50%; border: 1px solid #777; vertical-align: -0.4mm; margin: 0 1mm 0 0; }
+.opts td:first-child { width: 22%; font-weight: 600; }
