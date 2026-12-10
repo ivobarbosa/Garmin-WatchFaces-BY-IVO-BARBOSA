@@ -8,7 +8,7 @@ tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#
 
 ## Customise (on the watch)
 Hold **UP·MENU** → **Watch Face** → **Cumeada** → **Customize** (or "Settings"). The setting names on the watch are in Portuguese.
-- **Time font** (*Letra da hora*): LCD segments, Garmin (watch font), Condensed, Italic
+- **Time font** (*Letra da hora*): LCD segments, System (watch font), Condensed, Italic
 - **Hour, minute and accent colours** (*Cor das horas / dos minutos / de destaque*; accent = colon, line, seconds, today,
   left arc, elevation line) – 9 colours of the screen palette
 - **Fields 1 to 4** (2×2 grid): Steps, Heart rate, Body Battery, Calories, Stress, Altitude, Battery, Floors,

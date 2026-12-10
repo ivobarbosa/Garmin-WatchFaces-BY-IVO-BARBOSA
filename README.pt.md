@@ -5,7 +5,7 @@
 Mostradores (watch faces) originais escritos em **Monkey C** com o Connect IQ SDK.
 Todos se adaptam aos ecrãs redondos MIP (memory-in-pixel) dos relógios fēnix, tactix e Enduro indicados abaixo,
 e são personalizáveis no relógio e na app Connect IQ:
-letra da hora (Segmentos LCD, Garmin, Condensada, Itálico), cores das horas, dos minutos e de destaque,
+letra da hora (Segmentos LCD, Sistema, Condensada, Itálico; o Basalto tem também Oxanium), cores das horas, dos minutos e de destaque,
 e o dado mostrado em cada posição, arco ou anel.
 
 | Solar | Brasa | Aurora | Cume | Cumeada |

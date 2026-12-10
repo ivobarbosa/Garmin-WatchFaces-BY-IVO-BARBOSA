@@ -20,7 +20,7 @@ tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#
 
 ## Customisation
 On the watch: hold UP·MENU → Watch Face → Horizonte → Customize (or in the Connect IQ phone app when installed from the
-store). Time font (LCD segments, Garmin, Condensed, Italic), hour, minute and accent colours, the two fields beside the
+store). Time font (LCD segments, System, Condensed, Italic), hour, minute and accent colours, the two fields beside the
 time, the three slots under the time, the two gauges and the strip.
 - Under-time left / right: "None" (Nenhum) = sunrise/sunset / weather; any other choice shows that data (icon + value).
 - Under-time centre: steps, heart rate, Body Battery, stress and altitude are shown as a 12-hour histogram; other data

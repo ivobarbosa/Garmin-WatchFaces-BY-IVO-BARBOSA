@@ -1,9 +1,9 @@
-# Shared customisation code (Solar, Brasa, Aurora, Cume)
+# Shared customisation code (every watch face except Cumeada)
 
 Author: Ivo Barbosa · Support (buy me a coffee): https://ko-fi.com/ivobarbosa
 
 ## Files
-- `FaceCommon.mc` → copy to `source/` of each watch face (identical in all of them; after changing it, copy it again to the 4):
+- `FaceCommon.mc` → copy to `source/` of each watch face (identical in all of them; after changing it, copy it again to all of them):
   options (`FaceOptions`), on-watch menu (`FaceSettingsMenu`/`FaceSettingsDelegate`), data and icons (`FaceData`),
   side arcs (`FaceArc.draw`), time font (`FaceHourFont.get`, `drawTime`, `hourText`).
 - `gen_settings.ps1` (Windows) / `gen_settings.py` (Python) – reads the watch face `settings.txt` and generates
@@ -19,7 +19,9 @@ Author: Ivo Barbosa · Support (buy me a coffee): https://ko-fi.com/ivobarbosa
 powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_fonts.ps1 -Height 52
 powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1
 ```
-Heights used: Solar 52, Brasa 52, Aurora 61, Cume 51.
+Heights used by each watch face and screen size: table in `03-Manuals\BUILDING.md`.
+`-Oxanium` also generates `hora_oxan` (Oxanium ExtraBold, digits only, from `base_fonts/`); only Basalto uses it, with its own
+time font setting (`BasaltoSettings.mc`).
 
 `settings.txt`: 1st line = app name; then `Key|Title|type|default`
 (type: `font`, `color`, `data`, `arc`; the title is shown on the watch – text in brackets only appears in the phone app).

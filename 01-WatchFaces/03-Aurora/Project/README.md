@@ -15,7 +15,7 @@ tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#
 
 ## Customisation
 On the watch: hold UP·MENU → Watch Face → Aurora → Customize (or in the Connect IQ phone app when installed from the store).
-Time font (LCD segments, Garmin, Condensed, Italic), hour, minute and accent colours, the data of the 3 rows and
+Time font (LCD segments, System, Condensed, Italic), hour, minute and accent colours, the data of the 3 rows and
 of the tick ring.
 - `settings.txt` – list of settings and defaults; after editing it, in this folder run
   `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`

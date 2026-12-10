@@ -21,7 +21,7 @@ Sunrise/sunset and the daylight arc need a recent location (GPS or the phone wea
 
 ## Customisation
 On the watch: hold UP·MENU → Watch Face → Meridiano → Customize (or in the Connect IQ phone app when installed from the store).
-Time font (LCD segments, Garmin, Condensed, Italic), hour, minute and accent colours, the 3 fields of the row,
+Time font (LCD segments, System, Condensed, Italic), hour, minute and accent colours, the 3 fields of the row,
 the 2 fields of the lower grid and the bottom field. In the lower-right and bottom fields the option "Nenhum" (none)
 shows the sun (next sunrise/sunset time, time left until it).
 - `settings.txt` – list of settings and defaults; after editing it, in this folder run

@@ -17,7 +17,7 @@ tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#
 
 ## Customisation
 On the watch: hold UP·MENU → Watch Face → Farol → Customize (or in the Connect IQ phone app when installed from the store).
-- Time font (LCD segments, Garmin, Condensed, Italic), hour, minute and accent colours, data of the top and bottom arcs
+- Time font (LCD segments, System, Condensed, Italic), hour, minute and accent colours, data of the top and bottom arcs
   (`settings.txt`, generated with `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`)
 - The 4 row values (sunrise/sunset, temperature or any data field) and the hour hatching on/off: extra settings
   that gen_settings does not handle – `FarolOptions` / `FarolSettingsMenu` in `source/FarolView.mc` and

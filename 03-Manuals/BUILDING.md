@@ -106,6 +106,18 @@ Every change to a face ends with all of these, so the manuals, the pictures, Git
 5. Store: `upload-store.ps1 -Faces ... -Update -Yes`, then `-Resubmit -Cover -Yes` (Portuguese What's New, icon
    and screen image), then `-Status` to check.
 
+## Adding a new watch face
+1. `01-WatchFaces\<NN-Name>` with the same files as the others: `Build release.bat`, `Project` (new `id` in `manifest.xml`,
+   the devices of the others, `README.md`, `.vscode`), `Design`, `Store` (`store_description.txt`, `HOW-TO-PUBLISH.txt`).
+2. Check it in the simulator at 240, 260 and 280 px, with every time font, and try the Customise menu.
+3. Pictures: `Design\simulator.png`, `Store\screenshot.png`, `icon_500.png` (`build-icons.ps1`) and `hero_1440x720.png`.
+4. `build-all.ps1 -Release` (0 errors, 0 warnings) and `build-store.ps1`.
+5. Documentation: `README.md` and `README.pt.md` (picture table), both manuals (cover, list of names in section 5, settings in
+   section 7, troubleshooting) and `build-manuals.ps1`, the font heights below, and `LICENSE.md` if it uses a new font.
+6. Store: category in `02-Tools\store-upload\faces.json`, then `upload-store.ps1 -Faces <Name> -DryRun`, the same without
+   `-DryRun`, and `-Status`.
+7. Commit and push to GitHub.
+
 ## Test in the simulator (optional)
 `Ctrl+Shift+P` → **Monkey C: Run** → pick a device (e.g. `fenix7s` for 240 px, `fenix7pro` for 260 px,
 `enduro3` for 280 px).
@@ -117,7 +129,7 @@ In short: take the `.prg` from `Release\<device>\` of your watch model, connect 
 
 ## Regenerate generated files
 Run these in the watch face `Project` folder:
-- Settings (Solar, Brasa, Aurora and Cume; after editing `settings.txt`):
+- Settings (every watch face except Cumeada; after editing `settings.txt`):
   `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`
 - Time fonts: one set per screen size. `resources\fonts` is the 260 px set; `resources-round-240x240\fonts` and
   `resources-round-280x280\fonts` replace it on the 240 and 280 px watches. Example (Solar):
@@ -133,8 +145,12 @@ Run these in the watch face `Project` folder:
   | Brasa | 52 | 48 | 56 |
   | Aurora | 61 | 56 | 66 |
   | Cume | 51 | 47 | 55 |
-  | Basalto (add `-Oxanium`) | 50 | 46 | 54 |
   | Cumeada | `gen.py` | 54 | 62 |
+  | Meridiano | 46 | 42 | 50 |
+  | Farol (`hora_cond` / the others) | 60 / 52 | 55 / 48 | 65 / 56 |
+  | Horizonte | 48 | 44 | 52 |
+  | Serra | 48 | 44 | 52 |
+  | Basalto (add `-Oxanium`) | 50 | 46 | 54 |
 
   Cumeada: the 260 px fonts come from its `gen.py`; the 240/280 px folders keep only `hora_cond` and `hora_ital`
   (its LCD digits are polygons drawn in code).

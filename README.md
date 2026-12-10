@@ -5,7 +5,7 @@
 Original watch faces written in **Monkey C** with the Connect IQ SDK.
 Every face scales to the round MIP (memory-in-pixel) screens of the fēnix, tactix and Enduro watches listed below,
 and can be customised on the watch and in the Connect IQ app:
-time font (LCD segments, Garmin, Condensed, Italic), colours for hours, minutes and accent,
+time font (LCD segments, System, Condensed, Italic; Basalto also has Oxanium), colours for hours, minutes and accent,
 and the data shown in each field, arc or ring.
 
 | Solar | Brasa | Aurora | Cume | Cumeada |
