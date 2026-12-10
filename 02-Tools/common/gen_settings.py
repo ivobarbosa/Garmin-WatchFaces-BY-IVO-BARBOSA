@@ -7,7 +7,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(HERE,"resources"
 LISTS={"cor":(["Branco","Laranja","Verde-água","Azul","Vermelho","Amarelo","Verde","Rosa","Cinzento"],"C",0),
        "dado":(["Passos","Frequência cardíaca","Body Battery","Calorias","Stress","Altitude","Bateria","Andares","Minutos de intensidade","Distância","Notificações","Intensidade solar","Nenhum"],"D",1),
        "arco":(["Bateria","Objetivo de passos","Body Battery","Stress","Andares","Minutos de intensidade","Intensidade solar","Nenhum"],"A",2),
-       "letra":(["Segmentos (LCD)","Garmin","Condensada","Itálico"],"F",3)}
+       "letra":(["Segmentos (LCD)","Sistema","Condensada","Itálico"],"F",3)}
 LISTS.update({"color":LISTS["cor"],"data":LISTS["dado"],"arc":LISTS["arco"],"font":LISTS["letra"]})
 lines=[l.strip() for l in open(os.path.join(HERE,"settings.txt"),encoding="utf-8") if l.strip() and not l.startswith("#")]
 app=lines[0]; props=[l.split("|") for l in lines[1:]]

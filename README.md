@@ -13,10 +13,10 @@ and the data shown in each field, arc or ring.
 | ![Solar](01-WatchFaces/01-Solar/Design/simulator.png) | ![Brasa](01-WatchFaces/02-Brasa/Design/simulator.png) | ![Aurora](01-WatchFaces/03-Aurora/Design/simulator.png) | ![Cume](01-WatchFaces/04-Cume/Design/simulator.png) | ![Cumeada](01-WatchFaces/05-Cumeada/Design/simulator.png) |
 | simple, solar focus | warm tones, tick ring | stacked time + bars | outdoor, elevation profile | LCD + data grid |
 
-| Meridiano | Farol | Horizonte | Serra |
-|:-:|:-:|:-:|:-:|
-| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) |
-| 24-hour day/night ring | bold two-colour time | navy dial, heart-rate ring | side bands, 24-hour scale |
+| Meridiano | Farol | Horizonte | Serra | Basalto |
+|:-:|:-:|:-:|:-:|:-:|
+| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator.png) |
+| 24-hour day/night ring | bold two-colour time | navy dial, heart-rate ring | side bands, 24-hour scale | hexagon, six data sectors |
 
 Connect IQ simulator screenshots with the default settings.
 
@@ -83,5 +83,5 @@ Ivo Barbosa · Enjoy these faces? [Buy me a coffee](https://ko-fi.com/ivobarbosa
 [CC BY-NC 4.0](LICENSE.md): free to use, modify and share with attribution, **non-commercial only**
 (selling these faces or modified versions is not allowed). For commercial use, contact the author.
 
-Fonts used in the images and time digits: Roboto and Anton (SIL Open Font License 1.1).
+Fonts used in the images and time digits: Roboto, Anton and Oxanium (SIL Open Font License 1.1).
 Garmin, fēnix and Connect IQ are trademarks of Garmin Ltd.; this project is not affiliated with Garmin.

@@ -1,0 +1,10 @@
+# Basalto settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+# The time font is an extra setting with 5 options (BasaltoSettings.mc + resources/*/basalto_*.xml)
+Basalto
+CorHoras|Cor das horas|color|3
+CorMinutos|Cor dos minutos|color|0
+CorDestaque|Cor de destaque (hexágono, data, segundos)|color|0
+DadoCimaEsq|Em cima à esquerda|data|0
+DadoCimaDir|Em cima à direita|data|2
+DadoBaixoEsq|Em baixo à esquerda|data|1
+DadoBaixoDir|Em baixo à direita|data|5

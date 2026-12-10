@@ -1,0 +1,6 @@
+<fonts>
+    <font id="HoraLcd" filename="hora_lcd.fnt" antialias="true" />
+    <font id="HoraCond" filename="hora_cond.fnt" antialias="true" />
+    <font id="HoraItal" filename="hora_ital.fnt" antialias="true" />
+    <font id="HoraOxan" filename="hora_oxan.fnt" antialias="true" />
+</fonts>

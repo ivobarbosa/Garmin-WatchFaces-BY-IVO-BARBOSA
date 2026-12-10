@@ -1,0 +1,11 @@
+<settings>
+    <setting propertyKey="@Properties.LetraHora" title="@Strings.X_LetraHora">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.L0</listEntry>
+            <listEntry value="1">@Strings.L1</listEntry>
+            <listEntry value="2">@Strings.L2</listEntry>
+            <listEntry value="3">@Strings.L3</listEntry>
+            <listEntry value="4">@Strings.L4</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

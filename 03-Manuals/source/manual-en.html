@@ -9,7 +9,7 @@
 <body>
 
 <h1>Installation guide</h1>
-<div class="sub">Connect IQ watch faces by Ivo Barbosa · Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte and Serra</div>
+<div class="sub">Connect IQ watch faces by Ivo Barbosa · Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra and Basalto</div>
 
 <div class="faces">
   <figure><img src="../../01-WatchFaces/01-Solar/Design/simulator.png"><figcaption>Solar</figcaption></figure>
@@ -21,6 +21,7 @@
   <figure><img src="../../01-WatchFaces/07-Farol/Design/simulator.png"><figcaption>Farol</figcaption></figure>
   <figure><img src="../../01-WatchFaces/08-Horizonte/Design/simulator.png"><figcaption>Horizonte</figcaption></figure>
   <figure><img src="../../01-WatchFaces/09-Serra/Design/simulator.png"><figcaption>Serra</figcaption></figure>
+  <figure><img src="../../01-WatchFaces/10-Basalto/Design/simulator.png"><figcaption>Basalto</figcaption></figure>
 </div>
 
 <h2>1. Supported watches</h2>
@@ -84,7 +85,7 @@ in the <span class="path">Release</span> folder shown in the last column.</p>
 <ol style="flex:1">
   <li>From the watch face, <b>hold</b> <span class="key">UP·MENU</span>.</li>
   <li>Select <b>Watch Face</b> (press <span class="key">START</span>).</li>
-  <li>Use <span class="key">UP</span>/<span class="key">DOWN</span> to scroll to the watch face (Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte or Serra).</li>
+  <li>Use <span class="key">UP</span>/<span class="key">DOWN</span> to scroll to the watch face (Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra or Basalto).</li>
   <li>Press <span class="key">START</span> → <b>Apply</b>.</li>
 </ol>
 </div>
@@ -243,6 +244,19 @@ Settings in the Connect IQ phone app are only available when the watch face is i
 </table>
 </div>
 
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/10-Basalto/Store/icon_500.png"><div><h3>Basalto</h3>
+<p>A data face: the time inside a hexagon with six sectors around it, with weather and date, a heart rate chart of the last 4 hours, the next sunrise or sunset and four data fields with their level in an arc on the edge.</p></div></div>
+<table class="set">
+  <tr><th>Setting</th><th>What it changes</th><th>Default</th></tr>
+  <tr><td>Hour · Minute colour <i>(Cor das horas · Cor dos minutos)</i></td><td>Colour of the hour and minute digits</td><td>Blue · White</td></tr>
+  <tr><td>Accent colour <i>(Cor de destaque)</i></td><td>Colour of the hexagon, the date and the seconds</td><td>White</td></tr>
+  <tr><td>Top left · Top right <i>(Em cima à esquerda · à direita)</i></td><td>The two upper data fields and their arcs</td><td>Steps · Body Battery</td></tr>
+  <tr><td>Bottom left · Bottom right <i>(Em baixo à esquerda · à direita)</i></td><td>The two lower data fields and their arcs. The heart rate arc goes from 40 to 190 bpm; the altitude arc, from the lowest to the highest point of the last 4 hours</td><td>Heart rate · Altitude</td></tr>
+  <tr><td>Time font <i>(Letra da hora)</i></td><td>Font of the time: Oxanium (wide and angular) or one of the four in section 6</td><td>Oxanium</td></tr>
+</table>
+</div>
+
 <h2>8. Update or remove</h2>
 <ul>
   <li><b>Update:</b> copy the new <code>.prg</code> to <b>GARMIN\Apps</b> and replace the old file. Your settings are kept.</li>
@@ -255,7 +269,7 @@ Settings in the Connect IQ phone app are only available when the watch face is i
   <tr><td>The watch face does not appear in the list</td><td>Check the model and that the file came from its folder (section 1), that the file is in <b>GARMIN\Apps</b> and that you disconnected the cable. Restart the watch.</td></tr>
   <tr><td>The watch does not show up on the computer</td><td>Use a data USB cable (the original one), try another USB port. On a Mac, use an MTP tool.</td></tr>
   <tr><td>A field shows <span style="white-space:nowrap">“--”</span></td><td>The value is not available yet (e.g. heart rate before a reading, altitude without history). It fills in after a few minutes.</td></tr>
-  <tr><td>Sunrise/sunset show <span style="white-space:nowrap">“--:--”</span> (Cume, Meridiano, Farol, Horizonte, Serra)</td><td>The watch does not know any location yet: do a GPS activity or sync with the phone once. After that the face uses the last known location.</td></tr>
+  <tr><td>Sunrise/sunset show <span style="white-space:nowrap">“--:--”</span> (Cume, Meridiano, Farol, Horizonte, Serra, Basalto)</td><td>The watch does not know any location yet: do a GPS activity or sync with the phone once. After that the face uses the last known location.</td></tr>
   <tr><td>An “IQ” icon or error is shown</td><td>Copy the <code>.prg</code> again (the download may be incomplete) and restart the watch.</td></tr>
 </table>
 

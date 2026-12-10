@@ -16,7 +16,7 @@ $LISTS = @{
                           "Minutos de intensidade", "Distância", "Notificações", "Intensidade solar", "Nenhum"); Pre = "D"; Kind = 1 }
     "arc"   = @{ Opts = @("Bateria", "Objetivo de passos", "Body Battery", "Stress", "Andares", "Minutos de intensidade",
                           "Intensidade solar", "Nenhum"); Pre = "A"; Kind = 2 }
-    "font"  = @{ Opts = @("Segmentos (LCD)", "Garmin", "Condensada", "Itálico"); Pre = "F"; Kind = 3 }
+    "font"  = @{ Opts = @("Segmentos (LCD)", "Sistema", "Condensada", "Itálico"); Pre = "F"; Kind = 3 }
 }
 # Portuguese type names are still accepted
 $LISTS["cor"] = $LISTS["color"]; $LISTS["dado"] = $LISTS["data"]; $LISTS["arco"] = $LISTS["arc"]; $LISTS["letra"] = $LISTS["font"]

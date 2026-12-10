@@ -13,10 +13,10 @@ e o dado mostrado em cada posição, arco ou anel.
 | ![Solar](01-WatchFaces/01-Solar/Design/simulator.png) | ![Brasa](01-WatchFaces/02-Brasa/Design/simulator.png) | ![Aurora](01-WatchFaces/03-Aurora/Design/simulator.png) | ![Cume](01-WatchFaces/04-Cume/Design/simulator.png) | ![Cumeada](01-WatchFaces/05-Cumeada/Design/simulator.png) |
 | simples, foco solar | tons quentes, anel de marcas | horas empilhadas + barras | outdoor, perfil de elevação | LCD + grelha de dados |
 
-| Meridiano | Farol | Horizonte | Serra |
-|:-:|:-:|:-:|:-:|
-| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) |
-| anel de 24 h dia/noite | hora forte em duas cores | disco azul, anel cardíaco | bandas laterais, escala de 24 h |
+| Meridiano | Farol | Horizonte | Serra | Basalto |
+|:-:|:-:|:-:|:-:|:-:|
+| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator.png) |
+| anel de 24 h dia/noite | hora forte em duas cores | disco azul, anel cardíaco | bandas laterais, escala de 24 h | hexágono, seis setores de dados |
 
 Capturas do simulador do Connect IQ com as opções por omissão.
 
@@ -83,5 +83,5 @@ Ivo Barbosa · Gostas dos mostradores? [Oferece-me um café](https://ko-fi.com/i
 [CC BY-NC 4.0](LICENSE.md): uso, alteração e partilha livres com atribuição, **sem fins comerciais**
 (não é permitido vender estes mostradores nem versões alteradas). Para uso comercial, contactar o autor.
 
-Tipos de letra usados nas imagens e letras da hora: Roboto e Anton (SIL Open Font License 1.1).
+Tipos de letra usados nas imagens e letras da hora: Roboto, Anton e Oxanium (SIL Open Font License 1.1).
 Garmin, fēnix e Connect IQ são marcas da Garmin Ltd.; este projeto não é afiliado à Garmin.

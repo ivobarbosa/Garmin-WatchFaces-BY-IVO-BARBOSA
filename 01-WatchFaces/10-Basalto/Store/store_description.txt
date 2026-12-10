@@ -1,0 +1,47 @@
+APP NAME
+Basalto
+
+CATEGORY
+Watch Face
+
+DESCRIPTION (PT)
+Basalto e um mostrador de dados com a hora dentro de um hexagono, pensado para relogios redondos com ecra MIP (240 a 280 px).
+
+- Horas por cima dos minutos, grandes e legiveis, com segundos quando levantas o pulso
+- Seis setores a volta do hexagono, cada um com a sua informacao
+- Quatro dados a tua escolha, com o nivel num arco na borda do ecra
+- Meteorologia, temperatura e data
+- Grafico da frequencia cardiaca das ultimas 4 horas
+- Proximo nascer ou por do sol e numero de notificacoes
+- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra da hora, cores e dado de cada setor
+
+Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+A meteorologia vem do telemovel.
+
+Criado por Ivo Barbosa.
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Tipos de letra: Oxanium, Roboto e Anton (SIL Open Font License).
+
+DESCRIPTION (EN)
+Basalto is a data watch face with the time inside a hexagon, designed for round watches with a MIP screen (240 to 280 px).
+
+- Hours above minutes, large and readable, with seconds on wrist turn
+- Six sectors around the hexagon, each with its own information
+- Four data fields of your choice, with their level in an arc on the edge of the screen
+- Weather, temperature and date
+- Heart rate chart of the last 4 hours
+- Next sunrise or sunset and number of notifications
+- Customisable on the watch and in the Connect IQ app: time font, colours and the data in each sector
+
+Sunrise/sunset need a recent location (GPS or phone weather).
+Weather comes from the phone.
+
+Created by Ivo Barbosa.
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Fonts: Oxanium, Roboto and Anton (SIL Open Font License).
+
+RELEASE NOTES
+1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.0.0 - Primeira versao.

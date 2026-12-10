@@ -26,7 +26,7 @@ A `.prg` only runs on the device it was built for, so releases are kept per devi
 
 ## Build everything at once (recommended)
 In the repository root:
-- **`Build all.bat`** (double-click) – builds the 5 watch faces for every device in their manifests and shows,
+- **`Build all.bat`** (double-click) – builds all the watch faces for every device in their manifests and shows,
   per watch face and device, **OK/FAILED** and the number of **warnings** and **errors** (goal: 0 warnings).
 - **`Build releases (all).bat`** – the same, and updates `Release\<device>\<Name>.prg` of every watch face and device.
 
@@ -133,6 +133,7 @@ Run these in the watch face `Project` folder:
   | Brasa | 52 | 48 | 56 |
   | Aurora | 61 | 56 | 66 |
   | Cume | 51 | 47 | 55 |
+  | Basalto (add `-Oxanium`) | 50 | 46 | 54 |
   | Cumeada | `gen.py` | 54 | 62 |
 
   Cumeada: the 260 px fonts come from its `gen.py`; the 240/280 px folders keep only `hora_cond` and `hora_ital`

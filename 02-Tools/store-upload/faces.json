@@ -9,6 +9,7 @@
     "Meridiano": { "category": "Utility", "storeAppId": "b09e6808-8355-4fac-9067-881d3aaa7ab3" },
     "Farol":     { "category": "Digital", "storeAppId": "ce0fde91-6bef-481c-8ef7-96eb68499206" },
     "Horizonte": { "category": "Stylish", "storeAppId": "d74bf015-4fcb-4913-ba0e-274bdf454403" },
-    "Serra":     { "category": "Utility", "storeAppId": "aec5a8a6-de3a-4e37-b9c5-8ef7e1a4f164" }
+    "Serra":     { "category": "Utility", "storeAppId": "aec5a8a6-de3a-4e37-b9c5-8ef7e1a4f164" },
+    "Basalto":   { "category": "Utility", "storeAppId": "f4049b74-0a32-47a5-962e-3c2a09a0470c" }
   }
 }

@@ -9,7 +9,7 @@
 <body>
 
 <h1>Manual de instalação</h1>
-<div class="sub">Mostradores Connect IQ de Ivo Barbosa · Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte e Serra</div>
+<div class="sub">Mostradores Connect IQ de Ivo Barbosa · Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra e Basalto</div>
 
 <div class="faces">
   <figure><img src="../../01-WatchFaces/01-Solar/Design/simulator.png"><figcaption>Solar</figcaption></figure>
@@ -21,6 +21,7 @@
   <figure><img src="../../01-WatchFaces/07-Farol/Design/simulator.png"><figcaption>Farol</figcaption></figure>
   <figure><img src="../../01-WatchFaces/08-Horizonte/Design/simulator.png"><figcaption>Horizonte</figcaption></figure>
   <figure><img src="../../01-WatchFaces/09-Serra/Design/simulator.png"><figcaption>Serra</figcaption></figure>
+  <figure><img src="../../01-WatchFaces/10-Basalto/Design/simulator.png"><figcaption>Basalto</figcaption></figure>
 </div>
 
 <h2>1. Relógios compatíveis</h2>
@@ -84,7 +85,7 @@
 <ol style="flex:1">
   <li>No mostrador, <b>manter premido</b> <span class="key">UP·MENU</span>.</li>
   <li>Escolher <b>Mostrador</b> (premir <span class="key">START</span>).</li>
-  <li>Com <span class="key">UP</span>/<span class="key">DOWN</span>, ir até ao mostrador (Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte ou Serra).</li>
+  <li>Com <span class="key">UP</span>/<span class="key">DOWN</span>, ir até ao mostrador (Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra ou Basalto).</li>
   <li>Premir <span class="key">START</span> → <b>Aplicar</b>.</li>
 </ol>
 </div>
@@ -98,7 +99,7 @@
 <p>Todos os mostradores usam as mesmas listas de opções. A secção 7 diz que definições tem cada mostrador e onde aparece cada uma.</p>
 <table class="opts">
   <tr><th>Tipo de definição</th><th>Opções</th></tr>
-  <tr><td>Letra da hora</td><td>Segmentos (LCD, como num relógio digital antigo), Sistema (a letra do próprio relógio), Condensada (alta e estreita), Itálico</td></tr>
+  <tr><td>Letra da hora</td><td>Segmentos (LCD, como num relógio digital antigo), Sistema (a letra do próprio relógio), Condensada (alta e estreita), Itálico; no Basalto também Oxanium (larga e angulosa)</td></tr>
   <tr><td>Cores</td><td><span class="sw" style="background:#fff"></span>Branco <span class="sw" style="background:#ffaa00"></span>Laranja <span class="sw" style="background:#00ffaa"></span>Verde-água <span class="sw" style="background:#00aaff"></span>Azul <span class="sw" style="background:#ff0000"></span>Vermelho <span class="sw" style="background:#ffff00"></span>Amarelo <span class="sw" style="background:#00ff00"></span>Verde <span class="sw" style="background:#ff55aa"></span>Rosa <span class="sw" style="background:#aaaaaa"></span>Cinzento</td></tr>
   <tr><td>Dados</td><td>Passos, Frequência cardíaca, Body Battery, Calorias, Stress, Altitude, Bateria, Andares, Minutos de intensidade, Distância, Notificações, Intensidade solar, Nenhum</td></tr>
   <tr><td>Arcos, anéis, bandas e faixas</td><td>Bateria, Objetivo de passos, Body Battery, Stress, Andares, Minutos de intensidade, Intensidade solar, Nenhum. Mostram a percentagem: quanto mais cheio, maior o valor.</td></tr>
@@ -242,6 +243,19 @@
 </table>
 </div>
 
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/10-Basalto/Store/icon_500.png"><div><h3>Basalto</h3>
+<p>Mostrador de dados: hora dentro de um hexágono e seis setores à volta, com meteorologia e data, gráfico da frequência cardíaca das últimas 4 horas, próximo nascer ou pôr do sol e quatro dados com o nível num arco na borda.</p></div></div>
+<table class="set">
+  <tr><th>Definição</th><th>O que muda</th><th>Por omissão</th></tr>
+  <tr><td>Cor das horas · Cor dos minutos</td><td>Cor dos dígitos das horas e dos minutos</td><td>Azul · Branco</td></tr>
+  <tr><td>Cor de destaque</td><td>Cor do hexágono, da data e dos segundos</td><td>Branco</td></tr>
+  <tr><td>Em cima à esquerda · à direita</td><td>Os dois dados de cima e os seus arcos</td><td>Passos · Body Battery</td></tr>
+  <tr><td>Em baixo à esquerda · à direita</td><td>Os dois dados de baixo e os seus arcos. O arco da frequência cardíaca vai de 40 a 190 bpm; o da altitude, do ponto mais baixo ao mais alto das últimas 4 horas</td><td>Frequência cardíaca · Altitude</td></tr>
+  <tr><td>Letra da hora</td><td>Tipo de letra da hora</td><td>Oxanium</td></tr>
+</table>
+</div>
+
 <h2>8. Atualizar ou remover</h2>
 <ul>
   <li><b>Atualizar:</b> copiar o novo <code>.prg</code> para <b>GARMIN\Apps</b>, substituindo o antigo. As definições mantêm-se.</li>
@@ -254,7 +268,7 @@
   <tr><td>O mostrador não aparece na lista</td><td>Confirmar o modelo e que o ficheiro veio da pasta desse modelo (secção 1), que o ficheiro está em <b>GARMIN\Apps</b> e que o cabo foi desligado. Reiniciar o relógio.</td></tr>
   <tr><td>O relógio não aparece no computador</td><td>Usar um cabo USB de dados (o original) e experimentar outra porta USB. No Mac, usar uma aplicação MTP.</td></tr>
   <tr><td>Um dado mostra <span style="white-space:nowrap">“--”</span></td><td>O valor ainda não está disponível (ex.: frequência cardíaca antes da primeira leitura, altitude sem histórico). Aparece passados alguns minutos.</td></tr>
-  <tr><td>Nascer/pôr do sol com <span style="white-space:nowrap">“--:--”</span> (Cume, Meridiano, Farol, Horizonte, Serra)</td><td>O relógio ainda não conhece nenhuma localização: fazer uma atividade com GPS ou sincronizar com o telemóvel uma vez. Depois disso, o mostrador usa a última localização conhecida.</td></tr>
+  <tr><td>Nascer/pôr do sol com <span style="white-space:nowrap">“--:--”</span> (Cume, Meridiano, Farol, Horizonte, Serra, Basalto)</td><td>O relógio ainda não conhece nenhuma localização: fazer uma atividade com GPS ou sincronizar com o telemóvel uma vez. Depois disso, o mostrador usa a última localização conhecida.</td></tr>
   <tr><td>Aparece um ícone “IQ” ou um erro</td><td>Copiar de novo o <code>.prg</code> (a transferência pode estar incompleta) e reiniciar o relógio.</td></tr>
 </table>
 

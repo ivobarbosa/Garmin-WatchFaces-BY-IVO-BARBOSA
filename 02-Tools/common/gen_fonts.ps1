@@ -10,7 +10,8 @@
 param(
     [Parameter(Mandatory = $true)][Alias("Altura")][int]$Height,
     [Alias("Projeto")][string]$Project = (Get-Location).Path,
-    [string]$Resources = "resources"      # e.g. resources-round-240x240 for a per-resolution copy
+    [string]$Resources = "resources",     # e.g. resources-round-240x240 for a per-resolution copy
+    [switch]$Oxanium                      # also hora_oxan (Oxanium ExtraBold, digits only; used by Basalto)
 )
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
@@ -145,9 +146,11 @@ function Convert-Base([string]$name) {
 }
 Convert-Base "hora_cond"
 Convert-Base "hora_ital"
+if ($Oxanium) { Convert-Base "hora_oxan" }
 
 [IO.File]::WriteAllText((Join-Path $out "fonts.xml"), "<fonts>`n" +
     "    <font id=`"HoraLcd`" filename=`"hora_lcd.fnt`" antialias=`"true`" />`n" +
     "    <font id=`"HoraCond`" filename=`"hora_cond.fnt`" antialias=`"true`" />`n" +
-    "    <font id=`"HoraItal`" filename=`"hora_ital.fnt`" antialias=`"true`" />`n</fonts>`n")
+    "    <font id=`"HoraItal`" filename=`"hora_ital.fnt`" antialias=`"true`" />`n" +
+    $(if ($Oxanium) { "    <font id=`"HoraOxan`" filename=`"hora_oxan.fnt`" antialias=`"true`" />`n" } else { "" }) + "</fonts>`n")
 Write-Host "time fonts generated, height $H -> $out"

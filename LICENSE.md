@@ -16,7 +16,7 @@ In short, you may copy, modify and share this work, provided that:
 For commercial use, contact the author.
 
 ## Exceptions
-- **Fonts** Roboto and Anton (used in the images and time digits): SIL Open Font License 1.1 –
+- **Fonts** Roboto, Anton and Oxanium (used in the images and time digits): SIL Open Font License 1.1 –
   https://openfontlicense.org
 - **Trademarks**: Garmin, fēnix and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries.
   This project is not affiliated with or endorsed by Garmin.

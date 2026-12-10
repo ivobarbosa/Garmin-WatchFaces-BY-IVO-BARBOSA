@@ -1,0 +1,9 @@
+<properties>
+    <property id="CorHoras" type="number">3</property>
+    <property id="CorMinutos" type="number">0</property>
+    <property id="CorDestaque" type="number">0</property>
+    <property id="DadoCimaEsq" type="number">0</property>
+    <property id="DadoCimaDir" type="number">2</property>
+    <property id="DadoBaixoEsq" type="number">1</property>
+    <property id="DadoBaixoDir" type="number">5</property>
+</properties>
