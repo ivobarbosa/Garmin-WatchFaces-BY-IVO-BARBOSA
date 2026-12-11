@@ -9,7 +9,7 @@
 <body>
 
 <h1>Installation guide</h1>
-<div class="sub">Connect IQ watch faces by Ivo Barbosa · Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra and Basalto</div>
+<div class="sub">Connect IQ watch faces by Ivo Barbosa · Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra, Basalto and Consoada</div>
 
 <div class="faces">
   <figure><img src="../../01-WatchFaces/01-Solar/Design/simulator.png"><figcaption>Solar</figcaption></figure>
@@ -22,6 +22,7 @@
   <figure><img src="../../01-WatchFaces/08-Horizonte/Design/simulator.png"><figcaption>Horizonte</figcaption></figure>
   <figure><img src="../../01-WatchFaces/09-Serra/Design/simulator.png"><figcaption>Serra</figcaption></figure>
   <figure><img src="../../01-WatchFaces/10-Basalto/Design/simulator.png"><figcaption>Basalto</figcaption></figure>
+  <figure><img src="../../01-WatchFaces/11-Consoada/Design/simulator.png"><figcaption>Consoada</figcaption></figure>
 </div>
 
 <h2>1. Supported watches</h2>
@@ -85,7 +86,7 @@ in the <span class="path">Release</span> folder shown in the last column.</p>
 <ol style="flex:1">
   <li>From the watch face, <b>hold</b> <span class="key">UP·MENU</span>.</li>
   <li>Select <b>Watch Face</b> (press <span class="key">START</span>).</li>
-  <li>Use <span class="key">UP</span>/<span class="key">DOWN</span> to scroll to the watch face (Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra or Basalto).</li>
+  <li>Use <span class="key">UP</span>/<span class="key">DOWN</span> to scroll to the watch face (Solar, Brasa, Aurora, Cume, Cumeada, Meridiano, Farol, Horizonte, Serra, Basalto or Consoada).</li>
   <li>Press <span class="key">START</span> → <b>Apply</b>.</li>
 </ol>
 </div>
@@ -99,7 +100,7 @@ in the <span class="path">Release</span> folder shown in the last column.</p>
 <p>All watch faces use the same option lists. Section 7 lists the settings of each face and where each one appears.</p>
 <table class="opts">
   <tr><th>Kind of setting</th><th>Options</th></tr>
-  <tr><td>Time font</td><td>LCD segments (like an old digital watch), System (the watch's own font), Condensed (tall and narrow), Italic; Basalto also has Oxanium (wide and angular)</td></tr>
+  <tr><td>Time font</td><td>LCD segments (like an old digital watch), System (the watch's own font), Condensed (tall and narrow), Italic; Basalto also has Oxanium (wide and angular). Consoada always uses the watch's own font</td></tr>
   <tr><td>Colours</td><td><span class="sw" style="background:#fff"></span>White <span class="sw" style="background:#ffaa00"></span>Orange <span class="sw" style="background:#00ffaa"></span>Teal <span class="sw" style="background:#00aaff"></span>Blue <span class="sw" style="background:#ff0000"></span>Red <span class="sw" style="background:#ffff00"></span>Yellow <span class="sw" style="background:#00ff00"></span>Green <span class="sw" style="background:#ff55aa"></span>Pink <span class="sw" style="background:#aaaaaa"></span>Grey</td></tr>
   <tr><td>Data</td><td>Steps, Heart rate, Body Battery, Calories, Stress, Altitude, Battery, Floors, Intensity minutes, Distance, Notifications, Solar intensity, None</td></tr>
   <tr><td>Arcs, rings, bands and strips</td><td>Battery, Step goal, Body Battery, Stress, Floors, Intensity minutes, Solar intensity, None. They show a percentage: the fuller, the higher the value.</td></tr>
@@ -257,6 +258,19 @@ Settings in the Connect IQ phone app are only available when the watch face is i
 </table>
 </div>
 
+<div class="facebox">
+<div class="face"><img src="../../01-WatchFaces/11-Consoada/Store/icon_500.png"><div><h3>Consoada</h3>
+<p>A cheerful, flat Christmas face with two styles. <b>Santa Claus</b>: ring on the edge with the watch battery (green, orange from 50 %, red from 20 %), time and date on top, a Santa head that smiles with open eyes above 30 % and falls asleep below, three data fields around the head, battery % with a funny line and the days to Christmas. <b>Hat on the time</b>: very large time with a Santa hat on the first digit, steps goal ring, date, steps and the countdown. The texts on the face are in Portuguese on a watch set to Portuguese and in English on the others.</p></div></div>
+<table class="set">
+  <tr><th>Setting</th><th>What it changes</th><th>Default</th></tr>
+  <tr><td>Style <i>(Estilo)</i></td><td>Santa Claus <i>(Pai Natal)</i> or Hat on the time <i>(Gorro na hora)</i></td><td>Santa Claus</td></tr>
+  <tr><td>Background colour <i>(Cor de fundo)</i></td><td>Background of both styles (its own list of dark colours): Night blue, Black, Pine, Wine, Purple, Blue, Grey <i>(Azul-noite, Preto, Pinheiro, Vinho, Roxo, Azul, Cinzento)</i></td><td>Night blue</td></tr>
+  <tr><td>Christmas countdown <i>(Contagem do Natal)</i></td><td>Yellow line with the days to go (“N days to go”; “it's tomorrow!” on 24 December, “Merry Christmas!” on the 25th and “happy holidays” until 6 January). <i>Sim</i> = yes, <i>Não</i> = no</td><td>Yes</td></tr>
+  <tr><td>Hour colour <i>(Cor das horas)</i></td><td>Colour of the time digits (the watch's own font)</td><td>White</td></tr>
+  <tr><td>Left · Right · Bottom data <i>(Dado à esquerda · à direita · em baixo)</i></td><td>The three data fields around the head (Santa Claus style only)</td><td>Steps · Heart rate · Body Battery</td></tr>
+</table>
+</div>
+
 <h2>8. Update or remove</h2>
 <ul>
   <li><b>Update:</b> copy the new <code>.prg</code> to <b>GARMIN\Apps</b> and replace the old file. Your settings are kept.</li>
@@ -270,6 +284,7 @@ Settings in the Connect IQ phone app are only available when the watch face is i
   <tr><td>The watch does not show up on the computer</td><td>Use a data USB cable (the original one), try another USB port. On a Mac, use an MTP tool.</td></tr>
   <tr><td>A field shows <span style="white-space:nowrap">“--”</span></td><td>The value is not available yet (e.g. heart rate before a reading, altitude without history). It fills in after a few minutes.</td></tr>
   <tr><td>Sunrise/sunset show <span style="white-space:nowrap">“--:--”</span> (Cume, Meridiano, Farol, Horizonte, Serra, Basalto)</td><td>The watch does not know any location yet: do a GPS activity or sync with the phone once. After that the face uses the last known location.</td></tr>
+  <tr><td>Consoada shows its texts in Portuguese</td><td>The texts on the face (funny lines, countdown, days and months) follow the watch language: they are in Portuguese only on a watch set to Portuguese, in English on any other language. The menu names are always in Portuguese.</td></tr>
   <tr><td>An “IQ” icon or error is shown</td><td>Copy the <code>.prg</code> again (the download may be incomplete) and restart the watch.</td></tr>
 </table>
 

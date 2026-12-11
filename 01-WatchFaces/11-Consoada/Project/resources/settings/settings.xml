@@ -1,0 +1,66 @@
+<settings>
+    <setting propertyKey="@Properties.CorHoras" title="@Strings.T_CorHoras">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.C0</listEntry>
+            <listEntry value="1">@Strings.C1</listEntry>
+            <listEntry value="2">@Strings.C2</listEntry>
+            <listEntry value="3">@Strings.C3</listEntry>
+            <listEntry value="4">@Strings.C4</listEntry>
+            <listEntry value="5">@Strings.C5</listEntry>
+            <listEntry value="6">@Strings.C6</listEntry>
+            <listEntry value="7">@Strings.C7</listEntry>
+            <listEntry value="8">@Strings.C8</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.DadoEsq" title="@Strings.T_DadoEsq">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.D0</listEntry>
+            <listEntry value="1">@Strings.D1</listEntry>
+            <listEntry value="2">@Strings.D2</listEntry>
+            <listEntry value="3">@Strings.D3</listEntry>
+            <listEntry value="4">@Strings.D4</listEntry>
+            <listEntry value="5">@Strings.D5</listEntry>
+            <listEntry value="6">@Strings.D6</listEntry>
+            <listEntry value="7">@Strings.D7</listEntry>
+            <listEntry value="8">@Strings.D8</listEntry>
+            <listEntry value="9">@Strings.D9</listEntry>
+            <listEntry value="10">@Strings.D10</listEntry>
+            <listEntry value="11">@Strings.D11</listEntry>
+            <listEntry value="12">@Strings.D12</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.DadoDir" title="@Strings.T_DadoDir">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.D0</listEntry>
+            <listEntry value="1">@Strings.D1</listEntry>
+            <listEntry value="2">@Strings.D2</listEntry>
+            <listEntry value="3">@Strings.D3</listEntry>
+            <listEntry value="4">@Strings.D4</listEntry>
+            <listEntry value="5">@Strings.D5</listEntry>
+            <listEntry value="6">@Strings.D6</listEntry>
+            <listEntry value="7">@Strings.D7</listEntry>
+            <listEntry value="8">@Strings.D8</listEntry>
+            <listEntry value="9">@Strings.D9</listEntry>
+            <listEntry value="10">@Strings.D10</listEntry>
+            <listEntry value="11">@Strings.D11</listEntry>
+            <listEntry value="12">@Strings.D12</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.DadoBaixo" title="@Strings.T_DadoBaixo">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.D0</listEntry>
+            <listEntry value="1">@Strings.D1</listEntry>
+            <listEntry value="2">@Strings.D2</listEntry>
+            <listEntry value="3">@Strings.D3</listEntry>
+            <listEntry value="4">@Strings.D4</listEntry>
+            <listEntry value="5">@Strings.D5</listEntry>
+            <listEntry value="6">@Strings.D6</listEntry>
+            <listEntry value="7">@Strings.D7</listEntry>
+            <listEntry value="8">@Strings.D8</listEntry>
+            <listEntry value="9">@Strings.D9</listEntry>
+            <listEntry value="10">@Strings.D10</listEntry>
+            <listEntry value="11">@Strings.D11</listEntry>
+            <listEntry value="12">@Strings.D12</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

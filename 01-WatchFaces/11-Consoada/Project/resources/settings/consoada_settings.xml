@@ -1,0 +1,25 @@
+<settings>
+    <setting propertyKey="@Properties.Estilo" title="@Strings.X_Estilo">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.E0</listEntry>
+            <listEntry value="1">@Strings.E1</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.CorFundo" title="@Strings.X_CorFundo">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.B0</listEntry>
+            <listEntry value="1">@Strings.B1</listEntry>
+            <listEntry value="2">@Strings.B2</listEntry>
+            <listEntry value="3">@Strings.B3</listEntry>
+            <listEntry value="4">@Strings.B4</listEntry>
+            <listEntry value="5">@Strings.B5</listEntry>
+            <listEntry value="6">@Strings.B6</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Contagem" title="@Strings.X_Contagem">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.N0</listEntry>
+            <listEntry value="1">@Strings.N1</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

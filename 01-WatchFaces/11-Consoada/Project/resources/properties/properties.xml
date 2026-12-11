@@ -1,0 +1,6 @@
+<properties>
+    <property id="CorHoras" type="number">0</property>
+    <property id="DadoEsq" type="number">0</property>
+    <property id="DadoDir" type="number">1</property>
+    <property id="DadoBaixo" type="number">2</property>
+</properties>

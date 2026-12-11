@@ -1,0 +1,5 @@
+<properties>
+    <property id="Estilo" type="number">0</property>
+    <property id="CorFundo" type="number">0</property>
+    <property id="Contagem" type="number">0</property>
+</properties>

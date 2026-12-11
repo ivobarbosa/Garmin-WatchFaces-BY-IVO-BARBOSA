@@ -6,7 +6,7 @@ Original watch faces written in **Monkey C** with the Connect IQ SDK.
 Every face scales to the round MIP (memory-in-pixel) screens of the fēnix, tactix and Enduro watches listed below,
 and can be customised on the watch and in the Connect IQ app:
 time font (LCD segments, System, Condensed, Italic; Basalto also has Oxanium), colours for hours, minutes and accent,
-and the data shown in each field, arc or ring.
+and the data shown in each field, arc or ring. Consoada, the Christmas face, has its own settings (style, background colour, countdown).
 
 | Solar | Brasa | Aurora | Cume | Cumeada |
 |:-:|:-:|:-:|:-:|:-:|
@@ -17,6 +17,11 @@ and the data shown in each field, arc or ring.
 |:-:|:-:|:-:|:-:|:-:|
 | ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator.png) |
 | 24-hour day/night ring | bold two-colour time | navy dial, heart-rate ring | side bands, 24-hour scale | hexagon, six data sectors |
+
+| Consoada |
+|:-:|
+| ![Consoada](01-WatchFaces/11-Consoada/Design/simulator.png) |
+| Christmas: Santa or hat on the time, countdown |
 
 Connect IQ simulator screenshots with the default settings.
 

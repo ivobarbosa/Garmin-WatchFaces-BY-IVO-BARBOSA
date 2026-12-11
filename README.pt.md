@@ -6,7 +6,7 @@ Mostradores (watch faces) originais escritos em **Monkey C** com o Connect IQ SD
 Todos se adaptam aos ecrãs redondos MIP (memory-in-pixel) dos relógios fēnix, tactix e Enduro indicados abaixo,
 e são personalizáveis no relógio e na app Connect IQ:
 letra da hora (Segmentos LCD, Sistema, Condensada, Itálico; o Basalto tem também Oxanium), cores das horas, dos minutos e de destaque,
-e o dado mostrado em cada posição, arco ou anel.
+e o dado mostrado em cada posição, arco ou anel. A Consoada, o mostrador de Natal, tem definições próprias (estilo, cor de fundo, contagem).
 
 | Solar | Brasa | Aurora | Cume | Cumeada |
 |:-:|:-:|:-:|:-:|:-:|
@@ -17,6 +17,11 @@ e o dado mostrado em cada posição, arco ou anel.
 |:-:|:-:|:-:|:-:|:-:|
 | ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator.png) |
 | anel de 24 h dia/noite | hora forte em duas cores | disco azul, anel cardíaco | bandas laterais, escala de 24 h | hexágono, seis setores de dados |
+
+| Consoada |
+|:-:|
+| ![Consoada](01-WatchFaces/11-Consoada/Design/simulator.png) |
+| Natal: Pai Natal ou gorro na hora, contagem |
 
 Capturas do simulador do Connect IQ com as opções por omissão.
 

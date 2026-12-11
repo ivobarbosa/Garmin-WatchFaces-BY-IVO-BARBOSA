@@ -155,7 +155,10 @@ Run these in the watch face `Project` folder:
   | Horizonte | 48 | 44 | 52 |
   | Serra | 48 | 44 | 52 |
   | Basalto (add `-Oxanium`) | 50 | 46 | 54 |
+  | Consoada | – | – | – |
 
+  Consoada draws the time with the watch's own number fonts: its `resources\fonts` only keeps the fonts that
+  `FaceCommon.mc` refers to, and it has no 240/280 px font folders.
   Cumeada: the 260 px fonts come from its `gen.py`; the 240/280 px folders keep only `hora_cond` and `hora_ital`
   (its LCD digits are polygons drawn in code).
 - Backgrounds: Aurora, Cume and Cumeada no longer use a background bitmap (`bg.png`); the background is drawn in

@@ -1,0 +1,7 @@
+# Consoada settings (gen_settings.ps1 / gen_settings.py) - Key|Title shown on the watch|type|default
+# Style, background colour and Christmas countdown are extra settings (ConsoadaSettings.mc + resources/*/consoada_*.xml)
+Consoada
+CorHoras|Cor das horas|color|0
+DadoEsq|Dado à esquerda (estilo Pai Natal)|data|0
+DadoDir|Dado à direita (estilo Pai Natal)|data|1
+DadoBaixo|Dado em baixo (estilo Pai Natal)|data|2

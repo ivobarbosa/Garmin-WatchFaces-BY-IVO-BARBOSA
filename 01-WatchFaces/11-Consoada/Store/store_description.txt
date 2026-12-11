@@ -1,0 +1,39 @@
+APP NAME
+Consoada
+
+CATEGORY
+Watch Face
+
+DESCRIPTION (PT)
+Consoada e um mostrador de Natal bem-disposto, plano e limpo, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Tem dois estilos a escolha:
+
+- Pai Natal: o anel na borda e a bateria do relogio e a cara do Pai Natal muda com ela (de olhos abertos e a sorrir a
+  dormir no treno), com uma frase divertida; tres dados a tua escolha a volta da cabeca
+- Gorro na hora: hora muito grande com um gorro de Pai Natal pousado no primeiro digito e o anel do objetivo de passos
+- Contagem dos dias que faltam para o Natal
+- Sete cores de fundo e cor das horas a escolha
+- Personalizavel no relogio (Personalizar) e na app Connect IQ
+
+Criado por Ivo Barbosa.
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+DESCRIPTION (EN)
+Consoada is a cheerful Christmas watch face, flat and clean, designed for round watches with a MIP screen (240 to 280 px).
+Two styles to choose from:
+
+- Santa Claus: the ring on the edge is the watch battery and Santa's face changes with it (from smiling with open eyes
+  to napping in the sleigh), with a funny line; three data fields of your choice around the head
+- Hat on the time: very large time with a Santa hat on the first digit and the steps goal ring
+- Countdown of the days to Christmas
+- Seven background colours and the hour colour of your choice
+- Customisable on the watch and in the Connect IQ app
+
+Created by Ivo Barbosa.
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+RELEASE NOTES
+1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.0.0 - Primeira versao.
