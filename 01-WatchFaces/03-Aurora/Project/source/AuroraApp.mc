@@ -7,7 +7,7 @@ import Toybox.WatchUi;
 
 class AuroraApp extends Application.AppBase {
     function initialize() { AppBase.initialize(); }
-    function onStart(state) { }
+    function onStart(state) { FaceInfo.store(); }
     function onStop(state) { }
     function getInitialView() { return [ new AuroraView() ]; }
 
