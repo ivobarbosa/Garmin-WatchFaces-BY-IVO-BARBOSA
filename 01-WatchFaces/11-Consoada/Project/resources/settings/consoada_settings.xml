@@ -3,6 +3,12 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.E0</listEntry>
             <listEntry value="1">@Strings.E1</listEntry>
+            <listEntry value="2">@Strings.E2</listEntry>
+            <listEntry value="3">@Strings.E3</listEntry>
+            <listEntry value="4">@Strings.E4</listEntry>
+            <listEntry value="5">@Strings.E5</listEntry>
+            <listEntry value="6">@Strings.E6</listEntry>
+            <listEntry value="7">@Strings.E7</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.CorFundo" title="@Strings.X_CorFundo">

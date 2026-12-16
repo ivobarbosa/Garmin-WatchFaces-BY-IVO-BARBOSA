@@ -5,12 +5,17 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Consoada e um mostrador de Natal bem-disposto, plano e limpo, pensado para relogios redondos com ecra MIP (240 a 280 px).
-Tem dois estilos a escolha:
+Consoada e um mostrador de Natal bem-disposto e ilustrado, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Tem sete estilos a escolha, todos com tres dados configuraveis:
 
-- Pai Natal: o anel na borda e a bateria do relogio e a cara do Pai Natal muda com ela (de olhos abertos e a sorrir a
-  dormir no treno), com uma frase divertida; tres dados a tua escolha a volta da cabeca
-- Gorro na hora: hora muito grande com um gorro de Pai Natal pousado no primeiro digito e o anel do objetivo de passos
+- Pai Natal: o anel e a bateria do relogio e a cara do Pai Natal muda com ela, com uma frase divertida
+- Gorro na hora: hora muito grande com um gorro no primeiro digito, noite de neve e o anel do objetivo de passos
+- Noite de Natal: luzes, arvores, presentes e o Pai Natal na neve
+- Pai Natal a acenar: os dias que faltam em grande ao lado de um Pai Natal ilustrado
+- Analogico: ponteiros sobre uma paisagem de neve
+- Rena: o Pai Natal com o saco e a sua rena
+- Treno: seis valores a volta da hora e o treno puxado pela rena
+- Aleatorio: um estilo diferente em cada dia
 - Contagem dos dias que faltam para o Natal
 - Sete cores de fundo e cor das horas a escolha
 - Personalizavel no relogio (Personalizar) e na app Connect IQ
@@ -19,12 +24,17 @@ Criado por Ivo Barbosa.
 Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
-Consoada is a cheerful Christmas watch face, flat and clean, designed for round watches with a MIP screen (240 to 280 px).
-Two styles to choose from:
+Consoada is a cheerful Christmas watch face, illustrated and clear, designed for round watches with a MIP screen (240 to 280 px).
+Seven styles to choose from, all with three data fields of your choice:
 
-- Santa Claus: the ring on the edge is the watch battery and Santa's face changes with it (from smiling with open eyes
-  to napping in the sleigh), with a funny line; three data fields of your choice around the head
-- Hat on the time: very large time with a Santa hat on the first digit and the steps goal ring
+- Santa Claus: the ring is the watch battery and Santa's face changes with it, with a funny line
+- Hat on the time: very large time with a Santa hat on the first digit, a snowy night and the steps goal ring
+- Christmas night: lights, trees, presents and Santa on the snow
+- Waving Santa: the days to Christmas in large next to an illustrated Santa
+- Analogue: hands over a snowy landscape
+- Reindeer: Santa with his sack and his reindeer
+- Sleigh: six values around the time and the sleigh pulled by a reindeer
+- Random: a different style every day
 - Countdown of the days to Christmas
 - Seven background colours and the hour colour of your choice
 - Customisable on the watch and in the Connect IQ app
@@ -33,7 +43,9 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.1.0 - Five new illustrated styles (Christmas night, Waving Santa, Analogue, Reindeer, Sleigh) and Random, a different style every day. Santa and the hat redrawn. Hat on the time now shows the three data fields and the battery line. Fixed: the pompom covered part of the date.
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.1.0 - Cinco estilos novos ilustrados (Noite de Natal, Pai Natal a acenar, Analogico, Rena, Treno) e Aleatorio, um estilo diferente em cada dia. Pai Natal e gorro redesenhados. Gorro na hora passa a mostrar os tres dados escolhidos e a frase da bateria. Corrigido: o pompom tapava parte da data.
 1.0.0 - Primeira versao.

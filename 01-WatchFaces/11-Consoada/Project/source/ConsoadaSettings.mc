@@ -1,12 +1,14 @@
 // Consoada - own settings: style, background colour and Christmas countdown
-// (the hour colour and the 3 data fields of the Santa style are the shared settings of FaceCommon.mc)
+// (the hour colour and the 3 data fields are the shared settings of FaceCommon.mc)
 // Author: Ivo Barbosa
 import Toybox.Application;
 import Toybox.Lang;
+import Toybox.System;
 import Toybox.WatchUi;
 
 module ConsoadaOptions {
-    const STYLE = 0;          // 0 Santa Claus, 1 hat on the time
+    const STYLE = 0;          // 0..6 the styles of the view, 7 another one each day
+    const STYLE_RANDOM = 7;
     const BACKGROUND = 1;
     const COUNTDOWN = 2;      // 0 yes, 1 no
     const MENU_ID = 100;      // menu ids 100..102 (the shared settings use 0..n)
@@ -18,10 +20,15 @@ module ConsoadaOptions {
     // tone would hide the green/red ring)
     const BG_NAMES  = ["Azul-noite", "Preto", "Pinheiro", "Vinho", "Roxo", "Azul", "Cinzento"];
     const BG_VALUES = [0x000055, 0x000000, 0x005500, 0x550000, 0x550055, 0x0000AA, 0x555555];
-    const TRACKS    = [0x0000AA, 0x555555, 0x555555, 0xAA5555, 0xAA00AA, 0x0055FF, 0xAAAAAA];
+    const TRACKS    = [0x0000AA, 0x555555, 0x555555, 0x555555, 0xAA00AA, 0x0055FF, 0xAAAAAA];
 
     function names(i as Number) as Array<String> {
-        if (i == STYLE) { return ["Pai Natal", "Gorro na hora"]; }
+        if (i == STYLE) {
+            if (System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR) {
+                return ["Pai Natal", "Gorro na hora", "Noite de Natal", "Pai Natal a acenar", "Analógico", "Rena", "Trenó", "Aleatório (um por dia)"];
+            }
+            return ["Santa Claus", "Hat on the time", "Christmas night", "Waving Santa", "Analogue", "Reindeer", "Sleigh", "Random (daily)"];
+        }
         if (i == BACKGROUND) { return BG_NAMES; }
         return ["Sim", "Não"];
     }

@@ -10,7 +10,7 @@
     <string id="C6">Verde</string>
     <string id="C7">Rosa</string>
     <string id="C8">Cinzento</string>
-    <string id="T_DadoEsq">Dado à esquerda (estilo Pai Natal)</string>
+    <string id="T_DadoEsq">Dado à esquerda</string>
     <string id="D0">Passos</string>
     <string id="D1">Frequência cardíaca</string>
     <string id="D2">Body Battery</string>
@@ -24,6 +24,6 @@
     <string id="D10">Notificações</string>
     <string id="D11">Intensidade solar</string>
     <string id="D12">Nenhum</string>
-    <string id="T_DadoDir">Dado à direita (estilo Pai Natal)</string>
-    <string id="T_DadoBaixo">Dado em baixo (estilo Pai Natal)</string>
+    <string id="T_DadoDir">Dado à direita</string>
+    <string id="T_DadoBaixo">Dado em baixo</string>
 </strings>
