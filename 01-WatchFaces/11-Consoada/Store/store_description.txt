@@ -5,23 +5,23 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Consoada e um mostrador de Natal bem-disposto e ilustrado, pensado para relogios redondos com ecra MIP (240 a 280 px).
-Tem sete estilos a escolha, todos com tres dados configuraveis:
+Consoada é um mostrador de Natal bem-disposto e ilustrado, pensado para relógios redondos com ecrã MIP (240 a 280 px).
+Tem sete estilos à escolha, todos com três dados configuráveis:
 
-- Pai Natal: o anel e a bateria do relogio e a cara do Pai Natal muda com ela, com uma frase divertida
-- Gorro na hora: hora muito grande com um gorro no primeiro digito, noite de neve e o anel do objetivo de passos
-- Noite de Natal: luzes, arvores, presentes e o Pai Natal na neve
+- Pai Natal: o anel é a bateria do relógio e a cara do Pai Natal muda com ela, com uma frase divertida
+- Gorro na hora: hora muito grande com um gorro no primeiro dígito, noite de neve e o anel do objetivo de passos
+- Noite de Natal: luzes, árvores, presentes e o Pai Natal na neve
 - Pai Natal a acenar: os dias que faltam em grande ao lado de um Pai Natal ilustrado
-- Analogico: ponteiros sobre uma paisagem de neve
+- Analógico: ponteiros sobre uma paisagem de neve
 - Rena: o Pai Natal com o saco e a sua rena
-- Treno: seis valores a volta da hora e o treno puxado pela rena
-- Aleatorio: um estilo diferente em cada dia
+- Trenó: seis valores à volta da hora e o trenó puxado pela rena
+- Aleatório: um estilo diferente em cada dia
 - Contagem dos dias que faltam para o Natal
-- Sete cores de fundo e cor das horas a escolha
-- Personalizavel no relogio (Personalizar) e na app Connect IQ
+- Sete cores de fundo e cor das horas à escolha
+- Personalizável no relógio (Personalizar) e na app Connect IQ
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Consoada is a cheerful Christmas watch face, illustrated and clear, designed for round watches with a MIP screen (240 to 280 px).
@@ -47,5 +47,5 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
-1.1.0 - Cinco estilos novos ilustrados (Noite de Natal, Pai Natal a acenar, Analogico, Rena, Treno) e Aleatorio, um estilo diferente em cada dia. Pai Natal e gorro redesenhados. Gorro na hora passa a mostrar os tres dados escolhidos e a frase da bateria. Corrigido: o pompom tapava parte da data.
-1.0.0 - Primeira versao.
+1.1.0 - Cinco estilos novos ilustrados (Noite de Natal, Pai Natal a acenar, Analógico, Rena, Trenó) e Aleatório, um estilo diferente em cada dia. Pai Natal e gorro redesenhados. Gorro na hora passa a mostrar os três dados escolhidos e a frase da bateria. Corrigido: o pompom tapava parte da data.
+1.0.0 - Primeira versão.

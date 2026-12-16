@@ -18,12 +18,17 @@ and the data shown in each field, arc or ring. Consoada, the Christmas face, has
 | ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator.png) |
 | 24-hour day/night ring | bold two-colour time | navy dial, heart-rate ring | side bands, 24-hour scale | hexagon, six data sectors |
 
-| Consoada |
-|:-:|
-| ![Consoada](01-WatchFaces/11-Consoada/Design/simulator.png) |
-| Christmas: Santa or hat on the time, countdown |
+**Consoada**, the Christmas face: seven illustrated styles, or a different one every day, and a countdown to Christmas.
 
-Connect IQ simulator screenshots with the default settings.
+| Santa Claus | Hat on the time | Christmas night | Waving Santa |
+|:-:|:-:|:-:|:-:|
+| ![Santa Claus](01-WatchFaces/11-Consoada/Design/styles/1-santa.png) | ![Hat on the time](01-WatchFaces/11-Consoada/Design/styles/2-hat.png) | ![Christmas night](01-WatchFaces/11-Consoada/Design/styles/3-christmas-night.png) | ![Waving Santa](01-WatchFaces/11-Consoada/Design/styles/4-waving-santa.png) |
+
+| Analogue | Reindeer | Sleigh |
+|:-:|:-:|:-:|
+| ![Analogue](01-WatchFaces/11-Consoada/Design/styles/5-analogue.png) | ![Reindeer](01-WatchFaces/11-Consoada/Design/styles/6-reindeer.png) | ![Sleigh](01-WatchFaces/11-Consoada/Design/styles/7-sleigh.png) |
+
+Connect IQ simulator screenshots with the default settings (Consoada: one per style, with sample data).
 
 ## Supported watches
 | Screen | Watches | `Release\` folder |
@@ -51,8 +56,8 @@ which these faces do not have.
     Build release.bat    double-click: builds Release\<device>\<Name>.prg for every supported watch
     Project\             source code (open in VS Code with the Monkey C extension)
     Release\<device>\    <Name>.prg ready to install, one folder per watch model (e.g. Release\fenix7pro\)
-    Design\              design proposal and simulator screenshot
-    Store\               Connect IQ Store texts and images
+    Design\              pictures for this README and the manuals (simulator screenshot, design proposal, styles)
+    Store\               everything sent to the Connect IQ Store: .iq, texts, icon, hero and screen images
 02-Tools\
     build-all.ps1        builds all faces for every supported watch, shows errors and warnings
     build-release.ps1    builds the release of one face (all its watches, or -Device a,b)

@@ -23,7 +23,7 @@ The texts on the face are in Portuguese on a watch set to Portuguese and in Engl
 
 ## Customisation
 On the watch: hold UP·MENU → Watch Face → Consoada → Customize (or in the Connect IQ phone app when installed from the store).
-Style, background colour (7 dark colours), Christmas countdown, hour colour and the 3 data fields (both styles).
+Style, background colour (7 dark colours), Christmas countdown, hour colour and the 3 data fields (every style).
 - `settings.txt` – hour colour and data fields; after editing it, run `gen_settings.ps1` (`02-Tools\common`) in this folder
 - Style, background and countdown are its own settings: `source/ConsoadaSettings.mc` and `resources/*/consoada_*.xml`
 - The sprites (`resources*/drawables/sprite_*.png`) come from `tools/gen_sprites.ps1`; the rest is drawn in code with the

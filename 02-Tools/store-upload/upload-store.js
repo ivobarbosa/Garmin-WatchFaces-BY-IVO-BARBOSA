@@ -10,7 +10,8 @@
 //   --update    new version of an app that is already in the store (storeAppId in faces.json)
 //   --resubmit  edit the details of an app in the store (descriptions, What's New, contact email) and submit
 //               them again, e.g. after a rejection; the .iq and the images are not changed
-//   --cover     with --resubmit: also replace the cover image (Store\icon_500.png) and the screen image (Store\screenshot.png)
+//   --cover     with --resubmit: also replace the cover image (Store\icon_500.png) and the screen image (Store\screenshot.png;
+//               Store\screenshot_2.png to screenshot_5.png are sent too when they exist)
 //   --hero      with --resubmit: also replace the hero image (Store\hero_1440x720.png, English tab)
 //   --version   version to send; default = first line of RELEASE NOTES in store_description.txt
 //   --beta      mark as beta app (new apps only)
@@ -308,6 +309,30 @@ async function replaceImage(page, heading, file, size, what, height = size) {
   console.log(`  ${what}: ${path.basename(file)} carregada (${info.w}x${info.h})`);
 }
 
+// optional Store\screenshot_2.png to screenshot_5.png: each changes the image already in that place or is added at the end
+// (the store takes 5 screen images at most; the "Add Images" slot goes away with the fifth)
+async function extraScreens(page, f) {
+  const slots = page.locator('[data-tid="upload-screen-img"]');
+  for (let i = 2; i <= 5; i++) {
+    const file = path.join(path.dirname(f.files.screen), `screenshot_${i}.png`);
+    if (!fs.existsSync(file)) break;
+    const n = await slots.count(), slot = slots.nth(i - 1);
+    if (n < i) throw new Error(`a loja não tem lugar para ${path.basename(file)}`);
+    const prev = slot.locator('img[alt="preview"]');
+    const before = await prev.getAttribute('src');
+    await slot.locator('input[type="file"]').setInputFiles(file);
+    const t0 = Date.now();
+    let ok = false;
+    while (!ok && Date.now() - t0 < 30000) {
+      await page.waitForTimeout(500);
+      const info = await prev.evaluate(e => ({ src: e.getAttribute('src'), w: e.naturalWidth, h: e.naturalHeight })).catch(() => null);
+      ok = !!info && info.src !== before && info.w === 520 && info.h === 520;
+    }
+    if (!ok) throw new Error(`${path.basename(file)} não foi carregada`);
+    console.log(`  imagem do ecrã ${i}: ${path.basename(file)} carregada`);
+  }
+}
+
 async function resubmit(page, f, args) {
   await page.goto(`${BASE}/apps/${f.storeAppId}`);
   await page.waitForTimeout(3000);
@@ -345,6 +370,7 @@ async function resubmit(page, f, args) {
     // Store\screenshot.png. Each is the first file input after its heading (with the English tab open).
     await replaceImage(page, "Cover Image", f.files.cover, 500, "a imagem de capa");
     await replaceImage(page, "Screen Images", f.files.screen, 520, "a imagem do ecrã");
+    await extraScreens(page, f);
   }
   if (args.hero) await replaceImage(page, "Title and Description", f.files.hero, 1440, "a imagem hero", 720);
   if (args.dryRun) { console.log('  --dry-run: formulário preenchido, não submeto.'); return null; }

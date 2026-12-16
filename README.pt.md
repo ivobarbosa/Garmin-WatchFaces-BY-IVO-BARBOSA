@@ -18,12 +18,17 @@ e o dado mostrado em cada posição, arco ou anel. A Consoada, o mostrador de Na
 | ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator.png) |
 | anel de 24 h dia/noite | hora forte em duas cores | disco azul, anel cardíaco | bandas laterais, escala de 24 h | hexágono, seis setores de dados |
 
-| Consoada |
-|:-:|
-| ![Consoada](01-WatchFaces/11-Consoada/Design/simulator.png) |
-| Natal: Pai Natal ou gorro na hora, contagem |
+**Consoada**, o mostrador de Natal: sete estilos ilustrados, ou um diferente em cada dia, e a contagem para o Natal.
 
-Capturas do simulador do Connect IQ com as opções por omissão.
+| Pai Natal | Gorro na hora | Noite de Natal | Pai Natal a acenar |
+|:-:|:-:|:-:|:-:|
+| ![Pai Natal](01-WatchFaces/11-Consoada/Design/styles/1-santa.png) | ![Gorro na hora](01-WatchFaces/11-Consoada/Design/styles/2-hat.png) | ![Noite de Natal](01-WatchFaces/11-Consoada/Design/styles/3-christmas-night.png) | ![Pai Natal a acenar](01-WatchFaces/11-Consoada/Design/styles/4-waving-santa.png) |
+
+| Analógico | Rena | Trenó |
+|:-:|:-:|:-:|
+| ![Analógico](01-WatchFaces/11-Consoada/Design/styles/5-analogue.png) | ![Rena](01-WatchFaces/11-Consoada/Design/styles/6-reindeer.png) | ![Trenó](01-WatchFaces/11-Consoada/Design/styles/7-sleigh.png) |
+
+Capturas do simulador do Connect IQ com as opções por omissão (Consoada: uma por estilo, com valores de exemplo).
 
 ## Relógios suportados
 | Ecrã | Relógios | Pasta em `Release\` |
@@ -51,8 +56,8 @@ marcas no ecrã (burn-in), que estes mostradores não têm.
     Build release.bat    duplo clique: gera Release\<dispositivo>\<Nome>.prg para todos os relógios suportados
     Project\             código-fonte (abrir no VS Code com a extensão Monkey C)
     Release\<dispositivo>\  <Nome>.prg pronto a instalar, uma pasta por modelo (ex.: Release\fenix7pro\)
-    Design\              proposta e captura do simulador
-    Store\               textos e imagens para a loja Connect IQ
+    Design\              imagens para este README e os manuais (captura do simulador, proposta, estilos)
+    Store\               tudo o que vai para a loja Connect IQ: .iq, textos, ícone, hero e imagens do ecrã
 02-Tools\
     build-all.ps1        compila todos para todos os relógios suportados, mostra erros e avisos
     build-release.ps1    release de um mostrador (todos os relógios, ou -Device a,b)
