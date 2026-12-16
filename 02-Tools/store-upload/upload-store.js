@@ -12,7 +12,9 @@
 //               them again, e.g. after a rejection; the .iq and the images are not changed
 //   --cover     with --resubmit: also replace the cover image (Store\icon_500.png) and the screen image (Store\screenshot.png;
 //               Store\screenshot_2.png to screenshot_5.png are sent too when they exist)
-//   --hero      with --resubmit: also replace the hero image (Store\hero_1440x720.png, English tab)
+//   --hero      with --resubmit: also replace the hero image (Store\hero_1440x720.png in the English tab and,
+//               when it exists, Store\hero_pt_1440x720.png in the Portuguese tab)
+//   --hero-pt   only the Portuguese hero image (Store\hero_pt_1440x720.png): texts, the other images and the .iq stay as they are
 //   --version   version to send; default = first line of RELEASE NOTES in store_description.txt
 //   --beta      mark as beta app (new apps only)
 //   --dry-run   fill everything, never submit
@@ -32,7 +34,7 @@ const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
 
 // ---------- arguments ----------
 function parseArgs(argv) {
-  const a = { faces: [], update: false, resubmit: false, cover: false, hero: false, status: false, beta: false, dryRun: false, yes: false, version: null };
+  const a = { faces: [], update: false, resubmit: false, cover: false, hero: false, heroPt: false, status: false, beta: false, dryRun: false, yes: false, version: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].toLowerCase();
     if (k === '--faces' || k === '-faces') a.faces = (argv[++i] || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -41,6 +43,7 @@ function parseArgs(argv) {
     else if (k === '--resubmit' || k === '-resubmit') a.resubmit = true;
     else if (k === '--cover' || k === '-cover') a.cover = true;
     else if (k === '--hero' || k === '-hero') a.hero = true;
+    else if (k === '--hero-pt' || k === '-heropt') { a.heroPt = true; a.resubmit = true; }
     else if (k === '--status' || k === '-status') a.status = true;
     else if (k === '--beta' || k === '-beta') a.beta = true;
     else if (k === '--dry-run' || k === '-dryrun') a.dryRun = true;
@@ -91,7 +94,7 @@ function loadFace(name, args, config) {
   if (!whatsNewEn && !args.dryRun && !args.status) throw new Error(`${name}: a versão ${version} não tem linha em RELEASE NOTES`);
   const cfg = (config.faces || {})[name] || {};
   const files = { iq: path.join(store, `${name}.iq`), hero: path.join(store, 'hero_1440x720.png'),
-                  cover: path.join(store, 'icon_500.png'), screen: path.join(store, 'screenshot.png') };
+                  cover: path.join(store, 'icon_500.png'), screen: [path.join(store, 'screenshot_1.png'), path.join(store, 'screenshot.png')].find(p => fs.existsSync(p)) || path.join(store, 'screenshot.png') };
   if (args.resubmit && args.cover && !fs.existsSync(files.cover)) throw new Error(`${name}: falta ${files.cover}`);
   if (args.resubmit && args.hero && !fs.existsSync(files.hero)) throw new Error(`${name}: falta ${files.hero}`);
   if (!args.resubmit && !args.status) for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
@@ -313,6 +316,7 @@ async function replaceImage(page, heading, file, size, what, height = size) {
 // (the store takes 5 screen images at most; the "Add Images" slot goes away with the fifth)
 async function extraScreens(page, f) {
   const slots = page.locator('[data-tid="upload-screen-img"]');
+  let last = 1;
   for (let i = 2; i <= 5; i++) {
     const file = path.join(path.dirname(f.files.screen), `screenshot_${i}.png`);
     if (!fs.existsSync(file)) break;
@@ -330,7 +334,47 @@ async function extraScreens(page, f) {
     }
     if (!ok) throw new Error(`${path.basename(file)} não foi carregada`);
     console.log(`  imagem do ecrã ${i}: ${path.basename(file)} carregada`);
+    last = i;
   }
+  // images left over in the store from an earlier version
+  const del = page.locator('[data-tid="upload-screen-img"] button[id^="deleted"]');
+  for (let n = await del.count(); n > last; n--) {
+    await del.nth(n - 1).click();
+    await page.waitForTimeout(1500);
+    if (await del.count() !== n - 1) throw new Error(`a imagem do ecrã ${n} não foi retirada`);
+    console.log(`  imagem do ecrã ${n}: retirada da loja`);
+  }
+}
+
+// --hero-pt: change the Portuguese hero image and nothing else
+async function heroPtOnly(page, f, args, ptTab, enTab) {
+  const file = path.join(path.dirname(f.files.hero), 'hero_pt_1440x720.png');
+  if (!fs.existsSync(file)) throw new Error(`${f.name}: falta ${file}`);
+  const fields = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('main input:not([type=file]), main textarea, main select')]
+    .filter(e => e.id).map(e => [e.id, e.type === 'radio' || e.type === 'checkbox' ? e.checked : e.value])));
+  const images = () => page.evaluate(() => [...document.querySelectorAll('img[alt="preview"]')].map(e => e.getAttribute('src')));
+  await page.waitForTimeout(2500);
+  const before = await fields(), imgs = await images();
+  if (!before.email || !before['app-desc-en']) throw new Error('o formulário não trouxe os textos que já estão na loja');
+  await ptTab.click();
+  await page.locator('#app-desc-pt_PT').waitFor();
+  await page.waitForTimeout(1500);
+  if (!await page.inputValue('#app-desc-pt_PT')) throw new Error('o formulário não trouxe a descrição em português');
+  await replaceImage(page, 'Title and Description', file, 1440, 'a imagem hero em português', 720);
+  await enTab.click();
+  await page.locator('#app-desc-en').waitFor();
+  await page.waitForTimeout(1500);
+  if (JSON.stringify(await fields()) !== JSON.stringify(before)) throw new Error('outros campos mudaram; não submeto');
+  if (JSON.stringify(await images()) !== JSON.stringify(imgs)) throw new Error('outras imagens mudaram; não submeto');
+  console.log('  textos e restantes imagens sem alterações');
+  if (args.dryRun) { console.log('  --dry-run: não submeto.'); return null; }
+  if (await ask(`Submeter o hero em português de ${f.name}? (s/N) `) !== 's') { console.log('  Não submetido.'); return null; }
+  await page.locator('main button').filter({ hasText: /^Submit$/ }).last().click();
+  await page.waitForURL(/\/apps\/[0-9a-f-]{36}$/, { timeout: 2 * 60000 }).catch(() => {});
+  const errs = await fieldErrors(page);
+  if (errs.length) throw new Error('a Garmin mostrou erros: ' + errs.join(' | '));
+  console.log(`  Submetido: ${page.url()}`);
+  return f.storeAppId;
 }
 
 async function resubmit(page, f, args) {
@@ -344,6 +388,7 @@ async function resubmit(page, f, args) {
   // list (the footer also has a "Português (Portugal)" button that changes the site language)
   const ptTab = page.locator('#lang-select').locator('xpath=following::button[normalize-space()="Português (Portugal)"][1]');
   const enTab = page.locator('#lang-select').locator('xpath=following::button[normalize-space()="English"][1]');
+  if (args.heroPt) return heroPtOnly(page, f, args, ptTab, enTab);
   const val = id => page.evaluate(i => document.getElementById(i)?.value || '', id);
   // Portuguese first, then English (and check that the Portuguese text survives the tab change)
   await ptTab.click();
@@ -372,7 +417,22 @@ async function resubmit(page, f, args) {
     await replaceImage(page, "Screen Images", f.files.screen, 520, "a imagem do ecrã");
     await extraScreens(page, f);
   }
-  if (args.hero) await replaceImage(page, "Title and Description", f.files.hero, 1440, "a imagem hero", 720);
+  if (args.hero) {
+    await replaceImage(page, "Title and Description", f.files.hero, 1440, "a imagem hero", 720);
+    const heroPt = path.join(path.dirname(f.files.hero), 'hero_pt_1440x720.png');   // optional: each language has its own hero
+    if (fs.existsSync(heroPt)) {
+      const heroSrc = () => page.locator('xpath=//h2[contains(normalize-space(),"Title and Description")]/following::img[@alt="preview"][1]').getAttribute('src');
+      const en = await heroSrc();
+      await ptTab.click();
+      await page.locator('#app-desc-pt_PT').waitFor();
+      await page.waitForTimeout(1500);
+      await replaceImage(page, "Title and Description", heroPt, 1440, "a imagem hero em português", 720);
+      await enTab.click();
+      await page.locator('#app-desc-en').waitFor();
+      await page.waitForTimeout(1500);
+      if (await heroSrc() !== en) throw new Error('a imagem hero em inglês mudou ao trocar de idioma');
+    }
+  }
   if (args.dryRun) { console.log('  --dry-run: formulário preenchido, não submeto.'); return null; }
   if (await ask(`Submeter de novo ${f.name} para revisão? (s/N) `) !== 's') { console.log('  Não submetido.'); return null; }
   await page.locator('main button').filter({ hasText: /^Submit$/ }).last().click();

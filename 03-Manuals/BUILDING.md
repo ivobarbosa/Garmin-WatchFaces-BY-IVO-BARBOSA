@@ -82,7 +82,9 @@ powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Cume -
   contact email again and asks before Submit (e.g. after a rejection). The .iq and the images are not changed.
 - `-Resubmit -Cover` also replaces the cover image (the store list icon) with `Store\icon_500.png` and the first
   screen image with `Store\screenshot.png`; `Store\screenshot_2.png` to `screenshot_5.png` are sent too when they exist
-  (the store takes 5 screen images at most). `-Hero` also replaces `hero_1440x720.png`. Make the icon
+  (the store takes 5 at most; extra ones left in the store are removed). If `screenshot_1.png` exists it goes first instead
+  of `screenshot.png`, which is still the source of the icon. `-Hero` also replaces the hero images: `hero_1440x720.png`
+  (English) and `hero_pt_1440x720.png` (Portuguese, optional). `-HeroPt` sends only the Portuguese hero and nothing else. Make the icon
   from the real screen with `02-Tools\build-icons.ps1 [-Faces Meridiano]` (reads `Store\screenshot.png`, draws it
   inside a watch case, 500x500). Editing the details of an approved app was published at once (no new review).
 - `-Status` shows the state and the published version of each app (changes nothing). After `-Update` the store
