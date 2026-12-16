@@ -11,6 +11,7 @@
 //   --resubmit  edit the details of an app in the store (descriptions, What's New, contact email) and submit
 //               them again, e.g. after a rejection; the .iq and the images are not changed
 //   --cover     with --resubmit: also replace the cover image (Store\icon_500.png) and the screen image (Store\screenshot.png)
+//   --hero      with --resubmit: also replace the hero image (Store\hero_1440x720.png, English tab)
 //   --version   version to send; default = first line of RELEASE NOTES in store_description.txt
 //   --beta      mark as beta app (new apps only)
 //   --dry-run   fill everything, never submit
@@ -30,7 +31,7 @@ const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
 
 // ---------- arguments ----------
 function parseArgs(argv) {
-  const a = { faces: [], update: false, resubmit: false, cover: false, status: false, beta: false, dryRun: false, yes: false, version: null };
+  const a = { faces: [], update: false, resubmit: false, cover: false, hero: false, status: false, beta: false, dryRun: false, yes: false, version: null };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i].toLowerCase();
     if (k === '--faces' || k === '-faces') a.faces = (argv[++i] || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -38,6 +39,7 @@ function parseArgs(argv) {
     else if (k === '--update' || k === '-update') a.update = true;
     else if (k === '--resubmit' || k === '-resubmit') a.resubmit = true;
     else if (k === '--cover' || k === '-cover') a.cover = true;
+    else if (k === '--hero' || k === '-hero') a.hero = true;
     else if (k === '--status' || k === '-status') a.status = true;
     else if (k === '--beta' || k === '-beta') a.beta = true;
     else if (k === '--dry-run' || k === '-dryrun') a.dryRun = true;
@@ -90,6 +92,7 @@ function loadFace(name, args, config) {
   const files = { iq: path.join(store, `${name}.iq`), hero: path.join(store, 'hero_1440x720.png'),
                   cover: path.join(store, 'icon_500.png'), screen: path.join(store, 'screenshot.png') };
   if (args.resubmit && args.cover && !fs.existsSync(files.cover)) throw new Error(`${name}: falta ${files.cover}`);
+  if (args.resubmit && args.hero && !fs.existsSync(files.hero)) throw new Error(`${name}: falta ${files.hero}`);
   if (!args.resubmit && !args.status) for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
   if (!t.en || !t.pt) throw new Error(`${name}: falta DESCRIPTION (EN) ou (PT) em store_description.txt`);
   if (t.en.length > 4000 || t.pt.length > 4000) throw new Error(`${name}: descrição com mais de 4000 caracteres`);
@@ -287,7 +290,7 @@ async function showStatus(page, f) {
 }
 
 // replaces the first image under a heading of the Edit Details form and waits for its preview
-async function replaceImage(page, heading, file, size, what) {
+async function replaceImage(page, heading, file, size, what, height = size) {
   const sel = `//*[self::h2 or self::h3 or self::h4][contains(normalize-space(),"${heading}")]`;
   const prev = page.locator(`xpath=${sel}/following::img[@alt="preview"][1]`);
   const before = await prev.getAttribute("src");
@@ -300,7 +303,7 @@ async function replaceImage(page, heading, file, size, what) {
     if (info && info.src !== before && info.w > 0) break;
     await page.waitForTimeout(500);
   }
-  if (!info || info.src === before || info.w !== size || info.h !== size)
+  if (!info || info.src === before || info.w !== size || info.h !== height)
     throw new Error(`${what} não foi trocada (pré-visualização: ${info ? info.w + "x" + info.h : "?"})`);
   console.log(`  ${what}: ${path.basename(file)} carregada (${info.w}x${info.h})`);
 }
@@ -343,6 +346,7 @@ async function resubmit(page, f, args) {
     await replaceImage(page, "Cover Image", f.files.cover, 500, "a imagem de capa");
     await replaceImage(page, "Screen Images", f.files.screen, 520, "a imagem do ecrã");
   }
+  if (args.hero) await replaceImage(page, "Title and Description", f.files.hero, 1440, "a imagem hero", 720);
   if (args.dryRun) { console.log('  --dry-run: formulário preenchido, não submeto.'); return null; }
   if (await ask(`Submeter de novo ${f.name} para revisão? (s/N) `) !== 's') { console.log('  Não submetido.'); return null; }
   await page.locator('main button').filter({ hasText: /^Submit$/ }).last().click();
