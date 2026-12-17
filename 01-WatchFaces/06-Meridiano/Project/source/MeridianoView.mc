@@ -418,13 +418,10 @@ class MeridianoView extends WatchUi.WatchFace {
         sunRise2 = null;
         riseMin = -1;
         setMin = -1;
-        if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = FaceData.location();   // GPS, weather or the last known location
-        if (loc == null) { return; }
-        var now = Time.now();
-        sunRise = Weather.getSunrise(loc, now);
-        sunSet = Weather.getSunset(loc, now);
-        sunRise2 = Weather.getSunrise(loc, now.add(new Time.Duration(86400)));
+        var sun = FaceSun.times();
+        sunRise = sun[0];
+        sunSet = sun[1];
+        sunRise2 = sun[2];
         if (sunRise != null) { riseMin = minuteOfDay(sunRise as Time.Moment); }
         if (sunSet != null) { setMin = minuteOfDay(sunSet as Time.Moment); }
     }

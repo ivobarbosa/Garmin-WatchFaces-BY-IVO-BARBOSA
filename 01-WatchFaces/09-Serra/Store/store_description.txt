@@ -17,7 +17,7 @@ Serra e um mostrador utilitario com muita informacao num so ecra, pensado para r
 - Grafico em degraus da altitude das ultimas 4 horas
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque, bandas, anel e dado de cada posicao
 
-Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+Nascer/por do sol usam as horas calculadas pelo relogio.
 A meteorologia vem do telemovel. O grafico de altitude aparece quando o relogio tem historico de altitude.
 
 Criado por Ivo Barbosa.
@@ -37,7 +37,7 @@ Serra is a data-rich utility watch face designed for round watches with a MIP sc
 - Stepped chart of the altitude over the last 4 hours
 - Customisable on the watch and in the Connect IQ app: time font and colours, accent colour, bands, ring and the data in each field
 
-Sunrise/sunset need a recent location (GPS or phone weather).
+Sunrise/sunset use the times calculated by the watch.
 Weather comes from the phone. The altitude chart appears once the watch has altitude history.
 
 Created by Ivo Barbosa.
@@ -45,6 +45,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.0.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.4 - The Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
 1.0.2 - The colour settings on the watch show each colour next to its name. The "Garmin" time font is now called "System".
@@ -52,6 +53,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
 1.0.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".

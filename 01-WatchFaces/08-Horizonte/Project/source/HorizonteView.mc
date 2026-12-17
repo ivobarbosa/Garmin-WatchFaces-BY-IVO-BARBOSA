@@ -469,13 +469,10 @@ class HorizonteView extends WatchUi.WatchFace {
 
     function updateSun() {
         srSec = null; ssSec = null; sr2Sec = null;
-        if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = FaceData.location();   // GPS, weather or the last known location
-        if (loc == null) { return; }
-        var now = Time.now();
-        var sr = Weather.getSunrise(loc, now);
-        var ss = Weather.getSunset(loc, now);
-        var sr2 = Weather.getSunrise(loc, now.add(new Time.Duration(86400)));
+        var sun = FaceSun.times();
+        var sr = sun[0];
+        var ss = sun[1];
+        var sr2 = sun[2];
         if (sr != null) { srSec = sr.value(); srTxt = fmtMoment(sr); }
         if (ss != null) { ssSec = ss.value(); ssTxt = fmtMoment(ss); }
         if (sr2 != null) { sr2Sec = sr2.value(); sr2Txt = fmtMoment(sr2); }

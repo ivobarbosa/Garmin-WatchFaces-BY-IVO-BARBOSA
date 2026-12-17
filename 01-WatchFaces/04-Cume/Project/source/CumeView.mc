@@ -237,12 +237,9 @@ class CumeView extends WatchUi.WatchFace {
     function updateSun() {
         sunriseTxt = "--:--";
         sunsetTxt = "--:--";
-        if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = FaceData.location();   // GPS, weather or the last known location
-        if (loc == null) { return; }
-        var now = Time.now();
-        var sr = Weather.getSunrise(loc, now);
-        var ss = Weather.getSunset(loc, now);
+        var sun = FaceSun.times();
+        var sr = sun[0];
+        var ss = sun[1];
         if (sr != null) { sunriseTxt = fmtMoment(sr); }
         if (ss != null) { sunsetTxt = fmtMoment(ss); }
     }

@@ -580,12 +580,10 @@ class FarolView extends WatchUi.WatchFace {
     function updateSun() {
         sunTxt = "--";
         sunAt = null;
-        if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = FaceData.location();   // GPS, weather or the last known location
-        if (loc == null) { return; }
         var now = Time.now();
-        var sr = Weather.getSunrise(loc, now);
-        var ss = Weather.getSunset(loc, now);
+        var sun = FaceSun.times();
+        var sr = sun[0];
+        var ss = sun[1];
         if (sr == null || ss == null) { return; }
         var m = null;
         if (now.value() < sr.value()) {
@@ -593,7 +591,7 @@ class FarolView extends WatchUi.WatchFace {
         } else if (now.value() < ss.value()) {
             m = ss; sunUp = false;
         } else {
-            m = Weather.getSunrise(loc, now.add(new Time.Duration(86400)));
+            m = sun[2];
             sunUp = true;
         }
         if (m == null) { return; }

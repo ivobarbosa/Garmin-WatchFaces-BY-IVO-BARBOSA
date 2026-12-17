@@ -17,7 +17,7 @@ Meridiano e um mostrador utilitario com um anel de 24 horas que mostra o dia e a
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque e dado de cada posicao
 - Data em portugues
 
-O nascer/por do sol e o arco do dia precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+O nascer/por do sol e o arco do dia usam as horas calculadas pelo relogio.
 
 Criado por Ivo Barbosa.
 Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
@@ -35,13 +35,14 @@ Meridiano is a utility watch face with a 24-hour ring that shows day and night, 
 - Bluetooth and alarm status
 - Customisable on the watch and in the Connect IQ app: time font and colours, accent colour and the data in each field
 
-Sunrise/sunset and the daylight arc need a recent location (GPS or phone weather).
+Sunrise/sunset and the daylight arc use the times calculated by the watch.
 
 Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.0.6 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.5 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.4 - The Customise menu on the watch ends with the version of the watch face and its author.
 1.0.3 - The colour settings on the watch show each colour next to its name. The "Garmin" time font is now called "System".
@@ -50,6 +51,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.0.6 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.5 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.4 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
 1.0.3 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".

@@ -6,6 +6,8 @@ Author: Ivo Barbosa · Support (buy me a coffee): https://ko-fi.com/ivobarbosa
 - `FaceCommon.mc` → copy to `source/` of each watch face (identical in all of them; after changing it, copy it again to all of them):
   options (`FaceOptions`), on-watch menu (`FaceSettingsMenu`/`FaceSettingsDelegate`), data and icons (`FaceData`),
   side arcs (`FaceArc.draw`), time font (`FaceHourFont.get`, `drawTime`, `hourText`).
+- `FaceSun.mc` → copy to `source/` of the faces that show the sunrise or sunset (Cume, Meridiano, Farol, Horizonte, Serra, Basalto).
+  It reads the times from the watch (Complications); the manifest needs the `ComplicationSubscriber` permission.
 - `gen_  `resources/properties|settings/*.xml`, `resources-por/strings/strings.xml` and `source/FaceConfig.mc`..ps1` (Windows) / `gen_settings.py` (Python) – reads the watch face `settings.txt` and generates
   `resources/properties|settings|strings/*.xml` and `source/FaceConfig.mc`.
 - `gen_version.ps1` – writes `source/FaceInfo.mc` (version and author, last row of the on-watch menu) from the first line of

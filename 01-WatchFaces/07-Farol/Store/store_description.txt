@@ -17,7 +17,7 @@ Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sob
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, riscas nas horas, dado de cada arco e os 4 valores das linhas
 - Data em portugues
 
-Nascer/por do sol precisam de uma localizacao recente (GPS ou meteorologia do telemovel).
+Nascer/por do sol usam as horas calculadas pelo relogio.
 A temperatura vem da meteorologia do telemovel.
 
 Tipos de letra: Roboto e Anton (SIL Open Font License).
@@ -37,7 +37,7 @@ Farol is a bold, highly readable digital watch face with a two-tone time on a bl
 - Battery with a segmented bottom arc
 - Customisable on the watch and in the Connect IQ app: time font and colours, hour hatching, data of each arc and the 4 row values
 
-Sunrise/sunset need a recent location (GPS or phone weather).
+Sunrise/sunset use the times calculated by the watch.
 Temperature comes from the phone weather.
 
 Fonts: Roboto and Anton (SIL Open Font License).
@@ -46,6 +46,7 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.0.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
 1.0.2 - The colour settings on the watch show each colour next to its name. The "Garmin" time font is now called "System".
@@ -53,6 +54,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
 1.0.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".

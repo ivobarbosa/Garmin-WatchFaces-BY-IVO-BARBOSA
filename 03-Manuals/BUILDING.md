@@ -101,6 +101,7 @@ Every change to a face ends with all of these, so the manuals, the pictures, Git
    settings), runs each face on the fēnix 7 Pro and writes `Design\simulator.png` (260) and `Store\screenshot.png`
    (520). Leave the simulator window uncovered while it runs. With `-English` it writes the same
    pictures with the watch in English (`simulator_en.png`, `screenshot_en.png`). Then `02-Tools\build-icons.ps1` for the store icons.
+   Then `02-Tools\build-heroes.ps1 -Faces ...` puts the new pictures into the store hero images.
    For the English pictures (`screenshot_en.png` -> `icon_en_500.png`): `build-icons.ps1 -Source screenshot_en.png -OutName icon_en_500.png`.
    The store, the English manual and `README.md` use the `_en` pictures; the Portuguese manual and `README.pt.md` the others.
 2. Manuals: if a setting or what a face shows changed, update section 7 of `03-Manuals\source\manual-pt.html`

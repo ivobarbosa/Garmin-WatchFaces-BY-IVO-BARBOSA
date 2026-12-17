@@ -372,13 +372,10 @@ class BasaltoView extends WatchUi.WatchFace {
         sunRise = null;
         sunSet = null;
         sunRise2 = null;
-        if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = FaceData.location();   // GPS, weather or the last known location
-        if (loc == null) { return; }
-        var now = Time.now();
-        sunRise = Weather.getSunrise(loc, now);
-        sunSet = Weather.getSunset(loc, now);
-        sunRise2 = Weather.getSunrise(loc, now.add(new Time.Duration(86400)));
+        var sun = FaceSun.times();
+        sunRise = sun[0];
+        sunSet = sun[1];
+        sunRise2 = sun[2];
     }
 
     // average heart rate of each 10 minutes of the last 4 hours
