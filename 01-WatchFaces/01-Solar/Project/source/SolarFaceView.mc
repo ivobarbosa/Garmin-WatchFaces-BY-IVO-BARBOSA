@@ -7,9 +7,6 @@
 //  - data of the left and right arcs
 // Defaults = original look: solar intensity at the top, heart rate and Body Battery, steps,
 // battery arc (left) and step goal arc (right).
-// v2 layout (17/12/2026, approved by the author): metric row with icon, value and label,
-// legend at the end of each arc, steps of the last 7 days, battery with icon.
-import Toybox.ActivityMonitor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
@@ -21,23 +18,6 @@ class SolarFaceView extends WatchUi.WatchFace {
 
     const C_TEXT = 0xFFFFFF;
     const C_DIM  = 0xAAAAAA;
-    const C_LINE = 0x555555;
-
-    // layout (260 px design values)
-    const Y_DATE = 62;
-    const Y_TIME = 100;
-    const Y_LINE1 = 134;
-    const Y_ICON = 146;
-    const Y_VALUE = 162;
-    const Y_LABEL = 178;
-    const Y_LINE2 = 190;
-    const Y_LEG = 200;
-    const Y_WEEK = 218;
-    const Y_BATT = 240;
-    const CELL = 52;
-
-    const LABELS_PT = ["PASSOS", "BPM", "BODY BAT.", "KCAL", "STRESS", "ALTITUDE", "BATERIA", "ANDARES", "MIN. INT.", "DISTÂNCIA", "NOTIF.", "SOLAR", ""];
-    const LABELS_EN = ["STEPS", "BPM", "BODY BAT.", "KCAL", "STRESS", "ALTITUDE", "BATTERY", "FLOORS", "INT. MIN", "DISTANCE", "NOTIF.", "SOLAR", ""];
 
     var cx = 130;
     var cy = 130;
@@ -68,122 +48,56 @@ class SolarFaceView extends WatchUi.WatchFace {
         var colM = FaceOptions.color(FaceConfig.CORMINUTOS);
         var colA = FaceOptions.color(FaceConfig.CORDESTAQUE);
 
-        // ---- Side arcs + legend (icon and value inside the lower end of each arc) ----
-        var tl = FaceArc.draw(dc, cx, cy, cx - s(8), s(7), true, FaceConfig.ARCOESQ);
-        var tr = FaceArc.draw(dc, cx, cy, cx - s(8), s(7), false, FaceConfig.ARCODIR);
-        drawLegend(dc, tl, cx - s(50));
-        drawLegend(dc, tr, cx + s(50));
+        // ---- Side arcs ----
+        FaceArc.draw(dc, cx, cy, cx - s(8), s(7), true, FaceConfig.ARCOESQ);
+        FaceArc.draw(dc, cx, cy, cx - s(8), s(7), false, FaceConfig.ARCODIR);
 
         // ---- Top ----
         var t = FaceOptions.get(FaceConfig.TOPO);
         if (t != FaceOptions.DATA_NONE) {
-            FaceData.drawIcon(dc, t, cx - s(20), s(34));
+            FaceData.drawIcon(dc, t, cx - s(20), s(38));
             dc.setColor(FaceData.DATA_COLORS[t], Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx - s(6), s(34), Graphics.FONT_XTINY, FaceData.value(t)[0], lm);
+            dc.drawText(cx - s(6), s(38), Graphics.FONT_XTINY, FaceData.value(t)[0], lm);
         }
 
         // ---- Date ----
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var dateStr = Lang.format("$1$ $2$ $3$", [info.day_of_week, info.day, info.month]).toUpper();
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, s(Y_DATE), Graphics.FONT_TINY, dateStr, mm);
+        dc.drawText(cx, s(70), Graphics.FONT_TINY, dateStr, mm);
 
         // ---- Time ----
         var clock = System.getClockTime();
-        hourFont.drawTime(dc, cx, s(Y_TIME), FaceOptions.get(FaceConfig.LETRAHORA),
+        hourFont.drawTime(dc, cx, cy + s(2), FaceOptions.get(FaceConfig.LETRAHORA),
             FaceHourFont.hourText(clock), clock.min.format("%02d"), colH, colH, colM);
 
-        // ---- Thin lines around the metric row ----
-        dc.setColor(C_LINE, Graphics.COLOR_TRANSPARENT);
-        dc.drawLine(cx - s(80), s(Y_LINE1), cx + s(80), s(Y_LINE1));
-        dc.drawLine(cx - s(60), s(Y_LINE2), cx + s(60), s(Y_LINE2));
-        dc.drawLine(cx - s(CELL / 2), s(Y_LINE1 + 6), cx - s(CELL / 2), s(Y_LINE2 - 6));
-        dc.drawLine(cx + s(CELL / 2), s(Y_LINE1 + 6), cx + s(CELL / 2), s(Y_LINE2 - 6));
+        // ---- Left / right ----
+        drawSide(dc, FaceOptions.get(FaceConfig.ESQUERDA), cx - s(52), s(185));
+        drawSide(dc, FaceOptions.get(FaceConfig.DIREITA), cx + s(18), s(185));
 
-        // ---- Metric row: left, bottom (centre) and right fields; icon, value and label ----
-        drawCell(dc, FaceOptions.get(FaceConfig.ESQUERDA), cx - s(CELL));
-        drawCell(dc, FaceOptions.get(FaceConfig.BAIXO), cx);
-        drawCell(dc, FaceOptions.get(FaceConfig.DIREITA), cx + s(CELL));
-
-        // ---- Steps of the last 7 days ----
-        drawWeek(dc);
-
-        // ---- Battery: only when no arc already shows it ----
-        if (tl != 6 && tr != 6) {
-            var batt = System.getSystemStats().battery;
-            var bc = batt <= 20 ? 0xFF0000 : (batt <= 50 ? 0xFFFF00 : 0x00FF00);
-            var bt = batt.format("%d") + "%";
-            var bw = s(16) + dc.getTextWidthInPixels(bt, Graphics.FONT_XTINY);
-            var bx = cx - bw / 2;
-            FaceData.drawBatteryIcon(dc, bx + s(6), s(Y_BATT), batt, bc);
-            dc.setColor(bc, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(bx + s(16), s(Y_BATT), Graphics.FONT_XTINY, bt, lm);
+        // ---- Bottom (icon + value, centred) ----
+        t = FaceOptions.get(FaceConfig.BAIXO);
+        if (t != FaceOptions.DATA_NONE) {
+            var txt = FaceData.value(t)[0];
+            var w = 18 + dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+            var x0 = cx - w / 2;
+            FaceData.drawIcon(dc, t, x0 + 8, s(214));
+            dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x0 + 18, s(214), Graphics.FONT_XTINY, txt, lm);
         }
+
+        // ---- Battery (text, fixed) ----
+        var batt = System.getSystemStats().battery;
+        dc.setColor(batt <= 20 ? 0xFF0000 : (batt <= 50 ? 0xFFFF00 : 0x00FF00), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, s(238), Graphics.FONT_XTINY, batt.format("%d") + "%", mm);
     }
 
-    // legend of a side arc: icon of its data and the value, in the colour of the arc
-    function drawLegend(dc, t, x) {
+    // icon at x, value to the right (x + 10)
+    function drawSide(dc, t, x, y) {
         if (t == FaceOptions.DATA_NONE) { return; }
-        var color = FaceData.DATA_COLORS[t];
-        if (t == 6) {
-            var b = System.getSystemStats().battery;
-            color = b <= 20 ? 0xFF0000 : (b <= 50 ? 0xFFFF00 : 0x00FF00);
-            FaceData.drawBatteryIcon(dc, x, s(Y_LEG), b, color);
-        } else {
-            FaceData.drawIcon(dc, t, x, s(Y_LEG));
-        }
-        var v = FaceData.value(t);
-        // goal-based data (steps, floors, intensity minutes): percentage of the goal
-        var txt = v[0];
-        if ((t == 0 || t == 7 || t == 8) && v[1] != null) { txt = ((v[1] as Float) * 100).toNumber().format("%d") + "%"; }
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(Y_LEG + 15), Graphics.FONT_XTINY, txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-    }
-
-    // one cell of the metric row: icon above, value, label (word or unit) below
-    function drawCell(dc, t, x) {
-        if (t == FaceOptions.DATA_NONE) { return; }
-        var mm = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        FaceData.drawIcon(dc, t, x, s(Y_ICON));
+        FaceData.drawIcon(dc, t, x, y);
         dc.setColor(C_TEXT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(Y_VALUE), Graphics.FONT_TINY, FaceData.value(t)[0], mm);
-        dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(Y_LABEL), Graphics.FONT_XTINY, label(t), mm);
-    }
-
-    // short label of each data type, in the watch language
-    function label(t) {
-        var pt = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR;
-        return (pt ? LABELS_PT : LABELS_EN)[t];
-    }
-
-    // steps of the last 6 days + today as bars (today in the steps colour), with a caption
-    function drawWeek(dc) {
-        var vals = new Array<Number>[7];
-        var hist = ActivityMonitor.getHistory();
-        for (var i = 0; i < 6; i++) {
-            var st = 0;
-            if (hist != null && i < hist.size() && hist[i] != null && hist[i].steps != null) { st = hist[i].steps; }
-            vals[5 - i] = st;
-        }
-        var act = ActivityMonitor.getInfo();
-        vals[6] = (act != null && act.steps != null) ? act.steps : 0;
-        var mx = (act != null && act.stepGoal != null && act.stepGoal > 0) ? act.stepGoal : 10000;
-        for (var i = 0; i < 7; i++) { if (vals[i] > mx) { mx = vals[i]; } }
-        var bw = s(5);
-        var gap = s(3);
-        var x0 = cx - (7 * bw + 6 * gap) / 2;
-        var yb = s(Y_WEEK);
-        var hMax = s(20);
-        for (var i = 0; i < 7; i++) {
-            var h = (hMax * vals[i] / mx).toNumber();
-            if (h < 1) { h = 1; }
-            dc.setColor(i == 6 ? FaceData.DATA_COLORS[0] : C_DIM, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(x0 + i * (bw + gap), yb - h, bw, h);
-        }
-        var pt = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR;
-        dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, s(Y_WEEK + 11), Graphics.FONT_XTINY, pt ? "PASSOS 7 DIAS" : "STEPS 7 DAYS",
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x + 10, y, Graphics.FONT_TINY, FaceData.value(t)[0],
+            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }
