@@ -1,0 +1,11 @@
+<settings>
+    <setting propertyKey="@Properties.GelMin" title="@Strings.T_Gel">
+        <settingConfig type="numeric" min="0" max="240" />
+    </setting>
+    <setting propertyKey="@Properties.AguaMin" title="@Strings.T_Agua">
+        <settingConfig type="numeric" min="0" max="240" />
+    </setting>
+    <setting propertyKey="@Properties.Vibrar" title="@Strings.T_Vibrar">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

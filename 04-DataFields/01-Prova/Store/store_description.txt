@@ -1,0 +1,45 @@
+APP NAME
+Prova
+
+CATEGORY
+Data Field
+
+DESCRIPTION (PT)
+Prova e um campo de dados para provas de trilho e corrida, pensado para relogios redondos com ecra MIP (240 a 280 px).
+
+- Tempo previsto ate a meta e hora de chegada
+- Usa km-esforco (km + D+/100), mais justo em trilho do que o ritmo plano
+- Diferenca para o teu objetivo de tempo, a verde ou a vermelho
+- Diz se chegas antes de escurecer (por do sol calculado pela tua posicao)
+- Diz se a bateria do relogio aguenta ate ao fim, ao ritmo de consumo da prova
+- A ecra inteiro mostra tudo; em meio ecra ou menos mostra o tempo previsto
+
+Na app Connect IQ defines a distancia, o desnivel positivo (D+) e o objetivo (h:mm).
+Sem distancia, usa a distancia ate ao fim do percurso que estiveres a navegar.
+A previsao aparece depois do primeiro minuto. A bateria precisa de 10 minutos de prova.
+
+Criado por Ivo Barbosa.
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+DESCRIPTION (EN)
+Prova is a data field for trail and road races, designed for round watches with a MIP screen (240 to 280 px).
+
+- Predicted finish time and arrival clock time
+- Uses effort km (km + D+/100), fairer than flat pace on trails
+- Difference to your time goal, in green or red
+- Tells you whether you finish before dark (sunset from your position)
+- Tells you whether the watch battery lasts to the finish, at the drain measured in the race
+- Full screen shows everything; half screen or smaller shows the predicted time
+
+In the Connect IQ app set the race distance, elevation gain (D+) and goal (h:mm).
+Without a distance it uses the distance to the end of the course you are navigating.
+The prediction appears after the first minute. The battery check needs 10 minutes of racing.
+
+Created by Ivo Barbosa.
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+RELEASE NOTES
+1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.0.0 - Primeira versao.

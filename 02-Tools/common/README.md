@@ -30,3 +30,7 @@ In the App class: `getSettingsView() { return [new FaceSettingsMenu().withAbout(
 `onSettingsChanged() { WatchUi.requestUpdate(); }`.
 
 Cumeada has its own files (CumeadaOptions/CumeadaSettings) and was the reference implementation.
+
+## Data fields
+- `DFCommon.mc` → copy to `source/` of each data field in `04-DataFields` (identical in all of them):
+  colours for dark/light activity backgrounds, field size, settings, time/number text, sunset, bar/pill/ring drawing.

@@ -1,0 +1,39 @@
+APP NAME
+Abastece
+
+CATEGORY
+Data Field
+
+DESCRIPTION (PT)
+Abastece e um campo de dados que te lembra de comer e beber durante treinos e provas longas, pensado para relogios redondos com ecra MIP (240 a 280 px).
+
+- Contagem para o proximo gel (ou comida) e para a proxima agua
+- Vibra e apita quando e hora, com aviso no ecra
+- Numero do gel e calorias gastas
+- Segue o cronometro da atividade: para quando paras
+- A ecra inteiro mostra tudo; em meio ecra ou menos mostra o proximo aviso
+
+Na app Connect IQ defines os intervalos (minutos; 0 desliga) e se queres vibracao e som.
+
+Criado por Ivo Barbosa.
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+DESCRIPTION (EN)
+Abastece is a data field that reminds you to eat and drink during long workouts and races, designed for round watches with a MIP screen (240 to 280 px).
+
+- Countdown to the next gel (or food) and the next drink
+- Vibrates and beeps when it is time, with an on-screen banner
+- Gel number and calories burned
+- Follows the activity timer: pauses when you pause
+- Full screen shows everything; half screen or smaller shows the next reminder
+
+In the Connect IQ app set the intervals (minutes; 0 turns one off) and whether you want vibration and sound.
+
+Created by Ivo Barbosa.
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+RELEASE NOTES
+1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.0.0 - Primeira versao.

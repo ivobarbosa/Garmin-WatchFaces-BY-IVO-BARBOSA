@@ -1,4 +1,4 @@
-# Builds every watch face (01-WatchFaces\*\Project) for the given devices and prints a summary.
+# Builds every watch face (01-WatchFaces\*\Project) and data field (04-DataFields\*\Project) for the given devices and prints a summary.
 # Exits with code 1 if any build fails; warnings are counted and shown (goal: 0 warnings).
 # Usage:
 #   build-all.ps1                         build all watch faces for every device in their manifest.xml
@@ -31,7 +31,7 @@ $monkeyc = Join-Path $sdk "bin\monkeyc.bat"
 if (-not (Test-Path $monkeyc)) { Write-Host "Compiler not found at $monkeyc" -ForegroundColor Red; exit 1 }
 if (-not (Test-Path $key)) { Write-Host "Developer key not found at $key" -ForegroundColor Red; exit 1 }
 
-$dirs = Get-ChildItem (Join-Path $root "01-WatchFaces") -Directory |
+$dirs = Get-ChildItem (Join-Path $root "01-WatchFaces"), (Join-Path $root "04-DataFields") -Directory -ErrorAction SilentlyContinue |
     Where-Object { Test-Path (Join-Path $_.FullName "Project\monkey.jungle") } | Sort-Object Name
 if ($Faces.Count -gt 0) {
     $dirs = $dirs | Where-Object { $n = $_.Name; $Faces | Where-Object { $n -eq $_ -or ($n -replace '^\d+-', '') -eq $_ } }

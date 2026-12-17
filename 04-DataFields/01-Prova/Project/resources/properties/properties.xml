@@ -1,0 +1,5 @@
+<properties>
+    <property id="DistanciaKm" type="float">0</property>
+    <property id="DesnivelM" type="number">0</property>
+    <property id="Objetivo" type="string"></property>
+</properties>

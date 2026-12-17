@@ -1,0 +1,6 @@
+<strings>
+    <string id="AppName">Prova</string>
+    <string id="T_Distancia">Distância da prova em km (0 = usa o percurso a navegar)</string>
+    <string id="T_Desnivel">Desnível positivo da prova em metros (D+)</string>
+    <string id="T_Objetivo">Objetivo de tempo, h:mm (ex.: 4:30; vazio = sem objetivo)</string>
+</strings>

@@ -1,0 +1,8 @@
+<settings>
+    <setting propertyKey="@Properties.AltitudeCume" title="@Strings.T_Cume">
+        <settingConfig type="numeric" min="0" max="9000" />
+    </setting>
+    <setting propertyKey="@Properties.DesnivelM" title="@Strings.T_Desnivel">
+        <settingConfig type="numeric" min="0" max="30000" />
+    </setting>
+</settings>

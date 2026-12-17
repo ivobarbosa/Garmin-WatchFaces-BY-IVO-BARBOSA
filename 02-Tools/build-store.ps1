@@ -24,7 +24,7 @@ $monkeyc = Join-Path $sdk "bin\monkeyc.bat"
 if (-not (Test-Path $monkeyc)) { Write-Host "Compiler not found at $monkeyc" -ForegroundColor Red; exit 1 }
 if (-not (Test-Path $key)) { Write-Host "Developer key not found at $key" -ForegroundColor Red; exit 1 }
 
-$dirs = Get-ChildItem (Join-Path $root "01-WatchFaces") -Directory |
+$dirs = Get-ChildItem (Join-Path $root "01-WatchFaces"), (Join-Path $root "04-DataFields") -Directory -ErrorAction SilentlyContinue |
     Where-Object { Test-Path (Join-Path $_.FullName "Project\monkey.jungle") } | Sort-Object Name
 if ($Faces.Count -gt 0) {
     $dirs = $dirs | Where-Object { $n = $_.Name; $Faces | Where-Object { $n -eq $_ -or ($n -replace '^\d+-', '') -eq $_ } }

@@ -1,0 +1,41 @@
+APP NAME
+Subida
+
+CATEGORY
+Data Field
+
+DESCRIPTION (PT)
+Subida e um campo de dados para subidas em trilho, corrida de montanha e caminhada, pensado para relogios redondos com ecra MIP (240 a 280 px).
+
+- Metros que faltam ate ao cume e arco de progresso da subida
+- Minutos ate ao cume ao teu ritmo de subida atual
+- VAM (velocidade de subida em metros por hora) e inclinacao
+- Perfil de altitude dos ultimos 2 km
+- A ecra inteiro mostra tudo; em meio ecra ou menos mostra os metros que faltam
+
+Na app Connect IQ defines a altitude do cume ou o desnivel positivo total (D+).
+Sem nenhum dos dois, mostra a inclinacao, a VAM e o perfil.
+
+Criado por Ivo Barbosa.
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+DESCRIPTION (EN)
+Subida is a climbing data field for trail running, mountain running and hiking, designed for round watches with a MIP screen (240 to 280 px).
+
+- Metres left to the summit and a progress arc for the climb
+- Minutes to the summit at your current climbing rate
+- VAM (vertical speed in metres per hour) and grade
+- Elevation profile of the last 2 km
+- Full screen shows everything; half screen or smaller shows the metres left
+
+In the Connect IQ app set the summit altitude or the total elevation gain (D+).
+Without either it shows grade, VAM and the profile.
+
+Created by Ivo Barbosa.
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+RELEASE NOTES
+1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.0.0 - Primeira versao.

@@ -1,0 +1,11 @@
+<settings>
+    <setting propertyKey="@Properties.DistanciaKm" title="@Strings.T_Distancia">
+        <settingConfig type="numeric" min="0" max="1000" />
+    </setting>
+    <setting propertyKey="@Properties.DesnivelM" title="@Strings.T_Desnivel">
+        <settingConfig type="numeric" min="0" max="30000" />
+    </setting>
+    <setting propertyKey="@Properties.Objetivo" title="@Strings.T_Objetivo">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+</settings>

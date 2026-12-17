@@ -1,0 +1,6 @@
+<strings>
+    <string id="AppName">Abastece</string>
+    <string id="T_Gel">Gel ou comida a cada (minutos, 0 = desligado)</string>
+    <string id="T_Agua">Água a cada (minutos, 0 = desligado)</string>
+    <string id="T_Vibrar">Avisar com vibração e som</string>
+</strings>
