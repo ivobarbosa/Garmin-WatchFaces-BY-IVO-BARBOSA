@@ -39,9 +39,14 @@ class MeridianoView extends WatchUi.WatchFace {
     const GAP = 4;
 
     // short labels of the data types (lower grid), same order as FaceOptions.DATA_NAMES
-    var labels as Array<String> = ["PASSOS", "FC", "B. BATT", "CALORIAS", "STRESS", "ALTITUDE", "BATERIA",
-                                   "ANDARES", "INTENS.", "DIST.", "NOTIF.", "SOLAR", ""];
-    var days as Array<String> = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+    // texts on the face: Portuguese on a watch set to Portuguese, English on the others
+    var labels as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["PASSOS", "FC", "B. BATT", "CALORIAS", "STRESS", "ALTITUDE", "BATERIA", "ANDARES", "INTENS.", "DIST.", "NOTIF.", "SOLAR", ""]
+        : ["STEPS", "HR", "B. BATT", "CALORIES", "STRESS", "ALTITUDE", "BATTERY", "FLOORS", "INTENS.", "DIST.", "NOTIF.", "SOLAR", ""];
+    var sunLabels as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["NASCER", "OCASO"] : ["SUNRISE", "SUNSET"];
+    var days as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"] : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
     var hourFont;
     var awake = true;
@@ -158,7 +163,7 @@ class MeridianoView extends WatchUi.WatchFace {
                 if (p == 0) { continue; }
                 // right field, "none": next sunrise / sunset
                 var rise = (ev == null) || (ev[1] as Boolean);
-                drawLabel(dc, cx, p, rise ? IC_RISE : IC_SET, rise ? "NASCER" : "OCASO", colA);
+                drawLabel(dc, cx, p, rise ? IC_RISE : IC_SET, sunLabels[rise ? 0 : 1], colA);
                 drawGroup(dc, cx, s(208), IC_NONE, ev != null ? fmtMoment(ev[0] as Time.Moment, settings.is24Hour) : "--:--",
                           s(60), true, COL_WHITE, colA);
             } else {

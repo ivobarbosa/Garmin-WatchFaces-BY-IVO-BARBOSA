@@ -44,8 +44,12 @@ class CumeView extends WatchUi.WatchFace {
     var elevPts as Array<Array<Number>>? = null;     // Array of [x, y] for the chart
     var lastElev = null;
 
-    var days as Array<String> = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
-    var months as Array<String> = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+    // texts on the face: Portuguese on a watch set to Portuguese, English on the others
+    var days as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"] : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+    var months as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+        : ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
     function initialize() {
         WatchFace.initialize();

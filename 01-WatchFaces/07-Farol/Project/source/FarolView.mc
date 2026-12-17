@@ -85,9 +85,9 @@ class FarolSettingsMenu extends FaceSettingsMenu {
         var names = FarolOptions.rowNames();
         var titles = FarolOptions.ROW_TITLES as Array<String>;
         for (var i = 0; i < 4; i++) {
-            addItem(new WatchUi.MenuItem(titles[i], names[FarolOptions.row(i)], FarolOptions.MENU_ROW + i, {}));
+            addItem(new WatchUi.MenuItem(FaceLang.t(titles[i]), FaceLang.t(names[FarolOptions.row(i)]), FarolOptions.MENU_ROW + i, {}));
         }
-        addItem(new WatchUi.ToggleMenuItem(FarolOptions.HATCH_TITLE, null, FarolOptions.MENU_HATCH, FarolOptions.hatch(), {}));
+        addItem(new WatchUi.ToggleMenuItem(FaceLang.t(FarolOptions.HATCH_TITLE), null, FarolOptions.MENU_HATCH, FarolOptions.hatch(), {}));
     }
 }
 
@@ -107,9 +107,9 @@ class FarolSettingsDelegate extends FaceSettingsDelegate {
             var r = id - FarolOptions.MENU_ROW;
             var names = FarolOptions.rowNames();
             var cur = FarolOptions.row(r);
-            var sub = new WatchUi.Menu2({:title => (FarolOptions.ROW_TITLES as Array<String>)[r]});
+            var sub = new WatchUi.Menu2({:title => FaceLang.t((FarolOptions.ROW_TITLES as Array<String>)[r])});
             for (var k = 0; k < names.size(); k++) {
-                sub.addItem(new WatchUi.MenuItem(names[k], k == cur ? "Atual" : null, k, {}));
+                sub.addItem(new WatchUi.MenuItem(FaceLang.t(names[k]), k == cur ? FaceLang.t("Atual") : null, k, {}));
             }
             sub.setFocus(cur);
             WatchUi.pushView(sub, new FarolRowDelegate(r, item), WatchUi.SLIDE_LEFT);
@@ -132,7 +132,7 @@ class FarolRowDelegate extends WatchUi.Menu2InputDelegate {
     function onSelect(item) {
         var v = item.getId() as Number;
         FarolOptions.setRow(row, v);
-        parentItem.setSubLabel(FarolOptions.rowNames()[v]);
+        parentItem.setSubLabel(FaceLang.t(FarolOptions.rowNames()[v]));
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
@@ -173,7 +173,9 @@ class FarolView extends WatchUi.WatchFace {
     var tempTxt = "--";
     var wxIcon = 2;          // 0 clear, 1 partly cloudy, 2 cloudy, 3 rain, 4 snow, 5 storm
 
-    var days as Array<String> = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+    // texts on the face: Portuguese on a watch set to Portuguese, English on the others
+    var days as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"] : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
     const WX_CLEAR = [Weather.CONDITION_CLEAR, Weather.CONDITION_MOSTLY_CLEAR, Weather.CONDITION_FAIR];
     const WX_PARTLY = [Weather.CONDITION_PARTLY_CLOUDY, Weather.CONDITION_PARTLY_CLEAR, Weather.CONDITION_THIN_CLOUDS];

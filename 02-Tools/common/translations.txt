@@ -1,0 +1,113 @@
+# Texts of the menus and of the phone settings: Portuguese|English (one per line, UTF-8).
+# Used by gen_lang.ps1, which stops with an error when a text of a watch face is missing here.
+Versão|Version
+por|by
+Atual|Current
+Branco|White
+Laranja|Orange
+Verde-água|Teal
+Azul|Blue
+Vermelho|Red
+Amarelo|Yellow
+Verde|Green
+Rosa|Pink
+Cinzento|Grey
+Passos|Steps
+Frequência cardíaca|Heart rate
+Body Battery|Body Battery
+Calorias|Calories
+Stress|Stress
+Altitude|Altitude
+Bateria|Battery
+Andares|Floors
+Minutos de intensidade|Intensity minutes
+Distância|Distance
+Notificações|Notifications
+Intensidade solar|Solar intensity
+Nenhum|None
+Objetivo de passos|Step goal
+Temperatura|Temperature
+Nascer/pôr do sol|Sunrise/sunset
+Oxanium|Oxanium
+Segmentos (LCD)|LCD segments
+Sistema|System
+Condensada|Condensed
+Itálico|Italic
+Letra da hora|Time font
+Cor das horas|Hour colour
+Cor dos minutos|Minute colour
+Cor de destaque|Accent colour
+Cor de destaque (data)|Accent colour (date)
+Cor de destaque (dia e segundos)|Accent colour (day and seconds)
+Cor de destaque (anel, data, segundos)|Accent colour (ring, date, seconds)
+Cor de destaque (linha, segundos)|Accent colour (line, seconds)
+Cor de destaque (arco do dia, segundos, marcador)|Accent colour (daylight arc, seconds, marker)
+Cor de destaque (segundos, notificações, ícones)|Accent colour (seconds, notifications, icons)
+Cor de destaque (marcas, dia, dois pontos, segundos)|Accent colour (ticks, day, colon, seconds)
+Cor de destaque (dois pontos, segundos, marcador 24 h)|Accent colour (colon, seconds, 24 h marker)
+Cor de destaque (hexágono, data, segundos)|Accent colour (hexagon, date, seconds)
+Dado do topo|Top field
+Dado à esquerda|Left field
+Dado ao centro|Centre field
+Dado à direita|Right field
+Dado em baixo|Bottom field
+Arco esquerdo|Left arc
+Arco direito|Right arc
+Arco de cima|Top arc
+Arco de baixo|Bottom arc
+Anel de marcas|Tick ring
+Linha 1|Row 1
+Linha 2|Row 2
+Linha 3|Row 3
+Coluna 1|Column 1
+Coluna 2|Column 2
+Coluna 3|Column 3
+Coluna 4|Column 4
+Em baixo à esquerda|Bottom left
+Em baixo à direita|Bottom right
+Em cima à esquerda|Top left
+Em cima à direita|Top right
+Posição 1 (cima, esquerda)|Position 1 (top left)
+Posição 2 (cima, direita)|Position 2 (top right)
+Posição 3 (baixo, esquerda)|Position 3 (bottom left)
+Posição 4 (baixo, direita)|Position 4 (bottom right)
+Linha central 1|Centre row 1
+Linha central 2|Centre row 2
+Linha central 3|Centre row 3
+Grelha esquerda|Left grid
+Grelha direita (Nenhum = nascer/pôr do sol)|Right grid (None = sunrise/sunset)
+Em baixo (Nenhum = tempo até ao nascer/pôr do sol)|Bottom (None = time to sunrise/sunset)
+Linha 1 à esquerda|Row 1 left
+Linha 1 à direita|Row 1 right
+Linha 2 à esquerda|Row 2 left
+Linha 2 à direita|Row 2 right
+Riscas nas horas|Hour stripes
+Ao lado da hora, esquerda|Beside the time, left
+Ao lado da hora, direita|Beside the time, right
+Sob a hora, esquerda (Nenhum = nascer/pôr do sol)|Below the time, left (None = sunrise/sunset)
+Sob a hora, centro (gráfico das últimas 12 h: passos, frequência cardíaca, Body Battery, stress, altitude)|Below the time, centre (graph of the last 12 h: steps, heart rate, Body Battery, stress, altitude)
+Sob a hora, direita (Nenhum = meteorologia)|Below the time, right (None = weather)
+Faixa colorida em baixo|Bottom strip
+Banda esquerda|Left band
+Banda direita|Right band
+Anel da meteorologia|Weather ring
+Direita em cima|Right top
+Direita em baixo|Right bottom
+Estilo|Style
+Cor de fundo|Background
+Contagem do Natal|Christmas countdown
+Pai Natal|Santa Claus
+Gorro na hora|Hat on the time
+Noite de Natal|Christmas night
+Pai Natal a acenar|Waving Santa
+Analógico|Analogue
+Rena|Reindeer
+Trenó|Sleigh
+Aleatório (um por dia)|Random (daily)
+Azul-noite|Night blue
+Preto|Black
+Pinheiro|Pine
+Vinho|Wine
+Roxo|Purple
+Sim|Yes
+Não|No

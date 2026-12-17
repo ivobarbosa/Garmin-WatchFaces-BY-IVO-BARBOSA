@@ -36,7 +36,9 @@ class BasaltoView extends WatchUi.WatchFace {
     // colours of the data types, same order as FaceOptions.DATA_NAMES
     var dataColors as Array<Number> = [0xAA55FF, 0xFF0055, 0x00AAFF, 0xFF5500, 0xFFAA00, 0x00FFAA, 0x00FF00,
                                        0xAAFF00, 0xFFFF00, 0xFF55AA, 0xFFFFFF, 0xFFFF00, 0x555555];
-    var days as Array<String> = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+    // texts on the face: Portuguese on a watch set to Portuguese, English on the others
+    var days as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"] : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
     var hourFont as BasaltoHourFont;
     var awake as Boolean = true;

@@ -11,7 +11,8 @@
 //   --resubmit  edit the details of an app in the store (descriptions, What's New, contact email) and submit
 //               them again, e.g. after a rejection; the .iq and the images are not changed
 //   --cover     with --resubmit: also replace the cover image (Store\icon_500.png) and the screen image (Store\screenshot.png;
-//               Store\screenshot_2.png to screenshot_5.png are sent too when they exist)
+//               Store\screenshot_2.png to screenshot_5.png are sent too when they exist). English versions come first:
+//               icon_en_500.png, screenshot_en.png, screenshot_1_en.png to screenshot_5_en.png
 //   --hero      with --resubmit: also replace the hero image (Store\hero_1440x720.png in the English tab and,
 //               when it exists, Store\hero_pt_1440x720.png in the Portuguese tab)
 //   --hero-pt   only the Portuguese hero image (Store\hero_pt_1440x720.png): texts, the other images and the .iq stay as they are
@@ -83,6 +84,9 @@ function manifestId(dir) {
   return m ? m[1] : null;
 }
 
+// the store shows one icon and one set of screen images in every language: the English ones (*_en*) when they exist
+const firstOf = (store, ...names) => { const p = names.map(n => path.join(store, n)); return p.find(x => fs.existsSync(x)) || p[p.length - 1]; };
+
 function loadFace(name, args, config) {
   const dir = faceDir(name);
   const store = path.join(dir, 'Store');
@@ -94,7 +98,7 @@ function loadFace(name, args, config) {
   if (!whatsNewEn && !args.dryRun && !args.status) throw new Error(`${name}: a versão ${version} não tem linha em RELEASE NOTES`);
   const cfg = (config.faces || {})[name] || {};
   const files = { iq: path.join(store, `${name}.iq`), hero: path.join(store, 'hero_1440x720.png'),
-                  cover: path.join(store, 'icon_500.png'), screen: [path.join(store, 'screenshot_1.png'), path.join(store, 'screenshot.png')].find(p => fs.existsSync(p)) || path.join(store, 'screenshot.png') };
+                  cover: firstOf(store, 'icon_en_500.png', 'icon_500.png'), screen: firstOf(store, 'screenshot_1_en.png', 'screenshot_1.png', 'screenshot_en.png', 'screenshot.png') };
   if (args.resubmit && args.cover && !fs.existsSync(files.cover)) throw new Error(`${name}: falta ${files.cover}`);
   if (args.resubmit && args.hero && !fs.existsSync(files.hero)) throw new Error(`${name}: falta ${files.hero}`);
   if (!args.resubmit && !args.status) for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
@@ -318,7 +322,7 @@ async function extraScreens(page, f) {
   const slots = page.locator('[data-tid="upload-screen-img"]');
   let last = 1;
   for (let i = 2; i <= 5; i++) {
-    const file = path.join(path.dirname(f.files.screen), `screenshot_${i}.png`);
+    const file = firstOf(path.dirname(f.files.screen), `screenshot_${i}_en.png`, `screenshot_${i}.png`);
     if (!fs.existsSync(file)) break;
     const n = await slots.count(), slot = slots.nth(i - 1);
     if (n < i) throw new Error(`a loja não tem lugar para ${path.basename(file)}`);

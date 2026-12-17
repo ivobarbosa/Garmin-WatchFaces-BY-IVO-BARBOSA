@@ -29,7 +29,9 @@ class BrasaView extends WatchUi.WatchFace {
     const C_YELLOW = 0xFFFF00;
     const C_RED    = 0xFF0000;
 
-    var dayLetters as Array<String> = ["D", "S", "T", "Q", "Q", "S", "S"];
+    // texts on the face: Portuguese on a watch set to Portuguese, English on the others
+    var dayLetters as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["D", "S", "T", "Q", "Q", "S", "S"] : ["S", "M", "T", "W", "T", "F", "S"];
 
     function initialize() {
         WatchFace.initialize();

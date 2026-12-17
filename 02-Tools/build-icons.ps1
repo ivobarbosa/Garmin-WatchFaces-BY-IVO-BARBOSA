@@ -4,8 +4,9 @@
 #   build-icons.ps1                    all watch faces
 #   build-icons.ps1 -Faces Meridiano   only these (name with or without number)
 #   build-icons.ps1 -OutName icon_new.png   write to another file name (to compare before replacing)
+#   build-icons.ps1 -Source screenshot_en.png -OutName icon_en_500.png   the English pictures
 # Author: Ivo Barbosa
-param([string[]]$Faces = @(), [string]$OutName = 'icon_500.png')
+param([string[]]$Faces = @(), [string]$OutName = 'icon_500.png', [string]$Source = 'screenshot.png')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $Faces = @($Faces | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -19,8 +20,8 @@ $S = 500                 # icon size
 $bezelOuter = 236        # radius of the watch case
 $bezelInner = 212        # radius of the screen
 foreach ($d in $dirs) {
-    $src = Join-Path $d.FullName 'Store\screenshot.png'
-    if (-not (Test-Path $src)) { Write-Host "$($d.Name): no Store\screenshot.png" -ForegroundColor Yellow; continue }
+    $src = Join-Path $d.FullName "Store\$Source"
+    if (-not (Test-Path $src)) { Write-Host "$($d.Name): no Store\$Source" -ForegroundColor Yellow; continue }
     $shot = [Drawing.Image]::FromFile($src)
     $bmp = New-Object Drawing.Bitmap $S, $S
     $g = [Drawing.Graphics]::FromImage($bmp)
