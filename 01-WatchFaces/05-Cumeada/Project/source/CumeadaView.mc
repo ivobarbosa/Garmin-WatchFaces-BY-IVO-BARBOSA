@@ -57,9 +57,14 @@ class CumeadaView extends WatchUi.WatchFace {
     var elevPts as Array<Array<Number>>? = null;
     var lastElev = null;
 
-    var dayLetters as Array<String> = ["D", "S", "T", "Q", "Q", "S", "S"];   // Sunday..Saturday
-    var days as Array<String> = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
-    var months as Array<String> = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+    // texts on the face: Portuguese on a watch set to Portuguese, English on the others
+    var dayLetters as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["D", "S", "T", "Q", "Q", "S", "S"] : ["S", "M", "T", "W", "T", "F", "S"];   // Sunday..Saturday
+    var days as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"] : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+    var months as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+        : ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
     function initialize() { WatchFace.initialize(); }
 

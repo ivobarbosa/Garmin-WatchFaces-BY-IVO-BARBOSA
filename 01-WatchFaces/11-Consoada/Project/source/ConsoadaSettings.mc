@@ -24,10 +24,7 @@ module ConsoadaOptions {
 
     function names(i as Number) as Array<String> {
         if (i == STYLE) {
-            if (System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR) {
-                return ["Pai Natal", "Gorro na hora", "Noite de Natal", "Pai Natal a acenar", "Analógico", "Rena", "Trenó", "Aleatório (um por dia)"];
-            }
-            return ["Santa Claus", "Hat on the time", "Christmas night", "Waving Santa", "Analogue", "Reindeer", "Sleigh", "Random (daily)"];
+            return ["Pai Natal", "Gorro na hora", "Noite de Natal", "Pai Natal a acenar", "Analógico", "Rena", "Trenó", "Aleatório (um por dia)"];
         }
         if (i == BACKGROUND) { return BG_NAMES; }
         return ["Sim", "Não"];
@@ -51,10 +48,10 @@ module ConsoadaOptions {
     // menu row: the background list shows a colour sample before the name
     function item(i as Number, label as String, sub as String?, id as Number, value as Number) as WatchUi.MenuItem {
         if (i == BACKGROUND) {
-            return new WatchUi.IconMenuItem(label, sub, id, new FaceColorDot(BG_VALUES[value]),
+            return new WatchUi.IconMenuItem(FaceLang.t(label), sub != null ? FaceLang.t(sub) : null, id, new FaceColorDot(BG_VALUES[value]),
                                             {:alignment => WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT});
         }
-        return new WatchUi.MenuItem(label, sub, id, {});
+        return new WatchUi.MenuItem(FaceLang.t(label), sub != null ? FaceLang.t(sub) : null, id, {});
     }
 }
 
@@ -90,7 +87,7 @@ class ConsoadaSettingsDelegate extends FaceSettingsDelegate {
         var i = id - ConsoadaOptions.MENU_ID;
         var names = ConsoadaOptions.names(i);
         var cur = ConsoadaOptions.get(i);
-        var sub = new WatchUi.Menu2({:title => ConsoadaOptions.TITLES[i]});
+        var sub = new WatchUi.Menu2({:title => FaceLang.t(ConsoadaOptions.TITLES[i] as String)});
         for (var k = 0; k < names.size(); k++) {
             sub.addItem(ConsoadaOptions.item(i, names[k], k == cur ? "Atual" : null, k, k));
         }
@@ -112,7 +109,7 @@ class ConsoadaOptionDelegate extends WatchUi.Menu2InputDelegate {
     function onSelect(item) {
         var v = item.getId() as Number;
         ConsoadaOptions.set(idx, v);
-        parentItem.setSubLabel(ConsoadaOptions.names(idx)[v]);
+        parentItem.setSubLabel(FaceLang.t(ConsoadaOptions.names(idx)[v]));
         if (parentItem instanceof WatchUi.IconMenuItem) { parentItem.setIcon(new FaceColorDot(ConsoadaOptions.BG_VALUES[v])); }
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);

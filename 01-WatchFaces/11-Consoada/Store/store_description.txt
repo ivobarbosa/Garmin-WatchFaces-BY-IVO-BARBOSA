@@ -43,9 +43,11 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.1.1 - The Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.1.0 - Five new illustrated styles (Christmas night, Waving Santa, Analogue, Reindeer, Sleigh) and Random, a different style every day. Santa and the hat redrawn. Hat on the time now shows the three data fields and the battery line. Fixed: the pompom covered part of the date.
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.1.1 - O menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.1.0 - Cinco estilos novos ilustrados (Noite de Natal, Pai Natal a acenar, Analógico, Rena, Trenó) e Aleatório, um estilo diferente em cada dia. Pai Natal e gorro redesenhados. Gorro na hora passa a mostrar os três dados escolhidos e a frase da bateria. Corrigido: o pompom tapava parte da data.
 1.0.0 - Primeira versão.

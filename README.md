@@ -10,23 +10,23 @@ and the data shown in each field, arc or ring. Consoada, the Christmas face, has
 
 | Solar | Brasa | Aurora | Cume | Cumeada |
 |:-:|:-:|:-:|:-:|:-:|
-| ![Solar](01-WatchFaces/01-Solar/Design/simulator.png) | ![Brasa](01-WatchFaces/02-Brasa/Design/simulator.png) | ![Aurora](01-WatchFaces/03-Aurora/Design/simulator.png) | ![Cume](01-WatchFaces/04-Cume/Design/simulator.png) | ![Cumeada](01-WatchFaces/05-Cumeada/Design/simulator.png) |
+| ![Solar](01-WatchFaces/01-Solar/Design/simulator_en.png) | ![Brasa](01-WatchFaces/02-Brasa/Design/simulator_en.png) | ![Aurora](01-WatchFaces/03-Aurora/Design/simulator_en.png) | ![Cume](01-WatchFaces/04-Cume/Design/simulator_en.png) | ![Cumeada](01-WatchFaces/05-Cumeada/Design/simulator_en.png) |
 | simple, solar focus | warm tones, tick ring | stacked time + bars | outdoor, elevation profile | LCD + data grid |
 
 | Meridiano | Farol | Horizonte | Serra | Basalto |
 |:-:|:-:|:-:|:-:|:-:|
-| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator.png) |
+| ![Meridiano](01-WatchFaces/06-Meridiano/Design/simulator_en.png) | ![Farol](01-WatchFaces/07-Farol/Design/simulator_en.png) | ![Horizonte](01-WatchFaces/08-Horizonte/Design/simulator_en.png) | ![Serra](01-WatchFaces/09-Serra/Design/simulator_en.png) | ![Basalto](01-WatchFaces/10-Basalto/Design/simulator_en.png) |
 | 24-hour day/night ring | bold two-colour time | navy dial, heart-rate ring | side bands, 24-hour scale | hexagon, six data sectors |
 
 **Consoada**, the Christmas face: seven illustrated styles, or a different one every day, and a countdown to Christmas.
 
 | Santa Claus | Hat on the time | Christmas night | Waving Santa |
 |:-:|:-:|:-:|:-:|
-| ![Santa Claus](01-WatchFaces/11-Consoada/Design/styles/1-santa.png) | ![Hat on the time](01-WatchFaces/11-Consoada/Design/styles/2-hat.png) | ![Christmas night](01-WatchFaces/11-Consoada/Design/styles/3-christmas-night.png) | ![Waving Santa](01-WatchFaces/11-Consoada/Design/styles/4-waving-santa.png) |
+| ![Santa Claus](01-WatchFaces/11-Consoada/Design/styles/1-santa_en.png) | ![Hat on the time](01-WatchFaces/11-Consoada/Design/styles/2-hat_en.png) | ![Christmas night](01-WatchFaces/11-Consoada/Design/styles/3-christmas-night_en.png) | ![Waving Santa](01-WatchFaces/11-Consoada/Design/styles/4-waving-santa_en.png) |
 
 | Analogue | Reindeer | Sleigh |
 |:-:|:-:|:-:|
-| ![Analogue](01-WatchFaces/11-Consoada/Design/styles/5-analogue.png) | ![Reindeer](01-WatchFaces/11-Consoada/Design/styles/6-reindeer.png) | ![Sleigh](01-WatchFaces/11-Consoada/Design/styles/7-sleigh.png) |
+| ![Analogue](01-WatchFaces/11-Consoada/Design/styles/5-analogue_en.png) | ![Reindeer](01-WatchFaces/11-Consoada/Design/styles/6-reindeer_en.png) | ![Sleigh](01-WatchFaces/11-Consoada/Design/styles/7-sleigh_en.png) |
 
 Connect IQ simulator screenshots with the default settings (Consoada: one per style, with sample data).
 

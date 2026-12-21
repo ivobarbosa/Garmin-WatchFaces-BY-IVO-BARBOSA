@@ -496,23 +496,20 @@ class SerraView extends WatchUi.WatchFace {
         sunUp = true;
         srSec = null;
         ssSec = null;
-        if (!(Toybox has :Weather) || !(Weather has :getSunrise)) { return; }
-        var loc = FaceData.location();   // GPS, weather or the last known location
-        if (loc == null) { return; }
-        var now = Time.now();
-        var sr = Weather.getSunrise(loc, now);
-        var ss = Weather.getSunset(loc, now);
+        var sun = FaceSun.times();
+        var sr = sun[0];
+        var ss = sun[1];
         if (sr == null || ss == null) { return; }
         srSec = sr.value();
         ssSec = ss.value();
-        var n = now.value();
+        var n = Time.now().value();
         if (n < srSec) {
             sunTxt = fmtMoment(sr);
         } else if (n < ssSec) {
             sunTxt = fmtMoment(ss);
             sunUp = false;
         } else {
-            var sr2 = Weather.getSunrise(loc, now.add(new Time.Duration(86400)));
+            var sr2 = sun[2];
             if (sr2 != null) { sunTxt = fmtMoment(sr2); }
         }
     }

@@ -129,16 +129,16 @@ module FaceMenu {
     // menu entry: colour lists (kind 0) get a colour sample before the name
     function item(kind as Number, label as String, sub as String?, id as Number, value as Number) as WatchUi.MenuItem {
         if (kind == 0) {
-            return new WatchUi.IconMenuItem(label, sub, id, new FaceColorDot(FaceOptions.COLOR_VALUES[value] as Number),
+            return new WatchUi.IconMenuItem(FaceLang.t(label), sub != null ? FaceLang.t(sub) : null, id, new FaceColorDot(FaceOptions.COLOR_VALUES[value] as Number),
                                             {:alignment => WatchUi.MenuItem.MENU_ITEM_LABEL_ALIGN_LEFT});
         }
-        return new WatchUi.MenuItem(label, sub, id, {});
+        return new WatchUi.MenuItem(FaceLang.t(label), sub != null ? FaceLang.t(sub) : null, id, {});
     }
 
     // last row of the menu: version and author (FaceInfo.mc, generated when building); selecting it does nothing
     const ABOUT = 900;
     function about() as WatchUi.MenuItem {
-        return new WatchUi.MenuItem("Versão " + FaceInfo.VERSION, "por " + FaceInfo.AUTHOR, ABOUT, {});
+        return new WatchUi.MenuItem(FaceLang.t("Versão") + " " + FaceInfo.VERSION, FaceLang.t("por") + " " + FaceInfo.AUTHOR, ABOUT, {});
     }
 }
 
@@ -169,7 +169,7 @@ class FaceSettingsDelegate extends WatchUi.Menu2InputDelegate {
         if (i == FaceMenu.ABOUT) { return; }
         var names = FaceOptions.names(FaceConfig.KINDS[i]);
         var cur = FaceOptions.get(i);
-        var sub = new WatchUi.Menu2({:title => FaceConfig.TITLES[i]});
+        var sub = new WatchUi.Menu2({:title => FaceLang.t(FaceConfig.TITLES[i] as String)});
         for (var k = 0; k < names.size(); k++) {
             sub.addItem(FaceMenu.item(FaceConfig.KINDS[i], names[k], k == cur ? "Atual" : null, k, k));
         }
@@ -195,7 +195,7 @@ class FaceOptionDelegate extends WatchUi.Menu2InputDelegate {
     function onSelect(item) {
         var v = item.getId() as Number;
         FaceOptions.set(idx, v);
-        parentItem.setSubLabel(FaceOptions.names(FaceConfig.KINDS[idx])[v]);
+        parentItem.setSubLabel(FaceLang.t(FaceOptions.names(FaceConfig.KINDS[idx])[v]));
         if (parentItem instanceof WatchUi.IconMenuItem) { parentItem.setIcon(new FaceColorDot(FaceOptions.COLOR_VALUES[v])); }
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);

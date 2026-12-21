@@ -17,6 +17,7 @@
             <iq:product id="enduro3"/>
         </iq:products>
         <iq:permissions>
+            <iq:uses-permission id="ComplicationSubscriber"/>
             <iq:uses-permission id="SensorHistory"/>
         </iq:permissions>
         <iq:languages>

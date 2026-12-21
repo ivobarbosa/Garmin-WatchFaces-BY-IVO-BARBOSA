@@ -64,7 +64,7 @@ class BasaltoHourFont {
 class BasaltoSettingsMenu extends FaceSettingsMenu {
     function initialize() {
         FaceSettingsMenu.initialize();
-        addItem(new WatchUi.MenuItem(BasaltoOptions.TITLE, BasaltoOptions.names()[BasaltoOptions.font()], BasaltoOptions.MENU_FONT, {}));
+        addItem(new WatchUi.MenuItem(FaceLang.t(BasaltoOptions.TITLE), FaceLang.t(BasaltoOptions.names()[BasaltoOptions.font()]), BasaltoOptions.MENU_FONT, {}));
     }
 }
 
@@ -80,9 +80,9 @@ class BasaltoSettingsDelegate extends FaceSettingsDelegate {
         }
         var names = BasaltoOptions.names();
         var cur = BasaltoOptions.font();
-        var sub = new WatchUi.Menu2({:title => BasaltoOptions.TITLE});
+        var sub = new WatchUi.Menu2({:title => FaceLang.t(BasaltoOptions.TITLE)});
         for (var k = 0; k < names.size(); k++) {
-            sub.addItem(new WatchUi.MenuItem(names[k], k == cur ? "Atual" : null, k, {}));
+            sub.addItem(new WatchUi.MenuItem(FaceLang.t(names[k]), k == cur ? FaceLang.t("Atual") : null, k, {}));
         }
         sub.setFocus(cur);
         WatchUi.pushView(sub, new BasaltoFontDelegate(item), WatchUi.SLIDE_LEFT);
@@ -100,7 +100,7 @@ class BasaltoFontDelegate extends WatchUi.Menu2InputDelegate {
     function onSelect(item) {
         var v = item.getId() as Number;
         BasaltoOptions.setFont(v);
-        parentItem.setSubLabel(BasaltoOptions.names()[v]);
+        parentItem.setSubLabel(FaceLang.t(BasaltoOptions.names()[v]));
         WatchUi.requestUpdate();
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
