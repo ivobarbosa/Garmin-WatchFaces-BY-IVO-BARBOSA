@@ -1,0 +1,39 @@
+APP NAME
+Dupla
+
+CATEGORY
+Data Field
+
+DESCRIPTION (PT)
+Dupla junta num so campo de dados dois dos campos gratuitos Prova, Subida e Abastece. A Garmin so aceita 2 campos Connect IQ por atividade: com a Dupla cabem mais dados.
+
+Escolhes o que aparece em cima e em baixo:
+- Prova: tempo previsto ate a meta, hora de chegada e diferenca para o objetivo
+- Subida: metros que faltam subir, VAM, inclinacao e tempo ate ao cume
+- Abastece: contagem para o proximo gel e para a agua, com vibracao e som diferentes para o gel e para a agua (sabes qual e sem olhar), repetidos 30 s depois; o som precisa dos sons de alerta ligados no relogio
+
+Usa-a num ecra de dados com 1 campo. Em meio ecra mostra os dois numeros lado a lado; mais pequeno, so o de cima.
+As definicoes estao no relogio e na app Connect IQ. Textos em portugues e ingles.
+
+Criado por Ivo Barbosa.
+Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+DESCRIPTION (EN)
+Dupla puts two of the free data fields Prova, Subida and Abastece in a single one. Garmin takes only 2 Connect IQ fields per activity: with Dupla more data fits.
+
+Choose what is shown at the top and at the bottom:
+- Prova: predicted finish time, arrival clock time and difference to your goal
+- Subida: metres still to climb, VAM, grade and time to the summit
+- Abastece: countdown to the next gel and drink, with a different vibration and sound for gel and for water (you know which one without looking), repeated 30 s later; the sound needs the alert tones turned on in the watch
+
+Use it on a data screen with 1 field. In a half screen it shows both numbers side by side; in a smaller one, only the top field.
+Settings on the watch and in the Connect IQ app. Texts in Portuguese and English.
+
+Created by Ivo Barbosa.
+Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+
+RELEASE NOTES
+1.0.0 - First version.
+
+RELEASE NOTES (PT)
+1.0.0 - Primeira versao.

@@ -1,0 +1,8 @@
+<strings>
+    <string id="AppName">Abastece</string>
+    <string id="T_Gel">Gel ou comida a cada (minutos, 0 = desligado)</string>
+    <string id="T_Agua">Água a cada (minutos, 0 = desligado)</string>
+    <string id="T_Vibrar">Vibrar no aviso</string>
+    <string id="T_Som">Som no aviso (precisa dos sons de alerta ligados no relógio)</string>
+    <string id="T_Repetir">Repetir o aviso 30 s depois</string>
+</strings>

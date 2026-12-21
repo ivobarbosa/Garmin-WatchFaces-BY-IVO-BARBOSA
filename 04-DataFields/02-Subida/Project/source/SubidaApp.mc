@@ -11,6 +11,13 @@ class SubidaApp extends Application.AppBase {
     function onStart(state) { FaceInfo.store(); }
     function onStop(state) { }
     function getInitialView() { var v = new SubidaView(); view = v; return [ v ]; }
+    // settings on the watch (DFSettings.mc)
+    function getSettingsView() {
+        return [ new DFMenu("Subida")
+            .number("AltitudeCume", DF.t("Altitude do cume", "Summit altitude"), "9999", "m")
+            .number("DesnivelM", DF.t("Ou desnível D+", "Or elevation gain"), "99999", "m")
+            .about(), new DFMenuDelegate() ];
+    }
     function onSettingsChanged() {
         if (view != null) { (view as SubidaView).readSettings(); }
         WatchUi.requestUpdate();

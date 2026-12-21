@@ -1,0 +1,17 @@
+<strings>
+    <string id="AppName">Dupla</string>
+    <string id="T_EmCima">Campo em cima</string>
+    <string id="T_EmBaixo">Campo em baixo</string>
+    <string id="O_Prova">Prova</string>
+    <string id="O_Subida">Subida</string>
+    <string id="O_Abastece">Abastece</string>
+    <string id="T_Distancia">Distância da prova em km (0 = usa o percurso a navegar)</string>
+    <string id="T_Desnivel">Desnível positivo da prova em metros (D+)</string>
+    <string id="T_Objetivo">Objetivo de tempo, h:mm (ex.: 4:30; vazio = sem objetivo)</string>
+    <string id="T_Cume">Altitude do cume em metros (0 = não usar)</string>
+    <string id="T_Gel">Gel ou comida a cada (minutos, 0 = desligado)</string>
+    <string id="T_Agua">Água a cada (minutos, 0 = desligado)</string>
+    <string id="T_Vibrar">Vibrar no aviso</string>
+    <string id="T_Som">Som no aviso (precisa dos sons de alerta ligados no relógio)</string>
+    <string id="T_Repetir">Repetir o aviso 30 s depois</string>
+</strings>

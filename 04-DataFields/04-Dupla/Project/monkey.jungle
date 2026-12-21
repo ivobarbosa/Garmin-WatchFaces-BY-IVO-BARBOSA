@@ -1,0 +1,3 @@
+project.manifest = manifest.xml
+# the views of the other three data fields, shared and not copied
+base.sourcePath = source;../../01-Prova/Project/source/ProvaView.mc;../../02-Subida/Project/source/SubidaView.mc;../../03-Abastece/Project/source/AbasteceView.mc

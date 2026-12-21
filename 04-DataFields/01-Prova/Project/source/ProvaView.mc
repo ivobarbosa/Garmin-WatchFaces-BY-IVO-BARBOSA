@@ -3,7 +3,7 @@
 //
 // Predicted finish uses "km-esforço" (effort km = km + D+/100), fairer than flat pace on trails:
 // pace so far per effort km x effort km still to go. The race (distance, D+, goal) is set in the phone app;
-// without a distance it uses the distance to the end of the course being navigated (flat pace).
+// without a distance it uses the distance to the end of the course being navigated and the D+, if set.
 import Toybox.Activity;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -63,7 +63,9 @@ class ProvaView extends WatchUi.DataField {
             effLeft = effTotal - effDone;
             if (effLeft < 0.0) { effLeft = 0.0; }
         } else if (info.distanceToDestination != null) {
-            effLeft = (info.distanceToDestination as Float) / 1000.0;
+            // course being navigated: distance to its end, plus what is left of the D+ typed in the settings
+            var upLeft = raceUp - up;
+            effLeft = (info.distanceToDestination as Float) / 1000.0 + (upLeft > 0.0 ? upLeft / 100.0 : 0.0);
             effTotal = effDone + effLeft;
         } else {
             effTotal = 0.0;
@@ -103,50 +105,75 @@ class ProvaView extends WatchUi.DataField {
         if (size < 2) {
             // half screen or smaller: label, finish time and goal difference
             var y = h / 2;
-            DF.text(dc, x, (size == 1) ? h * 22 / 100 : h * 18 / 100, Graphics.FONT_XTINY, "CHEGADA", DF.grey());
+            DF.text(dc, x, (size == 1) ? h * 22 / 100 : h * 18 / 100, Graphics.FONT_XTINY, DF.t("CHEGADA", "FINISH"), DF.grey());
             DF.numUnit(dc, x, y, (size == 1) ? Graphics.FONT_NUMBER_MEDIUM : Graphics.FONT_NUMBER_MILD, big[0],
                        Graphics.FONT_XTINY, big[1], DF.fg(), DF.grey());
             if (size == 1) {
                 var d = goalTxt(finish);
                 if (d != null) { DF.text(dc, x, h * 80 / 100, Graphics.FONT_XTINY, d[0] as String, d[1] as Number); }
-                else if (remain >= 0) { DF.text(dc, x, h * 80 / 100, Graphics.FONT_XTINY, "às " + DF.clock(Time.now().add(new Time.Duration(remain))), DF.grey()); }
+                else if (remain >= 0) { DF.text(dc, x, h * 80 / 100, Graphics.FONT_XTINY, DF.t("às ", "at ") + DF.clock(Time.now().add(new Time.Duration(remain))), DF.grey()); }
             }
             return;
         }
 
         // whole screen (260 px design scaled to this field)
-        DF.text(dc, x, DF.s(40, h), Graphics.FONT_XTINY, "CHEGADA PREVISTA", DF.grey());
-        DF.numUnit(dc, x, DF.s(82, h), Graphics.FONT_NUMBER_HOT, big[0], Graphics.FONT_TINY, big[1], DF.fg(), DF.grey());
+        DF.text(dc, x, DF.s(32, h), Graphics.FONT_XTINY, DF.t("CHEGADA PREVISTA", "PREDICTED FINISH"), DF.grey());
+        DF.numUnit(dc, x, DF.s(70, h), Graphics.FONT_NUMBER_HOT, big[0], Graphics.FONT_TINY, big[1], DF.fg(), DF.grey());
 
         var line2 = "";
-        if (remain >= 0) { line2 = "às " + DF.clock(Time.now().add(new Time.Duration(remain))); }
-        else if (effTotal <= 0.0) { line2 = "define a prova na app"; }
-        else { line2 = "a calcular..."; }
-        DF.text(dc, x, DF.s(118, h), Graphics.FONT_TINY, line2, DF.grey());
+        if (remain >= 0) { line2 = DF.t("às ", "at ") + DF.clock(Time.now().add(new Time.Duration(remain))); }
+        else if (effTotal <= 0.0) { line2 = DF.t("define a prova", "set up the race"); }
+        else { line2 = DF.t("a calcular...", "calculating..."); }
+        DF.text(dc, x, DF.s(111, h), Graphics.FONT_TINY, line2, DF.grey());
 
         var g = goalTxt(finish);
-        if (g != null) { DF.pill(dc, x, DF.s(142, h), Graphics.FONT_XTINY, g[0] as String, g[1] as Number); }
+        if (g != null) { DF.pill(dc, x, DF.s(135, h), Graphics.FONT_XTINY, g[0] as String, g[1] as Number); }
 
         // progress in effort km
         if (effTotal > 0.0) {
             var bw = DF.s(140, h);
-            DF.bar(dc, x - bw / 2, DF.s(160, h), bw, DF.s(7, h), effDone / effTotal, DF.teal());
-            DF.text(dc, x, DF.s(178, h), Graphics.FONT_XTINY, DF.dec1(effDone) + " de " + DF.dec1(effTotal) + " km-esf.", DF.grey());
+            DF.bar(dc, x - bw / 2, DF.s(153, h), bw, DF.s(7, h), effDone / effTotal, DF.teal());
+            DF.text(dc, x, DF.s(170, h), Graphics.FONT_XTINY, DF.dec1(effDone) + DF.t(" de ", " of ") + DF.dec1(effTotal) + DF.t(" km-esf.", " effort km"), DF.grey());
         }
 
         // daylight and battery
         var sun = sunTxt();
-        if (sun != null) { dotLine(dc, x, DF.s(200, h), sun[0] as String, sun[1] as Number); }
+        if (sun != null) { dotLine(dc, x, DF.s(190, h), sun[0] as String, sun[1] as Number); }
         var b = batTxt();
-        dotLine(dc, x, DF.s(222, h), b[0] as String, b[1] as Number);
+        dotLine(dc, x, DF.s(211, h), b[0] as String, b[1] as Number);
+    }
+
+    // the same in half a screen, for Dupla: [label, colour, number, unit, colour, line 1, colour, line 2 (shorter), colour]
+    function half() as Array {
+        var finish = (remain >= 0) ? elapsed + remain : -1;
+        var big = (finish >= 0) ? DF.dur(finish) : ["--", ""];
+        var l1 = (effTotal <= 0.0) ? DF.t("define a prova", "set up the race") : DF.t("a calcular...", "calculating...");
+        var c1 = DF.grey();
+        if (finish >= 0) {
+            l1 = DF.t("às ", "at ") + DF.clock(Time.now().add(new Time.Duration(remain)));
+            if (goalMin > 0.0) {
+                var d = finish - (goalMin * 60).toNumber();
+                l1 += (d <= 0) ? " · -" + DF.durTxt(-d) : " · +" + DF.durTxt(d);
+                c1 = (d <= 0) ? DF.green() : DF.red();
+            }
+        }
+        // second line: a warning when there is one, otherwise the progress
+        var l2 = (effTotal > 0.0) ? DF.dec1(effDone) + DF.t(" de ", " of ") + DF.dec1(effTotal) : "";
+        var c2 = DF.grey();
+        if (remain >= 0 && batRate > 0.0 && bat / batRate * 3600.0 < remain) {
+            l2 = DF.t("bateria não chega", "battery too low"); c2 = DF.red();
+        } else if (remain >= 0 && sunset != null && (sunset as Time.Moment).value() - Time.now().value() < remain) {
+            l2 = DF.t("chegas de noite", "finish in the dark"); c2 = DF.orange();
+        }
+        return [DF.t("CHEGADA", "FINISH"), DF.grey(), big[0], big[1], DF.fg(), l1, c1, l2, c2];
     }
 
     // difference to the goal: ["−6 min vs objetivo", colour] or null
     function goalTxt(finish as Number) as Array? {
         if (goalMin <= 0.0 || finish < 0) { return null; }
         var d = finish - (goalMin * 60).toNumber();
-        if (d <= 0) { return ["-" + DF.durTxt(-d) + " vs objetivo", DF.green()]; }
-        return ["+" + DF.durTxt(d) + " vs objetivo", DF.red()];
+        if (d <= 0) { return ["-" + DF.durTxt(-d) + DF.t(" vs objetivo", " vs goal"), DF.green()]; }
+        return ["+" + DF.durTxt(d) + DF.t(" vs objetivo", " vs goal"), DF.red()];
     }
 
     // daylight: before the prediction exists, time to sunset; then whether the finish is before dark
@@ -155,23 +182,23 @@ class ProvaView extends WatchUi.DataField {
         var now = Time.now();
         var toDark = (sunset as Time.Moment).value() - now.value();
         if (remain < 0) {
-            if (toDark <= 0) { return ["já é noite", DF.grey()]; }
-            return ["pôr do sol em " + DF.durTxt(toDark), DF.orange()];
+            if (toDark <= 0) { return [DF.t("já é noite", "already dark"), DF.grey()]; }
+            return [DF.t("pôr do sol em ", "sunset in ") + DF.durTxt(toDark), DF.orange()];
         }
-        if (toDark <= 0) { return ["já é noite", DF.grey()]; }
+        if (toDark <= 0) { return [DF.t("já é noite", "already dark"), DF.grey()]; }
         var diff = toDark - remain;
-        if (diff >= 0) { return ["chegas " + DF.durTxt(diff) + " antes do escuro", DF.green()]; }
-        return ["chegas " + DF.durTxt(-diff) + " depois do escuro", DF.red()];
+        if (diff >= 0) { return [DF.durTxt(diff) + DF.t(" antes do escuro", " before dark"), DF.green()]; }
+        return [DF.durTxt(-diff) + DF.t(" depois do escuro", " after dark"), DF.red()];
     }
 
     // battery: whether it lasts to the finish at the drain measured so far
     function batTxt() as Array {
         var pct = bat.toNumber().toString() + "%";
-        if (batRate <= 0.0) { return ["bateria " + pct, DF.grey()]; }
+        if (batRate <= 0.0) { return [DF.t("bateria ", "battery ") + pct, DF.grey()]; }
         var left = (bat / batRate * 3600.0).toNumber();
-        if (remain < 0) { return ["bateria " + pct + " · dá " + DF.durTxt(left), DF.grey()]; }
-        if (left >= remain) { return ["bateria " + pct + " · chega", DF.green()]; }
-        return ["bateria " + pct + " · não chega", DF.red()];
+        if (remain < 0) { return [DF.t("bateria ", "battery ") + pct + DF.t(" · dá ", " · lasts ") + DF.durTxt(left), DF.grey()]; }
+        if (left >= remain) { return [DF.t("bateria ", "battery ") + pct + DF.t(" · chega", " · enough"), DF.green()]; }
+        return [DF.t("bateria ", "battery ") + pct + DF.t(" · não chega", " · too low"), DF.red()];
     }
 
     // small coloured dot + text, centred

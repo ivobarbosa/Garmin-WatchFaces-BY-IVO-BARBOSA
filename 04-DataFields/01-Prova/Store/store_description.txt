@@ -15,7 +15,7 @@ Prova e um campo de dados para provas de trilho e corrida, pensado para relogios
 - A ecra inteiro mostra tudo; em meio ecra ou menos mostra o tempo previsto
 
 Na app Connect IQ defines a distancia, o desnivel positivo (D+) e o objetivo (h:mm).
-Sem distancia, usa a distancia ate ao fim do percurso que estiveres a navegar.
+Sem distancia, usa a distancia ate ao fim do percurso que estiveres a navegar, e conta com o D+ se o definires.
 A previsao aparece depois do primeiro minuto. A bateria precisa de 10 minutos de prova.
 
 Criado por Ivo Barbosa.
@@ -32,7 +32,7 @@ Prova is a data field for trail and road races, designed for round watches with 
 - Full screen shows everything; half screen or smaller shows the predicted time
 
 In the Connect IQ app set the race distance, elevation gain (D+) and goal (h:mm).
-Without a distance it uses the distance to the end of the course you are navigating.
+Without a distance it uses the distance to the end of the course you are navigating, and counts the D+ if you set it.
 The prediction appears after the first minute. The battery check needs 10 minutes of racing.
 
 Created by Ivo Barbosa.

@@ -1,0 +1,5 @@
+<strings>
+    <string id="AppName">Subida</string>
+    <string id="T_Cume">Altitude do cume em metros (0 = não usar)</string>
+    <string id="T_Desnivel">Ou desnível positivo total em metros (D+), usado quando não há cume</string>
+</strings>

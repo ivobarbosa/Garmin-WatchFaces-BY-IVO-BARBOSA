@@ -1,0 +1,43 @@
+<settings>
+    <setting propertyKey="@Properties.EmCima" title="@Strings.T_EmCima">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.O_Prova</listEntry>
+            <listEntry value="1">@Strings.O_Subida</listEntry>
+            <listEntry value="2">@Strings.O_Abastece</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.EmBaixo" title="@Strings.T_EmBaixo">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.O_Prova</listEntry>
+            <listEntry value="1">@Strings.O_Subida</listEntry>
+            <listEntry value="2">@Strings.O_Abastece</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.DistanciaKm" title="@Strings.T_Distancia">
+        <settingConfig type="numeric" min="0" max="1000" />
+    </setting>
+    <setting propertyKey="@Properties.DesnivelM" title="@Strings.T_Desnivel">
+        <settingConfig type="numeric" min="0" max="30000" />
+    </setting>
+    <setting propertyKey="@Properties.Objetivo" title="@Strings.T_Objetivo">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+    <setting propertyKey="@Properties.AltitudeCume" title="@Strings.T_Cume">
+        <settingConfig type="numeric" min="0" max="9000" />
+    </setting>
+    <setting propertyKey="@Properties.GelMin" title="@Strings.T_Gel">
+        <settingConfig type="numeric" min="0" max="240" />
+    </setting>
+    <setting propertyKey="@Properties.AguaMin" title="@Strings.T_Agua">
+        <settingConfig type="numeric" min="0" max="240" />
+    </setting>
+    <setting propertyKey="@Properties.Vibrar" title="@Strings.T_Vibrar">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Som" title="@Strings.T_Som">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Repetir" title="@Strings.T_Repetir">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

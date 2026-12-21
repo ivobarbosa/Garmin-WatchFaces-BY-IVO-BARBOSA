@@ -1,0 +1,13 @@
+<properties>
+    <property id="EmCima" type="number">0</property>
+    <property id="EmBaixo" type="number">1</property>
+    <property id="DistanciaKm" type="float">0</property>
+    <property id="DesnivelM" type="number">0</property>
+    <property id="Objetivo" type="string"></property>
+    <property id="AltitudeCume" type="number">0</property>
+    <property id="GelMin" type="number">30</property>
+    <property id="AguaMin" type="number">15</property>
+    <property id="Vibrar" type="boolean">true</property>
+    <property id="Som" type="boolean">true</property>
+    <property id="Repetir" type="boolean">true</property>
+</properties>

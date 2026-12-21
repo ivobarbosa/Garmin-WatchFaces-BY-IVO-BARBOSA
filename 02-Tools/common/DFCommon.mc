@@ -18,7 +18,7 @@ module DF {
     var dark as Boolean = true;
     function setBackground(bg as Number) as Void { dark = (bg != Graphics.COLOR_WHITE); }
     function fg() as Number { return dark ? 0xFFFFFF : 0x000000; }
-    function grey() as Number { return dark ? 0xAAAAAA : 0x555555; }
+    function grey() as Number { return dark ? 0xAAAAAA : 0x000000; }   // grey text is hard to read on white (seen on the watch)
     function track() as Number { return dark ? 0x555555 : 0xAAAAAA; }
     function green() as Number { return dark ? 0x00FF55 : 0x00AA00; }
     function red() as Number { return dark ? 0xFF5555 : 0xAA0000; }
@@ -67,6 +67,10 @@ module DF {
     }
 
     // ---- text ----
+    // Portuguese on a watch set to Portuguese, English on the others
+    function t(pt as String, en as String) as String {
+        return System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR ? pt : en;
+    }
     // duration for a number font: [text, unit] - "4:12" "h" or "47" "min"
     function dur(sec as Number) as Array<String> {
         if (sec < 0) { sec = 0; }
@@ -95,10 +99,10 @@ module DF {
         if (!System.getDeviceSettings().is24Hour) { suf = h < 12 ? "a" : "p"; h = h % 12; if (h == 0) { h = 12; } }
         return h.toString() + ":" + (c.min as Number).format("%02d") + suf;
     }
-    // number with one decimal and a comma: "23,4"
+    // number with one decimal: "23,4" in Portuguese, "23.4" in English
     function dec1(v as Float) as String {
-        var t = Math.round(v * 10).toNumber();
-        return (t / 10).toString() + "," + (t % 10).toString();
+        var n = Math.round(v * 10).toNumber();
+        return (n / 10).toString() + t(",", ".") + (n % 10).toString();
     }
 
     // ---- sun ----

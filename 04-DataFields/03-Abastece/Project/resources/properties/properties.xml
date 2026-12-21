@@ -2,4 +2,6 @@
     <property id="GelMin" type="number">30</property>
     <property id="AguaMin" type="number">15</property>
     <property id="Vibrar" type="boolean">true</property>
+    <property id="Som" type="boolean">true</property>
+    <property id="Repetir" type="boolean">true</property>
 </properties>

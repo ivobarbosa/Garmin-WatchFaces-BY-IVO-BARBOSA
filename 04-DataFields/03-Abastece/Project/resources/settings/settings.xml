@@ -8,4 +8,10 @@
     <setting propertyKey="@Properties.Vibrar" title="@Strings.T_Vibrar">
         <settingConfig type="boolean" />
     </setting>
+    <setting propertyKey="@Properties.Som" title="@Strings.T_Som">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.Repetir" title="@Strings.T_Repetir">
+        <settingConfig type="boolean" />
+    </setting>
 </settings>

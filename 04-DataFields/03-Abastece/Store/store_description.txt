@@ -9,11 +9,13 @@ Abastece e um campo de dados que te lembra de comer e beber durante treinos e pr
 
 - Contagem para o proximo gel (ou comida) e para a proxima agua
 - Vibra e apita quando e hora, com aviso no ecra
+- Gel e agua tem vibracao e som diferentes: sabes qual e sem olhar (gel: 2 vibracoes longas e 3 notas a subir; agua: 3 vibracoes curtas e 2 notas graves)
+- O aviso repete-se 30 s depois, para nao passar despercebido
 - Numero do gel e calorias gastas
 - Segue o cronometro da atividade: para quando paras
 - A ecra inteiro mostra tudo; em meio ecra ou menos mostra o proximo aviso
 
-Na app Connect IQ defines os intervalos (minutos; 0 desliga) e se queres vibracao e som.
+Na app Connect IQ defines os intervalos (minutos; 0 desliga) e se queres vibracao, som e a repeticao. O som precisa dos sons de alerta ligados no relogio.
 
 Criado por Ivo Barbosa.
 Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
@@ -23,11 +25,13 @@ Abastece is a data field that reminds you to eat and drink during long workouts 
 
 - Countdown to the next gel (or food) and the next drink
 - Vibrates and beeps when it is time, with an on-screen banner
+- Gel and water have different vibrations and sounds, so you know which one it is without looking (gel: 2 long vibrations and 3 rising notes; water: 3 short vibrations and 2 low notes)
+- The alert repeats 30 s later, so you do not miss it
 - Gel number and calories burned
 - Follows the activity timer: pauses when you pause
 - Full screen shows everything; half screen or smaller shows the next reminder
 
-In the Connect IQ app set the intervals (minutes; 0 turns one off) and whether you want vibration and sound.
+In the Connect IQ app set the intervals (minutes; 0 turns one off) and whether you want vibration, sound and the repeat. The sound needs the alert tones turned on in the watch.
 
 Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA

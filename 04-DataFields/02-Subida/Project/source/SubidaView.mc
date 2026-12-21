@@ -61,6 +61,14 @@ class SubidaView extends WatchUi.DataField {
         if (alt == null) { return; }
         var a = alt as Float;
         var running = (info.timerTime != null && (info.timerTime as Number) > 0);
+        // a jump of more than 30 m in one second is the watch calibrating the altitude, not climbing: start again
+        if (altCount > 0) {
+            var prev = altBuf[(altIdx - 1 + VAM_SPAN) % VAM_SPAN];
+            if (prev != null && (a - (prev as Float)).abs() > 30.0) {
+                altCount = 0; vam = null; grade = null;
+                onTimerReset();
+            }
+        }
         if (running && altStart == null) { altStart = a; }
 
         // VAM: altitude change over the last minute
@@ -135,15 +143,15 @@ class SubidaView extends WatchUi.DataField {
             var ly = (size == 1) ? h * 22 / 100 : h * 18 / 100;
             if (l != null) {
                 var lt = ((l as Float) <= 0.0) ? "0" : Math.round(l as Float).toNumber().toString();
-                DF.text(dc, x, ly, Graphics.FONT_XTINY, "FALTA SUBIR", DF.grey());
+                DF.text(dc, x, ly, Graphics.FONT_XTINY, DF.t("FALTA SUBIR", "TO CLIMB"), DF.grey());
                 DF.numUnit(dc, x, y, bigF, lt, Graphics.FONT_XTINY, "m", DF.fg(), DF.grey());
                 if (size == 1) {
                     var e = eta();
-                    var s2 = "VAM " + vTxt + " · " + gTxt + "%" + ((e >= 0) ? " · " + DF.durTxt(e) : "");
+                    var s2 = "VAM " + vTxt + " · " + ((e >= 0) ? DF.durTxt(e) : gTxt + "%");
                     DF.text(dc, x, h * 80 / 100, Graphics.FONT_XTINY, s2, DF.orange());
                 }
             } else {
-                DF.text(dc, x, ly, Graphics.FONT_XTINY, "INCLINAÇÃO", DF.grey());
+                DF.text(dc, x, ly, Graphics.FONT_XTINY, DF.t("INCLINAÇÃO", "GRADE"), DF.grey());
                 DF.numUnit(dc, x, y, bigF, gTxt, Graphics.FONT_TINY, "%", DF.fg(), DF.grey());
                 if (size == 1) { DF.text(dc, x, h * 80 / 100, Graphics.FONT_XTINY, "VAM " + vTxt + " m/h", DF.orange()); }
             }
@@ -153,22 +161,39 @@ class SubidaView extends WatchUi.DataField {
         if (l != null) {
             DF.ring(dc, progress(), DF.orange(), DF.s(10, h));
             var done = (l as Float) <= 0.0;
-            DF.text(dc, x, DF.s(52, h), Graphics.FONT_XTINY, done ? "NO CUME!" : "FALTA SUBIR", done ? DF.green() : DF.grey());
-            DF.numUnit(dc, x, DF.s(90, h), Graphics.FONT_NUMBER_HOT, done ? "0" : Math.round(l as Float).toNumber().toString(),
+            DF.text(dc, x, DF.s(46, h), Graphics.FONT_XTINY, done ? DF.t("NO CUME!", "SUMMIT!") : DF.t("FALTA SUBIR", "TO CLIMB"), done ? DF.green() : DF.grey());
+            DF.numUnit(dc, x, DF.s(88, h), Graphics.FONT_NUMBER_HOT, done ? "0" : Math.round(l as Float).toNumber().toString(),
                        Graphics.FONT_TINY, "m", DF.fg(), DF.grey());
             // three columns: VAM, grade, time to the summit
             var e = eta();
-            col(dc, x - DF.s(62, h), DF.s(134, h), "VAM", vTxt, DF.fg());
-            col(dc, x, DF.s(134, h), "INCL.", gTxt + "%", DF.fg());
-            col(dc, x + DF.s(62, h), DF.s(134, h), "NO CUME", (e >= 0) ? DF.durTxt(e) : "--", DF.orange());
+            col(dc, x - DF.s(70, h), DF.s(134, h), "VAM m/h", vTxt, DF.fg());
+            col(dc, x - DF.s(8, h), DF.s(134, h), DF.t("INCL.", "GRADE"), gTxt + "%", DF.fg());
+            col(dc, x + DF.s(62, h), DF.s(134, h), DF.t("NO CUME", "SUMMIT"), (e >= 0) ? DF.durTxt(e) : "--", DF.orange());
             profile(dc, x - DF.s(70, h), DF.s(176, h), DF.s(140, h), DF.s(40, h));
         } else {
-            DF.text(dc, x, DF.s(44, h), Graphics.FONT_XTINY, "INCLINAÇÃO", DF.grey());
-            DF.numUnit(dc, x, DF.s(84, h), Graphics.FONT_NUMBER_HOT, gTxt, Graphics.FONT_MEDIUM, "%", DF.fg(), DF.grey());
-            DF.text(dc, x, DF.s(120, h), Graphics.FONT_TINY, "VAM " + vTxt + " m/h", DF.orange());
-            profile(dc, x - DF.s(90, h), DF.s(142, h), DF.s(180, h), DF.s(70, h));
-            DF.text(dc, x, DF.s(226, h), Graphics.FONT_XTINY, "últimos 2 km", DF.grey());
+            DF.text(dc, x, DF.s(38, h), Graphics.FONT_XTINY, DF.t("INCLINAÇÃO", "GRADE"), DF.grey());
+            DF.numUnit(dc, x, DF.s(78, h), Graphics.FONT_NUMBER_HOT, gTxt, Graphics.FONT_MEDIUM, "%", DF.fg(), DF.grey());
+            DF.text(dc, x, DF.s(127, h), Graphics.FONT_TINY, "VAM " + vTxt + " m/h", DF.orange());
+            profile(dc, x - DF.s(90, h), DF.s(148, h), DF.s(180, h), DF.s(64, h));
+            DF.text(dc, x, DF.s(226, h), Graphics.FONT_XTINY, DF.t("últimos 2 km", "last 2 km"), DF.grey());
         }
+    }
+
+    // the same in half a screen, for Dupla: [label, colour, number, unit, colour, line 1, colour, line 2 (shorter), colour]
+    function half() as Array {
+        var l = left();
+        var gTxt = (grade != null) ? Math.round(grade as Float).toNumber().toString() : "--";
+        var vTxt = (vam != null) ? Math.round(vam as Float).toNumber().toString() : "--";
+        if (l == null) {
+            return [DF.t("INCLINAÇÃO", "GRADE"), DF.grey(), gTxt, "%", DF.fg(), "VAM " + vTxt + " m/h", DF.orange(),
+                    "D+ " + up.toNumber().toString() + " m", DF.grey()];
+        }
+        var done = (l as Float) <= 0.0;
+        var e = eta();
+        return [done ? DF.t("NO CUME!", "SUMMIT!") : DF.t("FALTA SUBIR", "TO CLIMB"), done ? DF.green() : DF.grey(),
+                done ? "0" : Math.round(l as Float).toNumber().toString(), "m", DF.fg(),
+                "VAM " + vTxt + " · " + gTxt + "%", DF.orange(),
+                (e >= 0) ? DF.t("cume em ", "summit in ") + DF.durTxt(e) : "", DF.grey()];
     }
 
     // label above value
@@ -189,13 +214,13 @@ class SubidaView extends WatchUi.DataField {
         var hi = prof[0];
         for (var i = 1; i < n; i++) { if (prof[i] < lo) { lo = prof[i]; } if (prof[i] > hi) { hi = prof[i]; } }
         if (hi - lo < 20.0) { var mid = (hi + lo) / 2; lo = mid - 10.0; hi = mid + 10.0; }
-        var pts = [] as Array<Array<Numeric> >;
+        var pts = [] as Array<Graphics.Point2D>;
         var step = w.toFloat() / (PROF_N - 1);
         var xs = x0 + w - ((n - 1) * step).toNumber();     // newest point on the right
         for (var i = 0; i < n; i++) {
             pts.add([xs + (i * step).toNumber(), y0 + hh - ((prof[i] - lo) * hh / (hi - lo)).toNumber()]);
         }
-        var poly = [] as Array<Array<Numeric> >;
+        var poly = [] as Array<Graphics.Point2D>;
         poly.addAll(pts);
         poly.add([pts[n - 1][0], y0 + hh]);
         poly.add([pts[0][0], y0 + hh]);
