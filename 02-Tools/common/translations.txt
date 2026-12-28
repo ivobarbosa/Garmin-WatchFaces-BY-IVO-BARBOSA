@@ -81,6 +81,7 @@ Em baixo (Nenhum = tempo até ao nascer/pôr do sol)|Bottom (None = time to sunr
 Linha 1 à esquerda|Row 1 left
 Linha 1 à direita|Row 1 right
 Linha 2 à esquerda|Row 2 left
+Linha 2 ao centro|Row 2 centre
 Linha 2 à direita|Row 2 right
 Riscas nas horas|Hour stripes
 Ao lado da hora, esquerda|Beside the time, left

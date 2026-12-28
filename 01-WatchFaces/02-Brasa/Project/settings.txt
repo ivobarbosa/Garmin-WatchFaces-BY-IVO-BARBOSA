@@ -7,4 +7,6 @@ CorDestaque|Cor de destaque (dia e segundos)|color|1
 Dado1|Dado à esquerda|data|5
 Dado2|Dado ao centro|data|1
 Dado3|Dado à direita|data|0
+Dado4|Linha 2 à esquerda|data|2
+Dado5|Linha 2 ao centro|data|8
 Anel|Anel de marcas|arc|1

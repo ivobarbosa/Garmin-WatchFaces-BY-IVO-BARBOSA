@@ -48,6 +48,8 @@ module FaceLang {
             "Nenhum" => "None",
             "Dado ao centro" => "Centre field",
             "Dado à direita" => "Right field",
+            "Linha 2 à esquerda" => "Row 2 left",
+            "Linha 2 ao centro" => "Row 2 centre",
             "Anel de marcas" => "Tick ring",
             "Objetivo de passos" => "Step goal"
         };
