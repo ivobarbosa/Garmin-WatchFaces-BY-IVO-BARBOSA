@@ -10,9 +10,9 @@ Mostrador outdoor com numeros LCD e muita informacao num so ecra, pensado para r
 - Hora em LCD por segmentos, segundos com o pulso levantado
 - Dias da semana e data
 - Arcos de bateria e de progresso de passos
-- Passos, frequencia cardiaca, Body Battery e calorias
+- Passos, frequencia cardiaca (bpm), Body Battery e calorias (kcal), cada um com a sua barra
 - Perfil de elevacao das ultimas 4 horas e altitude
-- Bluetooth, notificacoes e bateria
+- Rodape com notificacoes, bateria e % do objetivo de passos; estado do Bluetooth
 - Personalizavel no relogio: cores das horas, minutos e destaque; dado de cada posicao e de cada arco
 
 Criado por Ivo Barbosa.
@@ -24,15 +24,16 @@ Data-rich outdoor face with LCD-style numerals, designed for round watches with 
 - LCD segment time, seconds on wrist turn
 - Weekday strip and date
 - Battery and step-goal arcs
-- Steps, heart rate, Body Battery and calories
+- Steps, heart rate (bpm), Body Battery and calories (kcal), each with its own bar
 - Elevation profile for the last 4 hours and altitude
-- Bluetooth, notifications and battery
+- Bottom row with notifications, battery and % of the step goal; Bluetooth status
 - Customizable on the watch: hour, minute and accent colors; data shown in each slot and arc
 
 Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.1.0 - Clearer layout: units (bpm, kcal), four aligned data fields with bars, more space between values and icons, and a new bottom row with notifications, battery and % of the step goal.
 1.0.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
 1.0.2 - The colour settings on the watch show each colour next to its name. The "Garmin" time font is now called "System".
@@ -40,6 +41,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.1.0 - Layout mais claro: unidades (bpm, kcal), quatro dados alinhados com barras, mais espaço entre valores e ícones, e um rodapé novo com notificações, bateria e % do objetivo de passos.
 1.0.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
 1.0.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".

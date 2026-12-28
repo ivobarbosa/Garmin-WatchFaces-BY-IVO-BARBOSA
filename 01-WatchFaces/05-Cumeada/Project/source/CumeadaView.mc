@@ -33,7 +33,7 @@ class CumeadaView extends WatchUi.WatchFace {
                          0xAAFF55, 0xFFFF00, 0xFF55AA, 0xFFFFFF, 0xFFFF00, 0x555555];
 
     // 2x2 grid positions (260 px design): [x, y] of the cell corner
-    const CELLS = [[34, 162], [138, 162], [34, 192], [138, 192]];
+    const CELLS = [[32, 157], [125, 157], [32, 187], [125, 187]];
 
     const WAVE = [[-8, 0], [-7, 4], [-5, 3], [-4, -2], [-3, -4], [-2, -1], [0, 3], [1, 3], [2, -1], [4, -4], [5, -2], [6, 2], [8, 4]];
     const RAYS = [[5, 0, 8, 0], [4, 4, 6, 6], [0, 5, 0, 8], [-4, 4, -6, 6], [-5, 0, -8, 0], [-4, -4, -6, -6], [0, -5, 0, -8], [4, -4, 6, -6]];
@@ -185,31 +185,91 @@ class CumeadaView extends WatchUi.WatchFace {
             var x0 = sc(CELLS[p][0]);
             var y0 = sc(CELLS[p][1]);
             var v = dataValue(t, act, stats, settings);
-            drawIcon(dc, t, x0 + sc(8), y0 - 1);
+            drawIcon(dc, t, x0 + sc(8), y0);
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x0 + sc(20), y0, Graphics.FONT_SMALL, v[0], lm);
-            if (v[1] != null) { drawBar(dc, x0 + sc(20), y0 + sc(12), v[1], DATA_COLORS[t]); }
+            dc.drawText(x0 + sc(19), y0, Graphics.FONT_SMALL, v[0], lm);
+            if (t == 1 || t == 3) {     // small grey unit after the value
+                var unit = t == 1 ? "bpm" : "kcal";
+                var ux = x0 + sc(19) + dc.getTextWidthInPixels(v[0], Graphics.FONT_SMALL) + 2;
+                // left out when it would touch the right arc (5 digits)
+                if (ux + dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) <= C + halfChord(ARC_R - ARC_W / 2 - 2, y0 + sc(6))) {
+                    dc.setColor(COL_GREY, Graphics.COLOR_TRANSPARENT);
+                    dc.drawText(ux, t == 1 ? y0 : y0 + 1, Graphics.FONT_XTINY, unit, lm);
+                }
+            }
+            // the same thin bar under the 4 values (only the grey track for data without a goal)
+            drawBar(dc, x0 + sc(19), y0 + sc(13), v[1] != null ? v[1] : 0.0, DATA_COLORS[t]);
         }
 
         // ---- Bluetooth (left of the elevation profile) ----
-        drawBluetooth(dc, chX0 - sc(10), sc(219), settings.phoneConnected ? COL_BLUE : COL_DARK);
+        drawBluetooth(dc, chX0 - sc(10), sc(212), settings.phoneConnected ? COL_BLUE : COL_DARK);
 
         // ---- Elevation profile + altitude ----
         drawElevation(dc, colA);
         var alt = getAltitude();
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(chX1 + sc(6), sc(219), Graphics.FONT_XTINY, alt != null ? alt.format("%d") + "m" : "--", lm);
+        dc.drawText(chX1 + sc(6), sc(211), Graphics.FONT_XTINY, alt != null ? alt.format("%d") + "m" : "--", lm);
 
-        // ---- Status: notifications and battery ----
-        var by = statusY;
-        drawIcon(dc, 10, C - sc(26), by);
-        dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - sc(17), by, Graphics.FONT_XTINY, settings.notificationCount.format("%d"), lm);
-        var batt = stats.battery;
-        var bcol = batt <= 20 ? COL_RED : 0x00FFAA;
-        drawBatteryIcon(dc, C + sc(8), by, batt, bcol);
-        dc.setColor(bcol, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C + sc(19), by, Graphics.FONT_XTINY, batt.format("%d") + "%", lm);
+        // ---- Status: notifications | data of the left arc | data of the right arc ----
+        drawStatus(dc, arcL == CumeadaOptions.DATA_NONE ? 6 : arcL, arcR == CumeadaOptions.DATA_NONE ? 0 : arcR,
+            colA, colM, act, stats, settings);
+    }
+
+    // bottom row: three groups (icon + value), centred as a whole, with thin vertical lines between them;
+    // the two arc groups have the colour of their arc (red when the battery is low)
+    function drawStatus(dc, tL, tR, colL, colR, act, stats, settings) {
+        var f = Graphics.FONT_XTINY;
+        var low = stats.battery <= 20;
+        var icons = [10, tL, tR];
+        var cols = [COL_WHITE, tL == 6 && low ? COL_RED : colL, tR == 6 && low ? COL_RED : colR];
+        var txt = [settings.notificationCount.format("%d"), arcText(tL, act, stats, settings), arcText(tR, act, stats, settings)];
+        var gap = sc(3);        // on each side of a line
+        var room = 2 * halfChord(C - 3, statusY + sc(7));
+        var total = statusWidth(dc, icons, txt, gap);
+        // long values: first less space, then without the "%" of the left group, then of the right one
+        if (total > room) { gap = 2; total = statusWidth(dc, icons, txt, gap); }
+        for (var i = 1; i < 3 && total > room; i++) {
+            var n = txt[i].length();
+            if (n > 1 && txt[i].substring(n - 1, n).equals("%")) { txt[i] = txt[i].substring(0, n - 1); }
+            total = statusWidth(dc, icons, txt, gap);
+        }
+        var x = C - total / 2;
+        for (var i = 0; i < 3; i++) {
+            var t = icons[i];
+            var iw = iconWidth(t);
+            // the stairs and the stopwatch are taller at the top: a little lower, away from the altitude
+            drawIconColor(dc, t, x + iw / 2 - 1, statusY + (t == 7 ? 2 : (t == 8 ? 1 : 0)), cols[i]);
+            dc.setColor(cols[i], Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x + iw, statusY, f, txt[i], Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+            x += iw + dc.getTextWidthInPixels(txt[i], f) + gap;
+            if (i < 2) {
+                dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(x, statusY - sc(6), 1, sc(12));
+                x += 1 + gap;
+            }
+        }
+    }
+
+    // icon width + space in the bottom row (the icons are not scaled; stress, floors and sun are wider)
+    function iconWidth(t) { return (t == 4 || t == 7 || t == 11) ? 20 : 17; }
+
+    function statusWidth(dc, icons as Array<Number>, txt as Array<String>, gap) {
+        var w = 4 * gap + 2;
+        for (var i = 0; i < 3; i++) { w += iconWidth(icons[i]) + dc.getTextWidthInPixels(txt[i], Graphics.FONT_XTINY); }
+        return w;
+    }
+
+    // half of the width of a circle of radius r (centred on the screen) at height y
+    function halfChord(r, y) {
+        var d = r * r - (y - C) * (y - C);
+        return d > 0 ? Math.sqrt(d).toNumber() : 0;
+    }
+
+    // text of an arc: data with a goal (steps, floors, intensity minutes) as a percentage of it, the others as they are
+    function arcText(t, act, stats, settings) as String {
+        var v = dataValue(t, act, stats, settings);
+        if ((t == 0 || t == 7 || t == 8) && v[1] != null) { return ((v[1] as Float) * 100).toNumber().format("%d") + "%"; }
+        return v[0] as String;
     }
 
     // ---------- Data ----------
@@ -274,6 +334,7 @@ class CumeadaView extends WatchUi.WatchFace {
         var rOut = sc(125);
         for (var i = 0; i < 120; i++) {
             var deg = i * 3;
+            if (deg > 140 && deg < 220) { continue; }      // the status row is there
             if ((deg >= 45 && deg <= 135) || (deg >= 225 && deg <= 315)) { continue; }
             var a = Math.toRadians(deg - 90);
             var major = (i % 10 == 0);
@@ -284,8 +345,8 @@ class CumeadaView extends WatchUi.WatchFace {
         }
         dc.setPenWidth(1);
         dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(C, sc(150), 1, sc(56));
-        dc.fillRectangle(C - sc(100), sc(177), sc(200), 1);
+        dc.fillRectangle(C - sc(10), sc(148), 1, sc(53));     // left of the centre: room for "kcal"
+        dc.fillRectangle(C - sc(100), sc(174), sc(200), 1);
         dc.drawLine(chX0, chYB, chX1, chYB);
     }
 
@@ -348,18 +409,20 @@ class CumeadaView extends WatchUi.WatchFace {
 
     function drawBar(dc, x, y, pct, color) {
         dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x, y, barW, 3);
+        dc.fillRectangle(x, y, barW, 2);
         if (pct > 1.0) { pct = 1.0; }
         if (pct <= 0.0) { return; }
         var w = (barW * pct).toNumber();
         if (w < 2) { w = 2; }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x, y, w, 3);
+        dc.fillRectangle(x, y, w, 2);
     }
 
     // icon of each data type, centred on (x, y)
-    function drawIcon(dc, t, x, y) {
-        dc.setColor(DATA_COLORS[t], Graphics.COLOR_TRANSPARENT);
+    function drawIcon(dc, t, x, y) { drawIconColor(dc, t, x, y, DATA_COLORS[t]); }
+
+    function drawIconColor(dc, t, x, y, color) {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         if (t == 0) {          // steps: two footprints
             dc.fillEllipse(x - 4, y - 3, 3, 5);
             dc.fillEllipse(x + 4, y + 1, 3, 5);
@@ -381,7 +444,7 @@ class CumeadaView extends WatchUi.WatchFace {
         } else if (t == 5) {   // mountain (altitude)
             dc.fillPolygon([[x - 9, y + 6], [x - 3, y - 6], [x + 1, y - 1], [x + 4, y - 4], [x + 9, y + 6]]);
         } else if (t == 6) {   // battery icon
-            drawBatteryIcon(dc, x, y, System.getSystemStats().battery, DATA_COLORS[6]);
+            drawBatteryIcon(dc, x, y, System.getSystemStats().battery, color);
         } else if (t == 7) {   // stairs (floors)
             dc.setPenWidth(2);
             var st = [[-8, 6], [-8, 1], [-3, 1], [-3, -4], [3, -4], [3, -9], [8, -9]];
@@ -428,11 +491,11 @@ class CumeadaView extends WatchUi.WatchFace {
     function drawBluetooth(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
-        dc.drawLine(x - 3, y - 4, x + 4, y + 3);
-        dc.drawLine(x + 4, y + 3, x, y + 7);
-        dc.drawLine(x, y + 7, x, y - 7);
-        dc.drawLine(x, y - 7, x + 4, y - 3);
-        dc.drawLine(x + 4, y - 3, x - 3, y + 4);
+        dc.drawLine(x - 3, y - 3, x + 3, y + 3);
+        dc.drawLine(x + 3, y + 3, x, y + 6);
+        dc.drawLine(x, y + 6, x, y - 6);
+        dc.drawLine(x, y - 6, x + 3, y - 3);
+        dc.drawLine(x + 3, y - 3, x - 3, y + 3);
         dc.setPenWidth(1);
     }
 
@@ -452,7 +515,7 @@ class CumeadaView extends WatchUi.WatchFace {
         }
         dc.setPenWidth(1);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(ep[n - 1][0], ep[n - 1][1], 3);
+        dc.fillCircle(ep[n - 1][0], ep[n - 1][1], 2);
     }
 
     // ---------- Elevation (every 10 minutes) ----------
