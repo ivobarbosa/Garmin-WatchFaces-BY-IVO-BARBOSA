@@ -46,6 +46,7 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.1.0 - Heart rate no longer sits on the line, the bell sits above the notifications and the battery icon is next to its value.
 1.0.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
@@ -54,6 +55,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.1.0 - A frequência cardíaca deixa de ficar em cima da linha, o sino fica por cima das notificações e a pilha junto do valor da bateria.
 1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.

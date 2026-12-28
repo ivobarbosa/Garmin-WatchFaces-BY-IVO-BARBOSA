@@ -106,6 +106,12 @@ class ConsoadaView extends ConsoadaScenes {
         var font = dc.getTextWidthInPixels(txt, Graphics.FONT_TINY) <= s(52) ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, s(144), font, txt, CENTRE);
+        // small label under the value, in a colour that stands out on the chosen background
+        var pt = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR;
+        var names = pt ? ["PASSOS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALTITUDE", "BATERIA", "ANDARES", "MIN INT", "DIST.", "NOTIF.", "SOLAR"]
+                       : ["STEPS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALTITUDE", "BATTERY", "FLOORS", "INT MIN", "DIST.", "NOTIF.", "SOLAR"];
+        dc.setColor(bg == 0x555555 ? COL_WHITE : 0xAAAAFF, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, s(160), Graphics.FONT_XTINY, names[t], CENTRE);
     }
 
     // ---------- Hat on the time style ----------

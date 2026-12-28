@@ -281,7 +281,14 @@ class FarolView extends WatchUi.WatchFace {
         var tb = FaceOptions.arcData(FaceConfig.ARCOBAIXO);
         if (tb == FaceOptions.DATA_NONE) { tb = 6; }
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C, s(218), Graphics.FONT_SMALL, FaceData.value(tb)[0], mm);
+        var bTxt = FaceData.value(tb)[0];
+        if (tb == 6) {      // battery: icon before the value
+            var bx = C - (dc.getTextWidthInPixels(bTxt, Graphics.FONT_SMALL) + 18) / 2;
+            dc.drawText(bx + 18, s(218), Graphics.FONT_SMALL, bTxt, lm);
+            FaceData.drawBatteryIcon(dc, bx + 6, s(218), System.getSystemStats().battery, arcColor(6));
+        } else {
+            dc.drawText(C, s(218), Graphics.FONT_SMALL, bTxt, mm);
+        }
     }
 
     // ---------- Time ----------
@@ -320,7 +327,8 @@ class FarolView extends WatchUi.WatchFace {
 
         // notification box (filled when there are notifications) and seconds below it
         var cx = x0 + wH + wC + wM + gap + wS / 2;
-        var by = C - s(14);
+        var by = C - s(6);
+        drawBell(dc, cx, by - bh / 2 - 9);
         if (notif > 0) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(cx - bw / 2, by - bh / 2, bw, bh, 3);
@@ -333,7 +341,7 @@ class FarolView extends WatchUi.WatchFace {
         dc.drawText(cx, by, nf, nTxt, mm);
         if (awake) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx, C + s(16), sf, clock.sec.format("%02d"), mm);
+            dc.drawText(cx, C + s(19), sf, clock.sec.format("%02d"), mm);
         }
     }
 
@@ -450,14 +458,33 @@ class FarolView extends WatchUi.WatchFace {
             else { FaceData.drawIcon(dc, t, ix, y); }
             txt = FaceData.value(t)[0];
         }
+        // heart rate: value + small grey unit, centred together in the cell
+        var unit = opt - 2 == 1 ? "bpm" : "";
+        var wU = unit.length() > 0 ? dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) + 3 : 0;
         var f = Graphics.FONT_MEDIUM;
-        if (dc.getTextWidthInPixels(txt, f) > s(78)) { f = Graphics.FONT_SMALL; }
-        if (dc.getTextWidthInPixels(txt, f) > s(78)) { f = Graphics.FONT_TINY; }
+        if (dc.getTextWidthInPixels(txt, f) + wU > s(76)) { f = Graphics.FONT_SMALL; }
+        if (dc.getTextWidthInPixels(txt, f) + wU > s(76)) { f = Graphics.FONT_TINY; }
+        var w = dc.getTextWidthInPixels(txt, f);
+        var x0 = vx - (w + wU) / 2;
+        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(vx, y, f, txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x0, y, f, txt, lm);
+        if (wU > 0) {
+            dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x0 + w + 3, y + s(4), Graphics.FONT_XTINY, unit, lm);
+        }
     }
 
     // ---------- Icons (pixel sizes, centred on x, y) ----------
+
+    // small grey bell above the notification box
+    function drawBell(dc, x, y) {
+        dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y - 2, 4);
+        dc.fillRectangle(x - 4, y - 2, 9, 4);
+        dc.fillRectangle(x - 6, y + 2, 13, 2);
+        dc.fillCircle(x, y + 5, 1);
+    }
 
     // horizon with a half sun and an arrow up (sunrise) or down (sunset)
     function drawSunEvent(dc, x, y, up) {

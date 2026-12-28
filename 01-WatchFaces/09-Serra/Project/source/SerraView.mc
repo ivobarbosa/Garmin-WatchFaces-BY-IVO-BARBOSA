@@ -2,7 +2,7 @@
 // Author: Ivo Barbosa
 //
 // Everything is drawn in code (no background bitmap):
-// - outer 24-hour scale (even numbers + hour ticks) with a 24 h position marker in the accent colour
+// - outer 24-hour scale (hour ticks, numbers only at 24, 06 and 18) with a 24 h position marker in the accent colour
 // - two coloured tick bands on the left and right edges that light from yellow to red as a value fills
 // - upper left: 10-segment ring around a weather icon (sun / moon / cloud / rain / snow) + temperature
 // - upper right: two data fields (heart rate and calories by default)
@@ -89,9 +89,9 @@ class SerraView extends WatchUi.WatchFace {
             var p2 = polar(deg, 129);
             hourTicks.add([p1[0], p1[1], p2[0], p2[1], even]);
         }
-        // even hour numbers (12 is left out: the altitude chart sits there)
+        // only 24, 06 and 18 (12 is left out: the altitude chart sits there)
         numPts = [] as Array<Array<Number>>;
-        for (var h = 2; h <= 24; h += 2) {
+        for (var h = 6; h <= 24; h += 6) {
             if (h == 12) { continue; }
             var p = polar(h * 15, 110);
             numPts.add([p[0], p[1], h]);
@@ -162,39 +162,33 @@ class SerraView extends WatchUi.WatchFace {
         // ---- Weather ring + temperature ----
         drawGauge(dc, s(86), s(70), FaceOptions.arcData(FaceConfig.ANEL));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(s(114), s(70), Graphics.FONT_XTINY, wxTemp != null ? wxTemp + "°" : "--", lm);
+        dc.drawText(s(59), s(70), Graphics.FONT_XTINY, wxTemp != null ? wxTemp + "°" : "--", rm);
 
-        // ---- Upper right: two data fields, right aligned with the icon on the right ----
-        var t = FaceOptions.get(FaceConfig.DIR1);
-        if (t != FaceOptions.DATA_NONE) {
-            drawIcon(dc, t, s(204), s(54));
-            dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(193), s(54), Graphics.FONT_TINY, valueText(t), rm);
-        }
-        t = FaceOptions.get(FaceConfig.DIR2);
-        if (t != FaceOptions.DATA_NONE) {
-            drawIcon(dc, t, s(204), s(82));
-            dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(193), s(82), Graphics.FONT_TINY, valueText(t), rm);
-        }
+        // ---- Upper right: two data fields, right aligned: value, small unit and icon ----
+        drawField(dc, FaceOptions.get(FaceConfig.DIR1), s(54));
+        drawField(dc, FaceOptions.get(FaceConfig.DIR2), s(82));
+        var t;
 
         // ---- Date | steps ----
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var date = (info.day_of_week as String).toUpper() + " " + (info.day as Number).format("%02d") + " " + (info.month as String).toUpper();
         dc.setColor(COL_ORANGE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - s(7), s(104), Graphics.FONT_TINY, date, rm);
+        // a wide date ("THU 17 DEC") moves the row to the right, away from the left band
+        var xd = dc.getTextWidthInPixels(date, Graphics.FONT_TINY) - s(101);
+        xd = C + (xd > 0 ? xd : 0);
+        dc.drawText(xd - s(7), s(104), Graphics.FONT_TINY, date, rm);
         dc.setColor(COL_DGREY, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(C - 1, s(95), 2, s(19));
-        drawIcon(dc, 0, C + s(15), s(105));
+        dc.fillRectangle(xd - 1, s(95), 2, s(19));
+        drawIcon(dc, 0, xd + s(15), s(105));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C + s(25), s(104), Graphics.FONT_TINY, FaceData.value(0)[0], lm);
+        dc.drawText(xd + s(25), s(104), Graphics.FONT_TINY, FaceData.value(0)[0], lm);
 
         // ---- Time (colon in the accent colour) + vertical seconds bar ----
         var ty = s(144);
         var x1 = hourFont.drawTime(dc, C, ty, FaceOptions.get(FaceConfig.LETRAHORA),
                                    FaceHourFont.hourText(clock), clock.min.format("%02d"), colH, colA, colM);
         if (awake) {
-            var bx = x1 + s(4);
+            var bx = x1 + s(8);
             var bh = s(38);
             var by = ty - bh / 2;
             dc.setColor(COL_DGREY, Graphics.COLOR_TRANSPARENT);
@@ -209,35 +203,58 @@ class SerraView extends WatchUi.WatchFace {
         // ---- Left of the time: AM/PM + alarm ----
         if (!settings.is24Hour) {
             dc.setColor(COL_LGREY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(40), s(133), Graphics.FONT_XTINY, clock.hour < 12 ? "AM" : "PM", mm);
+            dc.drawText(s(47), s(144), Graphics.FONT_XTINY, clock.hour < 12 ? "AM" : "PM", mm);
         }
-        drawAlarm(dc, s(40), s(155), settings.alarmCount > 0 ? colA : COL_DGREY);
+        drawAlarm(dc, s(27), s(155), settings.alarmCount > 0 ? colA : COL_DGREY);
 
         // ---- Right of the time: notifications ----
         var nc = settings.notificationCount;
-        drawBell(dc, s(221), s(133), nc > 0 ? COL_WHITE : COL_DGREY);
+        drawBell(dc, s(230), s(152), nc > 0 ? COL_WHITE : COL_DGREY);
         dc.setColor(nc > 0 ? COL_WHITE : COL_DGREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(s(221), s(155), Graphics.FONT_XTINY, nc.format("%d"), mm);
+        dc.drawText(s(226), s(170), Graphics.FONT_XTINY, nc.format("%d"), mm);
 
-        // ---- Three data columns (icon above the value) ----
+        // ---- Three data columns (icon above the value) between thin lines ----
+        dc.setColor(COL_DGREY, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(C - s(75), s(170), s(150), 1);
+        dc.fillRectangle(C - s(27), s(175), 1, s(30));
+        dc.fillRectangle(C + s(27), s(175), 1, s(30));
+        dc.fillRectangle(C, s(210), 1, s(13));      // sunrise/sunset | altitude
         for (var p = 0; p < 3; p++) {
             t = FaceOptions.get(FaceConfig.COLUNA1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
             var cx = C + s(50 * (p - 1));
-            drawIcon(dc, t, cx, s(180));
+            drawIcon(dc, t, cx, s(182));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx, s(197), Graphics.FONT_XTINY, valueText(t), mm);
+            dc.drawText(cx, s(198), Graphics.FONT_XTINY, valueText(t), mm);
         }
 
         // ---- Next sunrise/sunset | altitude ----
-        drawSunEvent(dc, C - s(50), s(215), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
+        drawSunEvent(dc, C - s(57), s(219), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - s(40), s(213), Graphics.FONT_XTINY, sunTxt, lm);
-        dc.drawText(C + s(40), s(213), Graphics.FONT_XTINY, valueText(5), rm);
-        drawIcon(dc, 5, C + s(50), s(213));
+        dc.drawText(C - s(7), s(216), Graphics.FONT_XTINY, sunTxt, rm);
+        var altTxt = valueText(5);
+        dc.drawText(C + s(7), s(216), Graphics.FONT_XTINY, altTxt, lm);
+        var xAlt = C + s(7) + dc.getTextWidthInPixels(altTxt, Graphics.FONT_XTINY) + 12;     // "2412m" needs more room
+        drawIcon(dc, 5, xAlt > C + s(57) ? xAlt : C + s(57), s(215));
 
         // ---- Altitude "mountain" ----
         drawChart(dc);
+    }
+
+    // data field at the upper right: value, small grey unit and the icon at the right end
+    function drawField(dc, t, y) {
+        if (t == FaceOptions.DATA_NONE) { return; }
+        var rm = Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER;
+        drawIcon(dc, t, s(204), y);
+        var x = s(193);
+        if (t == 1 || t == 3) {
+            var unit = t == 1 ? "bpm" : "kcal";
+            dc.setColor(COL_LGREY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x, y + s(2), Graphics.FONT_XTINY, unit, rm);
+            x -= dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) + s(3);
+        }
+        dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y, Graphics.FONT_TINY, valueText(t), rm);
     }
 
     // altitude: also uses the last value of the elevation history
@@ -480,7 +497,7 @@ class SerraView extends WatchUi.WatchFace {
         var wMax = s(38);
         var step = s(3);
         var bh = s(2);
-        var yb = s(238);
+        var yb = s(242);
         for (var i = 0; i < CHART_BARS; i++) {
             var hw = wMin + ((wMax - wMin) * (widths as Array<Float>)[i]).toNumber();
             var y = yb - (CHART_BARS - i) * step + 1;

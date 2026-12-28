@@ -39,8 +39,10 @@ class HorizonteView extends WatchUi.WatchFace {
     const STRIP = [0x00AAFF, 0x00FF00, 0xFFFF00, 0xFF0000];
     // heart rate zone colours (below zone 1 .. zone 5)
     const HR_COLS = [0x555555, 0xAAAAAA, 0x00AAFF, 0x00FF00, 0xFFAA00, 0xFF0000];
-    // histogram label of each data type (only steps, HR, Body Battery, stress, altitude have a history)
-    const HIST_LABELS = ["STEPS", "HR", "BB", "", "STRESS", "ALT"];
+    // histogram label of each data type (only steps, HR, Body Battery, stress, altitude have a history):
+    // Portuguese on a watch set to Portuguese, English on the others
+    var histLabels as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["PASSOS", "BPM", "BODY BAT", "", "STRESS", "ALTITUDE"] : ["STEPS", "BPM", "BODY BAT", "", "STRESS", "ALTITUDE"];
 
     // precomputed geometry (device pixels, set in onLayout)
     var ticks as Array<Array<Number>> = [] as Array<Array<Number>>;    // [x1, y1, x2, y2] per minute
@@ -160,10 +162,10 @@ class HorizonteView extends WatchUi.WatchFace {
         var batt = System.getSystemStats().battery;
         var bt = batt.format("%d") + "%";
         var bw = dc.getTextWidthInPixels(bt, Graphics.FONT_XTINY);
-        var bx = C - (bw + 12) / 2;
-        drawBolt(dc, bx + 4, s(26), batt <= 20 ? 0xFF0000 : (batt <= 50 ? 0xFFFF00 : 0x00FF00));
+        var bx = C - (bw + 17) / 2;
+        FaceData.drawBatteryIcon(dc, bx + 6, s(26), batt, batt <= 20 ? 0xFF0000 : (batt <= 50 ? 0xFFFF00 : 0x00FF00));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(bx + 12, s(26), Graphics.FONT_XTINY, bt, lm);
+        dc.drawText(bx + 17, s(26), Graphics.FONT_XTINY, bt, lm);
 
         // ---- Steps + goal bar ----
         var st = FaceData.value(0);
@@ -172,7 +174,7 @@ class HorizonteView extends WatchUi.WatchFace {
         dc.drawText(C - s(26), s(46), Graphics.FONT_XTINY, st[0], lm);
         FaceData.drawBar(dc, C - s(44), s(58), s(60), st[1], COL_ORANGE);
 
-        // ---- Date: MMM DD WEEKDAY (day in the accent colour), in the watch language ----
+        // ---- Date: WEEKDAY DD MMM (day in the accent colour), in the watch language ----
         drawDate(dc, colA);
 
         // ---- Heart rate ring ----
@@ -188,7 +190,7 @@ class HorizonteView extends WatchUi.WatchFace {
         var t = FaceOptions.get(FaceConfig.SOBESQ);
         if (t == FaceOptions.DATA_NONE) { drawSun(dc, C - s(48)); } else { drawField(dc, C - s(48), t); }
         if (centre != FaceOptions.DATA_NONE) {
-            if (centre < HIST_LABELS.size() && centre != 3) { drawHistogram(dc, centre); } else { drawField(dc, C, centre); }
+            if (centre < histLabels.size() && centre != 3) { drawHistogram(dc, centre); } else { drawField(dc, C, centre); }
         }
         t = FaceOptions.get(FaceConfig.SOBDIR);
         if (t == FaceOptions.DATA_NONE) { drawWeather(dc, C + s(48)); } else { drawField(dc, C + s(48), t); }
@@ -268,35 +270,30 @@ class HorizonteView extends WatchUi.WatchFace {
         dc.fillPolygon([[mx - s(4), y - s(7)], [mx + s(4), y - s(7)], [mx, y - 1]]);
     }
 
-    function drawBolt(dc, x, y, color) {
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon([[x + 2, y - 8], [x - 4, y + 1], [x, y + 1], [x - 2, y + 8], [x + 4, y - 1], [x, y - 1]]);
-    }
-
     function drawDate(dc, colA) {
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        var mon = info.month.toString().toUpper() + " ";
+        var dow = info.day_of_week.toString().toUpper() + " ";
         var day = info.day.format("%02d");
-        var dow = " " + info.day_of_week.toString().toUpper();
+        var mon = " " + info.month.toString().toUpper();
         var f = Graphics.FONT_TINY;
-        var w = dc.getTextWidthInPixels(mon + day + dow, f);
+        var w = dc.getTextWidthInPixels(dow + day + mon, f);
         // keep clear of the heart-rate ring (its left edge is at about C + 21)
         if (w > s(92)) {
             f = Graphics.FONT_XTINY;
-            w = dc.getTextWidthInPixels(mon + day + dow, f);
+            w = dc.getTextWidthInPixels(dow + day + mon, f);
         }
         var x = C - s(30) - w / 2;
         if (x + w > C + s(16)) { x = C + s(16) - w; }
         var y = s(80);
         var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, y, f, mon, lm);
-        x += dc.getTextWidthInPixels(mon, f);
+        dc.drawText(x, y, f, dow, lm);
+        x += dc.getTextWidthInPixels(dow, f);
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, f, day, lm);
         x += dc.getTextWidthInPixels(day, f);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, y, f, dow, lm);
+        dc.drawText(x, y, f, mon, lm);
     }
 
     // ring split into 20 segments, filled clockwise from the top by the heart rate (zone colour)
@@ -428,7 +425,7 @@ class HorizonteView extends WatchUi.WatchFace {
         var vals = (t == 0) ? stepBuckets : hist;
         var col = (t == 0) ? COL_ORANGE : FaceData.DATA_COLORS[t];
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C, s(154), Graphics.FONT_XTINY, HIST_LABELS[t], Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(C, s(154), Graphics.FONT_XTINY, histLabels[t], Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         var bw = s(4);
         var x0 = C - (12 * bw - 1) / 2;
         var yb = s(189);

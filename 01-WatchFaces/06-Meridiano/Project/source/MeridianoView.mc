@@ -32,7 +32,7 @@ class MeridianoView extends WatchUi.WatchFace {
     // icon ids beyond the FaceData types (0..11)
     const IC_NONE = -1;
     const IC_WEATHER = 100;
-    const IC_BOLT = 101;
+    const IC_BATTERY = 101;
     const IC_RISE = 102;
     const IC_SET = 103;
     const ICON_W = 18;    // icons are drawn at a fixed size (watch pixels), like FaceData
@@ -100,7 +100,7 @@ class MeridianoView extends WatchUi.WatchFace {
 
         // ---- Top: battery ----
         var batt = System.getSystemStats().battery;
-        drawGroup(dc, C, s(41), IC_BOLT, batt.format("%d") + "%", s(80), false, batt <= 15 ? 0xFF5555 : COL_WHITE, colA);
+        drawGroup(dc, C, s(41), IC_BATTERY, batt.format("%d") + "%", s(80), false, batt <= 15 ? 0xFF5555 : COL_WHITE, colA);
 
         // ---- Upper grid: weather + date (left), calories + steps histogram (right) ----
         var cc = Weather.getCurrentConditions();
@@ -114,14 +114,14 @@ class MeridianoView extends WatchUi.WatchFace {
                 temp = Math.round(tc).toNumber().format("%d") + "°";
             }
         }
-        drawGroup(dc, C - s(32), s(65), IC_WEATHER, temp, s(58), true, COL_WHITE, colA);
-        drawGroup(dc, C + s(32), s(65), 3, FaceData.value(3)[0] as String, s(58), true, COL_WHITE, colA);
+        drawGroup(dc, C - s(34), s(65), IC_WEATHER, temp, s(58), true, COL_WHITE, colA);
+        drawCalories(dc, C + s(33), s(65), colA);
 
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var dw = days[(info.day_of_week as Number) - 1];
         var dd = " " + (info.day as Number).format("%d");
         var wD = dc.getTextWidthInPixels(dw, Graphics.FONT_TINY);
-        var x0 = C - s(32) - (wD + dc.getTextWidthInPixels(dd, Graphics.FONT_TINY)) / 2;
+        var x0 = C - s(35) - (wD + dc.getTextWidthInPixels(dd, Graphics.FONT_TINY)) / 2;
         var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x0, s(87), Graphics.FONT_TINY, dw, lm);
@@ -292,6 +292,23 @@ class MeridianoView extends WatchUi.WatchFace {
         drawGroup(dc, cx, s(190), icon, txt, w > s(64) ? w : s(64), false, COL_LIGHT, colA);
     }
 
+    // calories: value + small grey "kcal"; the flame is drawn only when everything fits in the cell
+    function drawCalories(dc, cx, y, colA) {
+        var txt = FaceData.value(3)[0] as String;
+        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        var wU = dc.getTextWidthInPixels("kcal", Graphics.FONT_XTINY) + 1;
+        var font = Graphics.FONT_TINY;
+        if (dc.getTextWidthInPixels(txt, font) + wU > s(62)) { font = Graphics.FONT_XTINY; }
+        var w = dc.getTextWidthInPixels(txt, font);
+        var iw = ICON_W + w + wU <= s(62) ? ICON_W : 0;
+        var x0 = cx - (iw + w + wU) / 2 + 1;
+        if (iw > 0) { drawIcon(dc, 3, x0 + 7, y, colA); }
+        dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + iw, y, font, txt, lm);
+        dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + iw + w + 1, y + (font == Graphics.FONT_TINY ? s(2) : 0), Graphics.FONT_XTINY, "kcal", lm);
+    }
+
     function drawGroup(dc, cx, y, icon, txt as String, maxW, big, color, colA) {
         var font = big ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
         var iw = icon == IC_NONE ? 0 : ICON_W + GAP;
@@ -310,9 +327,8 @@ class MeridianoView extends WatchUi.WatchFace {
     function drawIcon(dc, icon, x, y, colA) {
         if (icon == IC_WEATHER) {
             drawWeather(dc, x, y);
-        } else if (icon == IC_BOLT) {
-            dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.fillPolygon([[x + 2, y - 7], [x - 4, y + 1], [x, y + 1], [x - 2, y + 7], [x + 4, y - 1], [x, y - 1]]);
+        } else if (icon == IC_BATTERY) {
+            FaceData.drawBatteryIcon(dc, x - 1, y, System.getSystemStats().battery, colA);
         } else if (icon == IC_RISE || icon == IC_SET) {
             drawSunHorizon(dc, x, y, colA, icon == IC_RISE);
         } else {
