@@ -6,5 +6,6 @@ CorMinutos|Cor dos minutos|color|2
 CorDestaque|Cor de destaque (anel, data, segundos)|color|2
 Dado1|Linha 1|data|0
 Dado2|Linha 2|data|1
-Dado3|Linha 3|data|6
+Dado3|Linha 3|data|2
+Dado4|Linha 4|data|6
 Anel|Anel de marcas|arc|1
