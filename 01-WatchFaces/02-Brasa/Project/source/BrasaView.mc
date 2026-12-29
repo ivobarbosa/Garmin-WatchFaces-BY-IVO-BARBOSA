@@ -97,7 +97,7 @@ class BrasaView extends WatchUi.WatchFace {
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var today = info.day_of_week - 1; // 0 = Sunday
         for (var i = 0; i < 7; i++) {
-            dc.setColor(i == today ? colA : C_DARK, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(i == today ? colA : C_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawText(cx + s((i - 3) * 15), s(31), Graphics.FONT_XTINY, dayLetters[i], center);
         }
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
@@ -173,9 +173,9 @@ class BrasaView extends WatchUi.WatchFace {
             var txt = (t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0];
             var vf = dc.getTextWidthInPixels(txt, Graphics.FONT_TINY) > s(50) ? Graphics.FONT_XTINY : Graphics.FONT_TINY;
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xc, s(140), vf, txt, center);
-            dc.setColor(C_GREY, Graphics.COLOR_TRANSPARENT);
-            var ly = s(155);
+            dc.drawText(xc, s(139), vf, txt, center);
+            dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
+            var ly = s(156);
             dc.drawText(colX(p, ly, fy0, fy1, fw, fsk), ly, Graphics.FONT_XTINY, fit(dc, labels[t], shortLabels[t], colW(p, ly, fy0, fy1, fw, fsk)), center);
         }
 
@@ -184,6 +184,13 @@ class BrasaView extends WatchUi.WatchFace {
         if (nowMin < lastSun || nowMin - lastSun >= 10 || (sunAt != null && Time.now().value() >= sunAt)) {
             updateSun();
             lastSun = nowMin;
+        }
+        var vf2 = Graphics.FONT_TINY;
+        for (var p = 0; p < 3; p++) {
+            var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : -1;
+            if (t == FaceOptions.DATA_NONE) { continue; }
+            var txt = (t == -1) ? sunTxt : ((t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0]);
+            if (19 + dc.getTextWidthInPixels(txt, vf2) > colW(p, s(173), fy0, fy1, fw, fsk) - s(4)) { vf2 = Graphics.FONT_XTINY; }
         }
         for (var p = 0; p < 3; p++) {
             var vy = s(173);
@@ -194,7 +201,7 @@ class BrasaView extends WatchUi.WatchFace {
             var lab = (t == -1) ? fit(dc, sunLabels[sunUp ? 0 : 1], sunShort[sunUp ? 0 : 1], colW(p, s(188), fy0, fy1, fw, fsk))
                                 : fit(dc, labels[t], shortLabels[t], colW(p, s(188), fy0, fy1, fw, fsk));
             var iw = 19;        // icon + space (the icons are not scaled)
-            var tw = dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+            var tw = dc.getTextWidthInPixels(txt, vf2);
             if (iw + tw > colW(p, vy, fy0, fy1, fw, fsk) - s(4)) { iw = 0; }     // too long: value only (the label still says what it is)
             var x0 = xc - (iw + tw) / 2;
             if (iw > 0) {
@@ -202,8 +209,8 @@ class BrasaView extends WatchUi.WatchFace {
                 else { FaceData.drawIcon(dc, t, x0 + 8, vy); }
             }
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x0 + iw, vy, Graphics.FONT_XTINY, txt, just);
-            dc.setColor(C_GREY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x0 + iw, vy, vf2, txt, just);
+            dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawText(colX(p, s(188), fy0, fy1, fw, fsk), s(188), Graphics.FONT_XTINY, lab, center);
         }
 
@@ -216,20 +223,23 @@ class BrasaView extends WatchUi.WatchFace {
         var cols = [bCol, C_WHITE, C_YELLOW];
         var iws = [22, 15, 19];      // icon + space (the icons are not scaled)
         var by = s(211);
-        var yb = by + dc.getFontHeight(Graphics.FONT_XTINY) * 2 / 5;     // bottom of the letters
+        var bf = Graphics.FONT_TINY;
+        var yb = by + dc.getFontHeight(bf) * 2 / 5;     // bottom of the letters
         // on small screens the row is narrowed until it clears the ring: without "%", then closer together,
         // then without the solar intensity
         var txts = null;
         var gap = s(7);
         var n = 3;
         var w = 0;
-        for (var step = 0; step < 4; step++) {
+        for (var step = -2; step < 4; step++) {
+            if (step == -1) { gap = s(3); }
+            if (step == 0) { bf = Graphics.FONT_XTINY; gap = s(7); yb = by + dc.getFontHeight(bf) * 2 / 5; }
             if (step == 1) { pc = ""; }
             if (step == 2) { gap = s(3); }
             if (step == 3) { n = 2; }
             txts = [batt.format("%d") + pc, FaceData.value(3)[0], (solar != null && solar >= 0) ? solar.format("%d") + pc : "--"];
             w = (n - 1) * gap;
-            for (var i = 0; i < n; i++) { w += iws[i] + dc.getTextWidthInPixels(txts[i], Graphics.FONT_XTINY); }
+            for (var i = 0; i < n; i++) { w += iws[i] + dc.getTextWidthInPixels(txts[i], bf); }
             if (clearOfRing(w / 2 + 1, yb)) { break; }
         }
         var bx = cx - w / 2;
@@ -238,8 +248,8 @@ class BrasaView extends WatchUi.WatchFace {
             else if (i == 1) { FaceData.drawIcon(dc, 3, bx + 6, by); }
             else { drawSun(dc, bx + 8, by, C_YELLOW); }
             dc.setColor(cols[i], Graphics.COLOR_TRANSPARENT);
-            dc.drawText(bx + iws[i], by, Graphics.FONT_XTINY, txts[i], just);
-            bx += iws[i] + dc.getTextWidthInPixels(txts[i], Graphics.FONT_XTINY) + gap;
+            dc.drawText(bx + iws[i], by, bf, txts[i], just);
+            bx += iws[i] + dc.getTextWidthInPixels(txts[i], bf) + gap;
         }
 
         // ---- Percentage of the ring (goal data: "goal", the others: name of the data) ----
@@ -255,7 +265,16 @@ class BrasaView extends WatchUi.WatchFace {
                 if (!clearOfRing(dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY) / 2 + 1, gyb)) { txt = num; }
             }
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx, gy, Graphics.FONT_XTINY, txt, center);
+            var gname = (isGoal ? goalLabel : labels[ringT]) + " ";
+            var wG = dc.getTextWidthInPixels(gname, Graphics.FONT_XTINY);
+            var wP = dc.getTextWidthInPixels(num, Graphics.FONT_TINY);
+            var gyb2 = gy + dc.getFontHeight(Graphics.FONT_TINY) * 2 / 5;
+            if (clearOfRing((wG + wP) / 2 + 1, gyb2)) {
+                dc.drawText(cx - (wG + wP) / 2, gy + 1, Graphics.FONT_XTINY, gname, just);
+                dc.drawText(cx - (wG + wP) / 2 + wG, gy, Graphics.FONT_TINY, num, just);
+            } else {
+                dc.drawText(cx, gy, Graphics.FONT_XTINY, txt, center);
+            }
         }
     }
 
