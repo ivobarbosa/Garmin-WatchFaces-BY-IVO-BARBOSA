@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sobre fundo preto, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sobre fundo preto, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
 
 - Hora muito grande: horas em branco (com riscas diagonais opcionais) e minutos em laranja
 - Segundos quando levantas o pulso e caixa com o numero de notificacoes
@@ -14,6 +14,8 @@ Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sob
 - Proximo nascer ou por do sol e temperatura com icone do tempo
 - Frequencia cardiaca e passos
 - Bateria com arco segmentado em baixo
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com a Body Battery na janela redonda (Instinct 2: calorias em vez do nascer/por do sol)
+- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a data e a hora em contorno
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, riscas nas horas, dado de cada arco e os 4 valores das linhas
 - Data em portugues
 
@@ -26,7 +28,7 @@ Criado por Ivo Barbosa.
 Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
-Farol is a bold, highly readable digital watch face with a two-tone time on a black background, designed for round watches with a MIP screen (240 to 280 px).
+Farol is a bold, highly readable digital watch face with a two-tone time on a black background, designed for round watches: fenix, tactix and Enduro with a MIP screen, epix, Instinct and Forerunner 165.
 
 - Very large time: white hours (with optional diagonal hatching) and orange minutes
 - Seconds on wrist turn and a notification count box
@@ -35,6 +37,8 @@ Farol is a bold, highly readable digital watch face with a two-tone time on a bl
 - Next sunrise or sunset and temperature with a weather icon
 - Heart rate and steps
 - Battery with a segmented bottom arc
+- Instinct 2, 3 Solar and E: the same design in black and white, with Body Battery in the round window (Instinct 2: calories instead of sunrise/sunset)
+- epix, Instinct 3 AMOLED and Forerunner 165: resting screen with only the date and the outlined time
 - Customisable on the watch and in the Connect IQ app: time font and colours, hour hatching, data of each arc and the 4 row values
 
 Sunrise/sunset use the times calculated by the watch.
@@ -46,6 +50,9 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.2.1 - Now also for Forerunner 165 and 165 Music.
+1.2.0 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white, and for Instinct 3 AMOLED, epix Gen 2 and epix Pro, with a resting screen. With the System time font, the hour stripes no longer cut through the values above and below.
+1.1.0 - Heart rate no longer sits on the line, the bell sits above the notifications and the battery icon is next to its value.
 1.0.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
@@ -54,6 +61,9 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.1 - Passa a funcionar também no Forerunner 165 e 165 Music.
+1.2.0 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco, e no Instinct 3 AMOLED, epix Gen 2 e epix Pro, com ecrã em repouso. Com a letra Sistema, as riscas das horas deixam de cortar os valores de cima e de baixo.
+1.1.0 - A frequência cardíaca deixa de ficar em cima da linha, o sino fica por cima das notificações e a pilha junto do valor da bateria.
 1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.

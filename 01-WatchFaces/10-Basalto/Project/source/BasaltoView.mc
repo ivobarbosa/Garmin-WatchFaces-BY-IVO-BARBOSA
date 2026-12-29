@@ -40,6 +40,14 @@ class BasaltoView extends WatchUi.WatchFace {
     var days as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
         ? ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"] : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
+    // label under the value of each side sector (same order as FaceOptions.DATA_NAMES), long and short form
+    var labels as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["PASSOS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALTITUDE", "BATERIA", "ANDARES", "MIN INT", "DIST.", "NOTIF.", "SOLAR", ""]
+        : ["STEPS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALTITUDE", "BATTERY", "FLOORS", "INT MIN", "DIST.", "NOTIF.", "SOLAR", ""];
+    var shortLabels as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["PASSOS", "BPM", "BODY", "KCAL", "STRESS", "ALT.", "BAT.", "AND.", "MIN", "DIST.", "NOTIF.", "SOLAR", ""]
+        : ["STEPS", "BPM", "BODY", "KCAL", "STRESS", "ALT.", "BATT.", "FLRS", "MIN", "DIST.", "NOTIF.", "SOLAR", ""];
+
     var hourFont as BasaltoHourFont;
     var awake as Boolean = true;
 
@@ -159,6 +167,7 @@ class BasaltoView extends WatchUi.WatchFace {
         var font = dc.getTextWidthInPixels(txt, Graphics.FONT_TINY) <= s(56) ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(s(vx), s(vy), font, txt, CENTRE);
+        drawLabel(dc, t, s(vx), s(vy) + s(16), iy < 100);
 
         var way = dir > 0 ? Graphics.ARC_COUNTER_CLOCKWISE : Graphics.ARC_CLOCKWISE;
         dc.setPenWidth(s(5));
@@ -173,6 +182,30 @@ class BasaltoView extends WatchUi.WatchFace {
             }
         }
         dc.setPenWidth(1);
+    }
+
+    // small grey label under the value, kept between the edge arc and the lines of the sector (the room is
+    // worked out on the left side; a right sector is its mirror image)
+    function drawLabel(dc, t as Number, x as Number, y as Number, top as Boolean) as Void {
+        var right = x > C;
+        var xm = right ? 2 * C - x : x;
+        var yb = y + dc.getFontHeight(Graphics.FONT_XTINY) / 4;     // lower edge of the capitals
+        var dy = (yb - C).abs();
+        var r = s(124) - s(5) / 2 - 2;
+        var lo = C - Math.sqrt(r * r - dy * dy) + 1;
+        var hi = top ? C - s(HEX_R) + (C - yb) * 0.5774 - 3                       // edge of the hexagon
+                     : C - s(HEX_R) / 2 - (yb - C - s(HEX_R) * 0.866) * 0.5774 - 4; // line from the lower corner
+        var txt = labels[t];
+        var w = dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+        if (w > hi - lo) {
+            txt = shortLabels[t];
+            w = dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+        }
+        if (w > hi - lo) { return; }       // no room even for the short form (the icon still says what it is)
+        if (xm - w / 2 < lo) { xm = (lo + w / 2).toNumber(); }
+        if (xm + w / 2 > hi) { xm = (hi - w / 2).toNumber(); }
+        dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(right ? 2 * C - xm : xm, y, Graphics.FONT_XTINY, txt, CENTRE);
     }
 
     // level 0..1 of the arc: the goal or percentage of the data; heart rate = 40 to 190 bpm;

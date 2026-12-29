@@ -20,9 +20,9 @@ for i in range(120):
     d.line(((C+r1*math.cos(a))*S,(C+r1*math.sin(a))*S,(C+125*math.cos(a))*S,(C+125*math.sin(a))*S),fill=WH if mj else DK,width=S*(2 if mj else 1))
 d.line((C*S,150*S,C*S,206*S),fill=DK,width=S); d.line(((C-100)*S,177*S,(C+100)*S,177*S),fill=DK,width=S)
 BAR_W=58
-CH_X0,CH_X1,CH_YB,CH_H=C-54,C+30,226,14
+CH_X0,CH_X1,CH_YB,CH_H=C-50,C+16,217,11
 d.line((CH_X0*S,CH_YB*S,CH_X1*S,CH_YB*S),fill=DK,width=S)
-BY=240
+BY=230
 # background drawn in code (CumeadaView.mc) - no bg.png
 
 # ---------- time digits: polygons (drawn in code so the colour can be chosen in the menu) ----------
@@ -45,7 +45,7 @@ for i in range(4):
             cx=x+cw/2+(DH-yy)*SL; colon.append([round(cx-DT/2),round(TY+yy-DT/2),DT,DT])
         x+=cw+GP
     dx.append(x); x+=DW+GP
-SEC_X=int(x+1); SEC_Y=TY+DH-8
+SEC_X=int(x+4); SEC_Y=TY+DH-8
 polys=[segp(dx[i],TY,DW,DH,DT) for i in range(4)]
 masks=[sum(1<<"abcdefg".index(c) for c in SEG[str(n)]) for n in range(10)]
 

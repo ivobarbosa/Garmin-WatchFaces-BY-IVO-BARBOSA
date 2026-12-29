@@ -48,9 +48,10 @@ class CumeadaSettingsMenu extends WatchUi.Menu2 {
     function initialize() {
         Menu2.initialize({:title => "Cumeada"});
         for (var i = 0; i < CumeadaOptions.KEYS.size(); i++) {
+            if (CumeadaOptions.KINDS[i] == 0 && CumeadaOptions.mono()) { continue; }      // no colours in black and white
             var names = CumeadaOptions.names(CumeadaOptions.KINDS[i]);
             var cur = CumeadaOptions.get(i);
-            addItem(CumeadaMenu.item(CumeadaOptions.KINDS[i], CumeadaOptions.TITLES[i], names[cur], i, cur));
+            addItem(CumeadaMenu.item(CumeadaOptions.KINDS[i], CumeadaOptions.title(i), names[cur], i, cur));
         }
         addItem(CumeadaMenu.about());
     }
@@ -67,7 +68,7 @@ class CumeadaSettingsDelegate extends WatchUi.Menu2InputDelegate {
         if (i == CumeadaMenu.ABOUT) { return; }
         var names = CumeadaOptions.names(CumeadaOptions.KINDS[i]);
         var cur = CumeadaOptions.get(i);
-        var sub = new WatchUi.Menu2({:title => FaceLang.t(CumeadaOptions.TITLES[i] as String)});
+        var sub = new WatchUi.Menu2({:title => FaceLang.t(CumeadaOptions.title(i))});
         for (var k = 0; k < names.size(); k++) {
             sub.addItem(CumeadaMenu.item(CumeadaOptions.KINDS[i], names[k], k == cur ? "Atual" : null, k, k));
         }

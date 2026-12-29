@@ -33,6 +33,8 @@
     <string id="D12">Nenhum</string>
     <string id="T_Dado2">Dado ao centro</string>
     <string id="T_Dado3">Dado à direita</string>
+    <string id="T_Dado4">Linha 2 à esquerda</string>
+    <string id="T_Dado5">Linha 2 ao centro</string>
     <string id="T_Anel">Anel de marcas</string>
     <string id="A0">Bateria</string>
     <string id="A1">Objetivo de passos</string>

@@ -9,9 +9,10 @@ Mostrador desportivo em verde-agua, com numeros grandes em italico.
 
 - Horas por cima dos minutos
 - Segundos com o pulso levantado
-- Passos, frequencia cardiaca e bateria com barras de progresso
+- Quatro linhas de dados com rotulo, valor grande e barra de progresso
+- Grafico da frequencia cardiaca da ultima hora
 - Anel de marcas com o progresso de passos
-- Data em portugues e intensidade solar
+- Data em portugues; rodape com intensidade solar, temperatura e proximo nascer ou por do sol
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada linha e do anel
 
 Criado por Ivo Barbosa.
@@ -23,9 +24,10 @@ Sporty teal face with large italic numerals.
 
 - Hours stacked above the minutes
 - Seconds on wrist turn
-- Steps, heart rate and battery with progress bars
+- Four labelled data rows with large values and progress bars
+- Last-hour heart rate chart
 - Tick ring showing step progress
-- Solar intensity
+- Footer with solar intensity, temperature and next sunrise or sunset
 - Customisable on the watch and in the Connect IQ app: time font and colours, data in each row and in the ring
 
 Created by Ivo Barbosa.
@@ -33,6 +35,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.0 - New layout: four data rows with the label above each value, last-hour heart rate, temperature, labelled footer.
 1.1.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.1.3 - The Customise menu on the watch ends with the version of the watch face and its author.
 1.1.2 - The colour settings on the watch show each colour next to its name. The "Garmin" time font is now called "System".
@@ -41,6 +44,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.0 - Layout novo: quatro linhas de dados com o rótulo por cima de cada valor, FC da última hora, temperatura, rodapé com legendas.
 1.1.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.1.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
 1.1.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".

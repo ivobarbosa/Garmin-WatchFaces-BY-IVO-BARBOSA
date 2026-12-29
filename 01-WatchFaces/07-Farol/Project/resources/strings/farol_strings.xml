@@ -20,4 +20,6 @@
     <string id="R12">Notifications</string>
     <string id="R13">Solar intensity</string>
     <string id="R14">None</string>
+    <string id="X_Janela">Round window</string>
+    <string id="X_Barra">Bottom bar</string>
 </strings>

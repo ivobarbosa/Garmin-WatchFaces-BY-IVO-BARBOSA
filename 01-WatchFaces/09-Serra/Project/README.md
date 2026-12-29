@@ -1,7 +1,7 @@
 # Serra – utility watch face for fēnix, tactix and Enduro MIP watches
 
 Scales to the round MIP screens of 240, 260 and 280 px: fēnix 7S/7/7X (and Pro), fēnix 8 Solar, fēnix 9 Pro Solar,
-tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#supported-watches).
+tactix 7/8 and Enduro 2/3. Also Instinct 2, 3 Solar and E (black and white) and Instinct 3 AMOLED, epix Gen 2, epix Pro and Forerunner 165 – full list in the [main README](../../../README.md#supported-watches).
 
 **Author:** Ivo Barbosa  
 **Support (buy me a coffee):** https://ko-fi.com/ivobarbosa
@@ -28,12 +28,18 @@ bands and of the weather ring, the 2 fields at the upper right and the 3 columns
 - `resources/fonts/` – time fonts for 260 px, generated with `gen_fonts.ps1 -Height 48` (same folder);
   `resources-round-240x240/fonts/` and `resources-round-280x280/fonts/` – the same at `-Height 44` and `-Height 52`
   (add `-Resources resources-round-240x240` / `-Resources resources-round-280x280`)
-- `source/FaceCommon.mc` – shared code (copy of `02-Tools\common`)
+- `source/FaceCommon.mc`, `source/FaceSun.mc` – shared code, ahead of `02-Tools\common` (same files as Farol): do not overwrite them with the common ones
 
 ## Files
 - No background bitmap: everything is drawn in code, scaled to the screen size (`FaceScale.s()`)
 - `resources/drawables/` – launcher icon only
 - `source/SerraView.mc` – drawing; `source/SerraApp.mc` – app and settings menu
+- `source/SerraBase.mc` – readings and icons shared by the colour and the black and white versions
+- `source/SerraMono.mc` – the black and white Instinct (176x176, 166x166, 163x156): same layout, with the round window
+- `monkey.jungle` – which class and resources each watch gets (`mono`, `amoled`, `mip` and `color` annotations)
+- `resources-mono/` – settings of the Instinct (no colours); edit by hand, the generators do not handle it
+- `resources-semioctagon-*`, `resources-round-390x390|416x416|454x454`, `resources-fr165*` – time fonts and launcher icons of
+  the new screens; on AMOLED `fina_*` is the outlined time of the resting screen (`drawRest`)
 
 ## Build and install
 See [BUILDING.md](../../../03-Manuals/BUILDING.md) and the installation guide in `03-Manuals`.

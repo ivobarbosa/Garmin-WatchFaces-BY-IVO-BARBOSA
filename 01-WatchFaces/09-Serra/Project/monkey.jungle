@@ -1,1 +1,28 @@
 project.manifest = manifest.xml
+
+# fenix / Enduro (64-colour MIP): SerraView.mc, whole watch face always on
+base.excludeAnnotations = mono;amoled
+
+# AMOLED (Instinct 3 AMOLED, Forerunner 165, epix Gen 2 and Pro): SerraView.mc + resting screen; fonts in resources-round-<size>
+instinct3amoled45mm.excludeAnnotations = mono;mip
+instinct3amoled50mm.excludeAnnotations = mono;mip
+fr165.excludeAnnotations = mono;mip
+fr165m.excludeAnnotations = mono;mip
+epix2.excludeAnnotations = mono;mip
+epix2pro42mm.excludeAnnotations = mono;mip
+epix2pro47mm.excludeAnnotations = mono;mip
+epix2pro51mm.excludeAnnotations = mono;mip
+
+# Instinct with the black and white screen: SerraMono.mc, phone settings without the colours (resources-mono)
+instinct2.excludeAnnotations = color;mip;amoled
+instinct2.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176
+instinct2x.excludeAnnotations = color;mip;amoled
+instinct2x.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176
+instinct2s.excludeAnnotations = color;mip;amoled
+instinct2s.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-163x156
+instinct3solar45mm.excludeAnnotations = color;mip;amoled
+instinct3solar45mm.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176
+instincte45mm.excludeAnnotations = color;mip;amoled
+instincte45mm.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176
+instincte40mm.excludeAnnotations = color;mip;amoled
+instincte40mm.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-166x166

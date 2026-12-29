@@ -47,6 +47,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.1.0 - The chart name follows the watch language, the date shows the month (THU 17 DEC) and the battery icon replaces the lightning bolt.
 1.0.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.4 - The Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
@@ -55,6 +56,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.1.0 - O nome do gráfico segue a língua do relógio, a data mostra o mês (QUI 17 DEZ) e a pilha substitui o raio.
 1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.

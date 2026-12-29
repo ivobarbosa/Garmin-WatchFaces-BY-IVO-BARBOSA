@@ -2,6 +2,7 @@
 // Author: Ivo Barbosa
 import Toybox.Application;
 import Toybox.Lang;
+import Toybox.System;
 
 module CumeadaOptions {
 
@@ -37,6 +38,16 @@ module CumeadaOptions {
     const DADO1 = 4;
     const ARCO_ESQ = 8;
     const ARCO_DIR = 9;
+
+    // 1-bit black and white screen with a round window (Instinct)
+    function mono() as Boolean { return System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_SEMI_OCTAGON; }
+
+    // there the left arc is the round window and the right one is drawn at the left edge (see CumeadaMono.mc)
+    function title(i as Number) as String {
+        if (mono() && i == ARCO_ESQ) { return "Janela redonda"; }
+        if (mono() && i == ARCO_DIR) { return "Arco esquerdo"; }
+        return TITLES[i] as String;
+    }
 
     function names(kind as Number) as Array<String> {
         if (kind == 0) { return COLOR_NAMES; }

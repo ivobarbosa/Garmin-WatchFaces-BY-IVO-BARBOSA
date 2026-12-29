@@ -1,0 +1,15 @@
+info face="hora_ital" size=77 bold=1 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1
+common lineHeight=77 base=77 scaleW=512 scaleH=256 pages=1 packed=0
+page id=0 file="hora_ital.png"
+chars count=11
+char id=48 x=1 y=1 width=51 height=77 xoffset=0 yoffset=0 xadvance=51 page=0 chnl=15
+char id=49 x=54 y=1 width=51 height=74 xoffset=0 yoffset=1 xadvance=51 page=0 chnl=15
+char id=50 x=107 y=1 width=52 height=75 xoffset=-1 yoffset=0 xadvance=51 page=0 chnl=15
+char id=51 x=161 y=1 width=51 height=77 xoffset=0 yoffset=0 xadvance=51 page=0 chnl=15
+char id=52 x=214 y=1 width=51 height=73 xoffset=0 yoffset=2 xadvance=51 page=0 chnl=15
+char id=53 x=267 y=1 width=51 height=75 xoffset=0 yoffset=2 xadvance=51 page=0 chnl=15
+char id=54 x=320 y=1 width=51 height=75 xoffset=0 yoffset=2 xadvance=51 page=0 chnl=15
+char id=55 x=373 y=1 width=54 height=73 xoffset=0 yoffset=2 xadvance=51 page=0 chnl=15
+char id=56 x=429 y=1 width=51 height=77 xoffset=0 yoffset=0 xadvance=51 page=0 chnl=15
+char id=57 x=1 y=79 width=51 height=75 xoffset=0 yoffset=0 xadvance=51 page=0 chnl=15
+char id=58 x=54 y=79 width=29 height=58 xoffset=0 yoffset=19 xadvance=29 page=0 chnl=15

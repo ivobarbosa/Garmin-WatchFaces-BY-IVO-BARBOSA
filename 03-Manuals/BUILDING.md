@@ -10,7 +10,8 @@ Every watch face lists these 13 Connect IQ devices in its `manifest.xml` (all ro
 | 280×280 | `fenix7x`, `fenix7xpro`, `fenix7xpronowifi`, `fenix8solar51mm`, `fenix9prosolar51mm`, `enduro3` |
 
 The layouts are designed at 260 px and scaled in code (`FaceScale.s()` in `FaceCommon.mc`, `sc()` in `CumeadaView.mc`).
-AMOLED models (epix, fēnix 8 AMOLED, Forerunner) are not supported: they would need burn-in protection.
+Farol, Cumeada and Serra also list the black and white Instinct models and the AMOLED Instinct 3, epix and Forerunner 165: see the
+[Farol README](../01-WatchFaces/07-Farol/Project/README.md). The other faces do not support them yet; fēnix 8 AMOLED and the other Forerunner models are not supported.
 
 A `.prg` only runs on the device it was built for, so releases are kept per device:
 `01-WatchFaces\<NN-Name>\Release\<device id>\<Name>.prg` (e.g. `Release\fenix7spro\Cume.prg`).

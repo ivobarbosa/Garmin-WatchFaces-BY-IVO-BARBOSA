@@ -1,0 +1,34 @@
+<settings>
+    <setting propertyKey="@Properties.LetraHora" title="@Strings.T_LetraHora">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.F0</listEntry>
+            <listEntry value="1">@Strings.F1</listEntry>
+            <listEntry value="2">@Strings.F2</listEntry>
+            <listEntry value="3">@Strings.F3</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ArcoCima" title="@Strings.X_Janela">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.A0</listEntry>
+            <listEntry value="1">@Strings.A1</listEntry>
+            <listEntry value="2">@Strings.A2</listEntry>
+            <listEntry value="3">@Strings.A3</listEntry>
+            <listEntry value="4">@Strings.A4</listEntry>
+            <listEntry value="5">@Strings.A5</listEntry>
+            <listEntry value="6">@Strings.A6</listEntry>
+            <listEntry value="7">@Strings.A7</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ArcoBaixo" title="@Strings.X_Barra">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.A0</listEntry>
+            <listEntry value="1">@Strings.A1</listEntry>
+            <listEntry value="2">@Strings.A2</listEntry>
+            <listEntry value="3">@Strings.A3</listEntry>
+            <listEntry value="4">@Strings.A4</listEntry>
+            <listEntry value="5">@Strings.A5</listEntry>
+            <listEntry value="6">@Strings.A6</listEntry>
+            <listEntry value="7">@Strings.A7</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

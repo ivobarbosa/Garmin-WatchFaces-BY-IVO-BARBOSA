@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Serra e um mostrador utilitario com muita informacao num so ecra, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Serra e um mostrador utilitario com muita informacao num so ecra, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
 
 - Hora grande e legivel, com barra vertical dos segundos quando levantas o pulso
 - Escala de 24 horas com marcador da hora do dia
@@ -15,6 +15,8 @@ Serra e um mostrador utilitario com muita informacao num so ecra, pensado para r
 - AM/PM, alarme e notificacoes
 - Proximo nascer ou por do sol e altitude
 - Grafico em degraus da altitude das ultimas 4 horas
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o tempo e a temperatura na janela redonda e os passos em vez dos andares (Instinct 2: minutos de intensidade em vez do nascer/por do sol)
+- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a data e a hora em contorno
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque, bandas, anel e dado de cada posicao
 
 Nascer/por do sol usam as horas calculadas pelo relogio.
@@ -25,7 +27,7 @@ Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Serra is a data-rich utility watch face designed for round watches with a MIP screen (240 to 280 px).
+Serra is a data-rich utility watch face designed for round watches: fenix, tactix and Enduro with a MIP screen, epix, Instinct and Forerunner 165.
 
 - Large, readable time with a vertical seconds bar on wrist turn
 - 24-hour scale with a time-of-day marker
@@ -35,6 +37,8 @@ Serra is a data-rich utility watch face designed for round watches with a MIP sc
 - AM/PM, alarm and notifications
 - Next sunrise or sunset and altitude
 - Stepped chart of the altitude over the last 4 hours
+- Instinct 2, 3 Solar and E: the same design in black and white, with the weather and temperature in the round window and steps instead of floors (Instinct 2: intensity minutes instead of sunrise/sunset)
+- epix, Instinct 3 AMOLED and Forerunner 165: resting screen with only the date and the outlined time
 - Customisable on the watch and in the Connect IQ app: time font and colours, accent colour, bands, ring and the data in each field
 
 Sunrise/sunset use the times calculated by the watch.
@@ -45,6 +49,8 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.0 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white, and for Instinct 3 AMOLED, epix Gen 2, epix Pro, Forerunner 165 and 165 Music, with a resting screen.
+1.1.0 - Calmer layout: only 24, 06 and 18 on the scale, heart rate and calories added, lines between the columns, sunset and altitude apart, temperature on the left of the ring.
 1.0.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.4 - The Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.0.3 - The Customise menu on the watch ends with the version of the watch face and its author.
@@ -53,6 +59,8 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.0 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco, e no Instinct 3 AMOLED, epix Gen 2, epix Pro, Forerunner 165 e 165 Music, com ecrã em repouso.
+1.1.0 - Layout mais calmo: só 24, 06 e 18 na escala, frequência cardíaca e calorias, linhas entre as colunas, pôr do sol e altitude separados, temperatura à esquerda do anel.
 1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.

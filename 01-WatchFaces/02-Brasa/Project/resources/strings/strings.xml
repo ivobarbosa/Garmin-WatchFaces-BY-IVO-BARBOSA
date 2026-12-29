@@ -34,6 +34,8 @@
     <string id="D12">None</string>
     <string id="T_Dado2">Centre field</string>
     <string id="T_Dado3">Right field</string>
+    <string id="T_Dado4">Row 2 left</string>
+    <string id="T_Dado5">Row 2 centre</string>
     <string id="T_Anel">Tick ring</string>
     <string id="A0">Battery</string>
     <string id="A1">Step goal</string>

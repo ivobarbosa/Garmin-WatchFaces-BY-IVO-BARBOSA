@@ -48,6 +48,7 @@ module FaceLang {
             "Nenhum" => "None",
             "Linha 2" => "Row 2",
             "Linha 3" => "Row 3",
+            "Linha 4" => "Row 4",
             "Anel de marcas" => "Tick ring",
             "Objetivo de passos" => "Step goal"
         };

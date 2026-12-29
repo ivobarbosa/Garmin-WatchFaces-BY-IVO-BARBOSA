@@ -1,0 +1,4 @@
+<fonts>
+    <font id="HoraCond" filename="hora_cond.fnt" antialias="false" />
+    <font id="HoraItal" filename="hora_ital.fnt" antialias="false" />
+</fonts>

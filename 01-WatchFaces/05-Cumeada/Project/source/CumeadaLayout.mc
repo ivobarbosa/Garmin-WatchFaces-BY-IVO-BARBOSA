@@ -5,8 +5,8 @@ module CumeadaLayout {
     // lit segments per digit 0..9 (bit 0 = a ... bit 6 = g)
     const DIGIT_MASK = [63, 6, 91, 79, 102, 109, 125, 7, 127, 111];
     const COLON = [[123, 91, 8, 8], [120, 113, 8, 8]];
-    const SEC_X = 208; const SEC_Y = 126;
+    const SEC_X = 211; const SEC_Y = 126;
     const BAR_W = 58;
-    const CH_X0 = 76; const CH_X1 = 160; const CH_YB = 226; const CH_H = 14;
-    const BY = 240;
+    const CH_X0 = 80; const CH_X1 = 146; const CH_YB = 217; const CH_H = 11;
+    const BY = 230;
 }

@@ -1,11 +1,15 @@
 // Brasa - customisable warm-toned watch face for the fēnix 7 Pro (260x260 MIP)
 // Author: Ivo Barbosa
 //
-//  - 60-tick ring: lights up from yellow to red with the chosen data (default: step goal)
-//  - Days of the week (Portuguese initials) with today in the accent colour
+//  - 60-tick ring: lights up in the accent colour with the chosen data (default: step goal), from the lower left
+//    over the top to the lower right
+//  - Days of the week (initials) with today in the accent colour
+//  - Date in a slanted capsule (QUA 9 DEZ / WED 9 DEC, day in the accent colour) with thin wing lines
 //  - Time: font and colours chosen in the menu; seconds while the wrist is raised
-//  - Row of 3 data fields chosen in the menu (default: altitude, heart rate, steps)
-//  - Battery and solar intensity (fixed)
+//  - Slanted frame with two rows of data:
+//      row 1: 3 fields chosen in the menu (default: altitude, heart rate, steps): icon, value and label
+//      row 2: 2 fields chosen in the menu (default: Body Battery, intensity minutes) and the next sunrise/sunset
+//  - Battery, calories and solar intensity (fixed) and the percentage of the ring
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -24,14 +28,36 @@ class BrasaView extends WatchUi.WatchFace {
     const C_WHITE  = 0xFFFFFF;
     const C_GREY   = 0xAAAAAA;
     const C_DARK   = 0x555555;
-    const C_ORANGE = 0xFF5500;
     const C_AMBER  = 0xFFAA00;
     const C_YELLOW = 0xFFFF00;
     const C_RED    = 0xFF0000;
 
     // texts on the face: Portuguese on a watch set to Portuguese, English on the others
-    var dayLetters as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
-        ? ["D", "S", "T", "Q", "Q", "S", "S"] : ["S", "M", "T", "W", "T", "F", "S"];
+    var isPor as Boolean = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR;
+    var dayLetters as Array<String> = isPor ? ["D", "S", "T", "Q", "Q", "S", "S"] : ["S", "M", "T", "W", "T", "F", "S"];
+    var dayNames as Array<String> = isPor ? ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"]
+                                          : ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+    var monthNames as Array<String> = isPor
+        ? ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+        : ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    // label of each data type (same order as FaceOptions.DATA_NAMES)
+    var labels as Array<String> = isPor
+        ? ["PASSOS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALTITUDE", "BATERIA", "ANDARES", "MIN INT", "DIST.", "NOTIF.", "SOLAR", ""]
+        : ["STEPS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALTITUDE", "BATTERY", "FLOORS", "INT MIN", "DIST.", "NOTIF.", "SOLAR", ""];
+    // shorter labels, used when the label does not fit in its column
+    var shortLabels as Array<String> = isPor
+        ? ["PASS.", "BPM", "B.BAT", "KCAL", "STRESS", "ALT.", "BAT.", "AND.", "MIN", "DIST.", "NOTIF.", "SOLAR", ""]
+        : ["STEPS", "BPM", "B.BAT", "KCAL", "STRESS", "ALT.", "BAT.", "FLRS", "MIN", "DIST.", "NOTIF.", "SOLAR", ""];
+    var goalLabel as String = isPor ? "OBJETIVO" : "GOAL";
+    var goalShort as String = isPor ? "OBJ." : "GOAL";
+    var sunLabels as Array<String> = isPor ? ["NASCER", "OCASO"] : ["SUNRISE", "SUNSET"];
+    var sunShort as Array<String> = isPor ? ["NASC.", "OCASO"] : ["RISE", "SET"];
+
+    // next sunrise/sunset, recalculated every 10 minutes or when it has passed
+    var sunTxt = "--:--";
+    var sunUp = false;
+    var sunAt = null;
+    var lastSun = -100;
 
     function initialize() {
         WatchFace.initialize();
@@ -58,81 +84,259 @@ class BrasaView extends WatchUi.WatchFace {
         var colH = FaceOptions.color(FaceConfig.CORHORAS);
         var colM = FaceOptions.color(FaceConfig.CORMINUTOS);
         var colA = FaceOptions.color(FaceConfig.CORDESTAQUE);
+        var colF = dim(colA);       // frame lines: a darker shade of the accent colour
         var just = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
         // ---- Tick ring ----
         var ringT = FaceOptions.arcData(FaceConfig.ANEL);
         var pct = FaceData.fraction(ringT);
-        drawTickRing(dc, pct != null ? pct : 0.0);
+        drawTickRing(dc, pct != null ? pct : 0.0, colA);
 
         // ---- Days of the week ----
-        var shortInfo = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
-        var today = shortInfo.day_of_week - 1; // 0 = Sunday
+        var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        var today = info.day_of_week - 1; // 0 = Sunday
         for (var i = 0; i < 7; i++) {
             dc.setColor(i == today ? colA : C_DARK, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx + s((i - 3) * 17), s(42), Graphics.FONT_XTINY, dayLetters[i], center);
+            dc.drawText(cx + s((i - 3) * 15), s(31), Graphics.FONT_XTINY, dayLetters[i], center);
         }
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(cx + s((today - 3) * 17) - 5, s(52), 10, 2);
+        dc.fillRectangle(cx + s((today - 3) * 15) - 4, s(31) + 9, 8, 2);     // under the letter (the font is not scaled)
 
-        // ---- Date ----
-        var medInfo = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        dc.setColor(C_GREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, s(70), Graphics.FONT_TINY, (medInfo.day.format("%d") + " " + medInfo.month).toUpper(), center);
+        // ---- Date in a slanted capsule, with wing lines ----
+        var dy = s(52);
+        var tD = dayNames[today] + " ";
+        var tN = (info.day as Number).format("%d");
+        var tM = " " + monthNames[(info.month as Number) - 1];
+        var f = Graphics.FONT_XTINY;
+        var wD = dc.getTextWidthInPixels(tD, f);
+        var wN = dc.getTextWidthInPixels(tN, f);
+        var wT = wD + wN + dc.getTextWidthInPixels(tM, f);
+        var hw = wT / 2 + s(12);
+        var sk = s(6);
+        var top = dy - s(9);
+        var bot = dy + s(9);
+        dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        drawPara(dc, cx - hw, top, cx + hw, bot, sk);
+        dc.setPenWidth(1);
+        dc.setColor(colF, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawLine(cx - hw - s(3), dy, cx - s(70), dy);
+        dc.drawLine(cx - s(70), dy, cx - s(82), dy + s(10));
+        dc.drawLine(cx + hw + s(3), dy, cx + s(70), dy);
+        dc.drawLine(cx + s(70), dy, cx + s(82), dy + s(10));
+        dc.setPenWidth(1);
+        var x = cx - wT / 2;
+        dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, dy, f, tD, just);
+        dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x + wD, dy, f, tN, just);
+        dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x + wD + wN, dy, f, tM, just);
 
         // ---- Time ----
         var clock = System.getClockTime();
-        var ty = cy - s(2);
+        var ty = s(89);
         var xEnd = hourFont.drawTime(dc, cx, ty, FaceOptions.get(FaceConfig.LETRAHORA),
             FaceHourFont.hourText(clock), clock.min.format("%02d"), colH, C_DARK, colM);
         if (awake) {
+            // seconds beside the bottom of the minutes, where the ring leaves room
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xEnd + 3, ty - s(22), Graphics.FONT_XTINY, clock.sec.format("%02d"), just);
+            dc.drawText(xEnd + 2, ty + s(17), Graphics.FONT_XTINY, clock.sec.format("%02d"), just);
         }
 
-        // ---- Data row (3 fields) ----
+        // ---- Slanted frame with two rows of data ----
+        var fy0 = s(118);
+        var fy1 = s(199);
+        var ry = s(165);        // line between the rows
+        var fw = s(89);         // half width of the frame
+        var fsk = s(8);
+        dc.setColor(colF, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        drawPara(dc, cx - fw, fy0, cx + fw, fy1, fsk);
+        dc.setPenWidth(1);
+        dc.setColor(C_DARK, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(cx - fw + s(10), ry, 2 * fw - s(20), 1);
+        for (var d = -1; d <= 1; d += 2) {      // slanted dividers between the columns, in both rows
+            var dx = cx + d * s(23);
+            dc.drawLine(dx + s(4), fy0 + s(6), dx - s(1), ry - s(5));
+            dc.drawLine(dx + s(1), ry + s(5), dx - s(3), fy1 - s(5));
+        }
+
+        // row 1: icon, value and label, one under the other
         for (var p = 0; p < 3; p++) {
             var t = FaceOptions.get(FaceConfig.DADO1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
-            var x = cx + s((p - 1) * 62);
-            FaceData.drawIcon(dc, t, x, s(172));
+            var xc = colX(p, s(140), fy0, fy1, fw, fsk);
+            FaceData.drawIcon(dc, t, xc, s(127));
             var txt = (t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0];
+            var vf = dc.getTextWidthInPixels(txt, Graphics.FONT_TINY) > s(50) ? Graphics.FONT_XTINY : Graphics.FONT_TINY;
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x, s(192), Graphics.FONT_TINY, txt, center);
+            dc.drawText(xc, s(140), vf, txt, center);
+            dc.setColor(C_GREY, Graphics.COLOR_TRANSPARENT);
+            var ly = s(155);
+            dc.drawText(colX(p, ly, fy0, fy1, fw, fsk), ly, Graphics.FONT_XTINY, fit(dc, labels[t], shortLabels[t], colW(p, ly, fy0, fy1, fw, fsk)), center);
         }
 
-        // ---- Battery + solar (fixed) ----
+        // row 2: icon beside the value, label under them (2 fields from the menu + next sunrise/sunset)
+        var nowMin = clock.hour * 60 + clock.min;
+        if (nowMin < lastSun || nowMin - lastSun >= 10 || (sunAt != null && Time.now().value() >= sunAt)) {
+            updateSun();
+            lastSun = nowMin;
+        }
+        for (var p = 0; p < 3; p++) {
+            var vy = s(173);
+            var xc = colX(p, vy, fy0, fy1, fw, fsk);
+            var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : -1;
+            if (t == FaceOptions.DATA_NONE) { continue; }
+            var txt = (t == -1) ? sunTxt : ((t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0]);
+            var lab = (t == -1) ? fit(dc, sunLabels[sunUp ? 0 : 1], sunShort[sunUp ? 0 : 1], colW(p, s(188), fy0, fy1, fw, fsk))
+                                : fit(dc, labels[t], shortLabels[t], colW(p, s(188), fy0, fy1, fw, fsk));
+            var iw = 19;        // icon + space (the icons are not scaled)
+            var tw = dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+            if (iw + tw > colW(p, vy, fy0, fy1, fw, fsk) - s(4)) { iw = 0; }     // too long: value only (the label still says what it is)
+            var x0 = xc - (iw + tw) / 2;
+            if (iw > 0) {
+                if (t == -1) { drawSunEvent(dc, x0 + 9, vy + 5, sunUp); }
+                else { FaceData.drawIcon(dc, t, x0 + 8, vy); }
+            }
+            dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x0 + iw, vy, Graphics.FONT_XTINY, txt, just);
+            dc.setColor(C_GREY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(colX(p, s(188), fy0, fy1, fw, fsk), s(188), Graphics.FONT_XTINY, lab, center);
+        }
+
+        // ---- Battery | calories | solar (fixed), centred as a whole ----
         var stats = System.getSystemStats();
         var batt = stats.battery;
         var bCol = batt <= 20 ? C_RED : (batt <= 50 ? C_AMBER : C_WHITE);
-        drawBattery(dc, cx - s(50), s(224), batt, bCol);
-        dc.setColor(bCol, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx - s(34), s(224), Graphics.FONT_XTINY, batt.format("%d") + "%", just);
-
         var solar = (stats has :solarIntensity) ? stats.solarIntensity : null;
-        drawSun(dc, cx + s(16), s(224), C_YELLOW);
-        dc.setColor(C_YELLOW, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx + s(28), s(224), Graphics.FONT_XTINY,
-            (solar != null && solar >= 0) ? solar.format("%d") + "%" : "--", just);
+        var pc = "%";
+        var cols = [bCol, C_WHITE, C_YELLOW];
+        var iws = [22, 15, 19];      // icon + space (the icons are not scaled)
+        var by = s(211);
+        var yb = by + dc.getFontHeight(Graphics.FONT_XTINY) * 2 / 5;     // bottom of the letters
+        // on small screens the row is narrowed until it clears the ring: without "%", then closer together,
+        // then without the solar intensity
+        var txts = null;
+        var gap = s(7);
+        var n = 3;
+        var w = 0;
+        for (var step = 0; step < 4; step++) {
+            if (step == 1) { pc = ""; }
+            if (step == 2) { gap = s(3); }
+            if (step == 3) { n = 2; }
+            txts = [batt.format("%d") + pc, FaceData.value(3)[0], (solar != null && solar >= 0) ? solar.format("%d") + pc : "--"];
+            w = (n - 1) * gap;
+            for (var i = 0; i < n; i++) { w += iws[i] + dc.getTextWidthInPixels(txts[i], Graphics.FONT_XTINY); }
+            if (clearOfRing(w / 2 + 1, yb)) { break; }
+        }
+        var bx = cx - w / 2;
+        for (var i = 0; i < n; i++) {
+            if (i == 0) { drawBattery(dc, bx + 10, by, batt, bCol); }
+            else if (i == 1) { FaceData.drawIcon(dc, 3, bx + 6, by); }
+            else { drawSun(dc, bx + 8, by, C_YELLOW); }
+            dc.setColor(cols[i], Graphics.COLOR_TRANSPARENT);
+            dc.drawText(bx + iws[i], by, Graphics.FONT_XTINY, txts[i], just);
+            bx += iws[i] + dc.getTextWidthInPixels(txts[i], Graphics.FONT_XTINY) + gap;
+        }
+
+        // ---- Percentage of the ring (goal data: "goal", the others: name of the data) ----
+        if (ringT != FaceOptions.DATA_NONE && pct != null) {
+            var isGoal = ringT == 0 || ringT == 7 || ringT == 8;
+            var gy = s(227);
+            var gyb = gy + dc.getFontHeight(Graphics.FONT_XTINY) * 2 / 5;
+            var num = (pct * 100).toNumber().format("%d") + "%";
+            // full name, else the short one, else only the percentage (small screens)
+            var txt = (isGoal ? goalLabel : labels[ringT]) + " " + num;
+            if (!clearOfRing(dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY) / 2 + 1, gyb)) {
+                txt = (isGoal ? goalShort : shortLabels[ringT]) + " " + num;
+                if (!clearOfRing(dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY) / 2 + 1, gyb)) { txt = num; }
+            }
+            dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(cx, gy, Graphics.FONT_XTINY, txt, center);
+        }
+    }
+
+    // true when the corners (cx +/- hw, yb) of a text are at least 2 px away from every tick of the ring
+    function clearOfRing(hw, yb) {
+        var dy = yb - cy;
+        for (var i = 0; i < 60; i++) {
+            var a = Math.toRadians(i * 6 - 90);
+            var ca = Math.cos(a);
+            var sa = Math.sin(a);
+            var r0 = s((i % 5 == 0) ? 114 : 119);
+            // the tick runs from r0 to s(128) along (ca, sa); distance from the corner to it (both corners)
+            for (var side = -1; side <= 1; side += 2) {
+                var px = side * hw;
+                var t = px * ca + dy * sa;
+                if (t < r0) { t = r0; }
+                var ex = px - t * ca;
+                var ey = dy - t * sa;
+                if (ex * ex + ey * ey < 10) { return false; }     // ticks are 3-4 px wide: keep a clear pixel between
+            }
+        }
+        // and inside the ring
+        return hw * hw + dy * dy < s(127) * s(127);
     }
 
     // ---------- Drawing ----------
 
-    function drawTickRing(dc, pct) {
+    // a darker shade of a palette colour (FF -> AA, AA -> 55, 55 -> 00), for the frame lines
+    function dim(c) {
+        var out = 0;
+        for (var sh = 0; sh <= 16; sh += 8) {
+            var v = (c >> sh) & 0xFF;
+            v = v >= 0xFF ? 0xAA : (v >= 0xAA ? 0x55 : 0);
+            out |= v << sh;
+        }
+        return out == 0 ? C_DARK : out;
+    }
+
+    // left and right x of column p (0, 1, 2) of the slanted frame at height y
+    function colEdges(p, y, fy0, fy1, fw, sk) as Array<Float> {
+        var k = (y - fy0).toFloat() / (fy1 - fy0);
+        var off = s(4) - s(7) * k;                       // slant of the dividers
+        var dl = cx - s(23) + off;
+        var dr = cx + s(23) + off;
+        if (p == 1) { return [dl, dr]; }
+        if (p == 0) { return [cx - fw + sk * (1 - k), dl]; }
+        return [dr, cx + fw - sk * k];
+    }
+
+    function colX(p, y, fy0, fy1, fw, sk) {
+        var e = colEdges(p, y, fy0, fy1, fw, sk) as Array<Float>;
+        return ((e[0] + e[1]) / 2).toNumber();
+    }
+
+    // room for a text in column p, with a margin on each side
+    function colW(p, y, fy0, fy1, fw, sk) {
+        var e = colEdges(p, y, fy0, fy1, fw, sk) as Array<Float>;
+        return (e[1] - e[0]).toNumber() - s(4);
+    }
+
+    // the long label when it fits in the width, otherwise the short one
+    function fit(dc, long, short, w) {
+        return dc.getTextWidthInPixels(long, Graphics.FONT_XTINY) <= w ? long : short;
+    }
+
+    // parallelogram slanted to the right: top edge shifted right by sk
+    function drawPara(dc, x0, y0, x1, y1, sk) {
+        dc.drawLine(x0 + sk, y0, x1, y0);
+        dc.drawLine(x1, y0, x1 - sk, y1);
+        dc.drawLine(x1 - sk, y1, x0, y1);
+        dc.drawLine(x0, y1, x0 + sk, y0);
+    }
+
+    // 60 ticks; 45 of them form the gauge, from the lower left (tick 38) over the top to the lower right (tick 22)
+    function drawTickRing(dc, pct, colA) {
         if (pct > 1.0) { pct = 1.0; }
-        var lit = (pct * 60).toNumber();
+        var lit = (pct * 45 + 0.5).toNumber();
         for (var i = 0; i < 60; i++) {
             var a = Math.toRadians(i * 6 - 90);
             var rIn = s((i % 5 == 0) ? 114 : 119);
-            var col = C_DARK;
-            if (i < lit) {
-                if (i < 15)      { col = C_YELLOW; }
-                else if (i < 30) { col = C_AMBER; }
-                else if (i < 45) { col = C_ORANGE; }
-                else             { col = C_RED; }
-            }
-            dc.setColor(col, Graphics.COLOR_TRANSPARENT);
+            dc.setColor((i + 22) % 60 < lit ? colA : C_DARK, Graphics.COLOR_TRANSPARENT);
             dc.setPenWidth(i % 5 == 0 ? 4 : 3);
             dc.drawLine(cx + rIn * Math.cos(a), cy + rIn * Math.sin(a),
                         cx + s(128) * Math.cos(a), cy + s(128) * Math.sin(a));
@@ -159,6 +363,41 @@ class BrasaView extends WatchUi.WatchFace {
                         x + 8 * Math.cos(a), y + 8 * Math.sin(a));
         }
         dc.setPenWidth(1);
+    }
+
+    // half sun on the horizon with an arrow up (sunrise) or down (sunset)
+    function drawSunEvent(dc, x, y, up) {
+        dc.setColor(C_AMBER, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(6);
+        dc.drawArc(x, y, 3, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.setPenWidth(1);
+        dc.fillRectangle(x - 9, y + 1, 19, 1);
+        if (up) {
+            dc.fillPolygon([[x, y - 11], [x - 3, y - 8], [x + 3, y - 8]]);
+        } else {
+            dc.fillPolygon([[x, y - 7], [x - 3, y - 10], [x + 3, y - 10]]);
+        }
+    }
+
+    // next sunrise or sunset (times given by the watch, see FaceSun)
+    function updateSun() {
+        sunTxt = "--:--";
+        sunUp = false;
+        sunAt = null;
+        var sun = FaceSun.times();
+        var next = null;
+        var now = Time.now().value();
+        for (var i = 0; i < 3 && next == null; i++) {
+            var m = sun[i] as Time.Moment?;
+            if (m != null && m.value() > now) {
+                next = m;
+                sunUp = i != 1;
+            }
+        }
+        if (next == null) { return; }
+        sunAt = next.value();
+        var g = Gregorian.info(next, Time.FORMAT_SHORT);
+        sunTxt = FaceHourFont.hourText(g) + ":" + (g.min as Number).format("%02d");
     }
 
     function formatSteps(n) {

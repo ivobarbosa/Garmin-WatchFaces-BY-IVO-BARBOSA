@@ -34,6 +34,8 @@ module FaceLang {
             "Notificações" => "Notifications",
             "Intensidade solar" => "Solar intensity",
             "Nenhum" => "None",
+            "Janela redonda" => "Round window",
+            "Barra de baixo" => "Bottom bar",
             "Versão" => "Version",
             "Letra da hora" => "Time font",
             "Segmentos (LCD)" => "LCD segments",
