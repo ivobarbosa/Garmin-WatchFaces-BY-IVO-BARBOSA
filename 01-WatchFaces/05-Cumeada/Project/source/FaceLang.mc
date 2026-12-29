@@ -17,6 +17,8 @@ module FaceLang {
         return {
             "por" => "by",
             "Atual" => "Current",
+            "Janela redonda" => "Round window",
+            "Arco esquerdo" => "Left arc",
             "Versão" => "Version",
             "Letra da hora" => "Time font",
             "Segmentos (LCD)" => "LCD segments",
@@ -49,7 +51,6 @@ module FaceLang {
             "Posição 2" => "Position 2",
             "Posição 3" => "Position 3",
             "Posição 4" => "Position 4",
-            "Arco esquerdo" => "Left arc",
             "Objetivo de passos" => "Step goal",
             "Arco direito" => "Right arc"
         };

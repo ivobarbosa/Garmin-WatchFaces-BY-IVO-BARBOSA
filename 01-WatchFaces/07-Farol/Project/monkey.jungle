@@ -3,9 +3,11 @@ project.manifest = manifest.xml
 # fenix / Enduro (64-colour MIP): FarolView.mc, whole watch face always on
 base.excludeAnnotations = mono;amoled
 
-# AMOLED (Instinct 3 AMOLED, epix Gen 2 and Pro): FarolView.mc + resting screen; fonts in resources-round-<size>
+# AMOLED (Instinct 3 AMOLED, Forerunner 165, epix Gen 2 and Pro): FarolView.mc + resting screen; fonts in resources-round-<size>
 instinct3amoled45mm.excludeAnnotations = mono;mip
 instinct3amoled50mm.excludeAnnotations = mono;mip
+fr165.excludeAnnotations = mono;mip
+fr165m.excludeAnnotations = mono;mip
 epix2.excludeAnnotations = mono;mip
 epix2pro42mm.excludeAnnotations = mono;mip
 epix2pro47mm.excludeAnnotations = mono;mip

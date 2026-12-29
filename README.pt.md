@@ -47,7 +47,7 @@ Capturas do simulador do Connect IQ com as opções por omissão (Consoada: uma 
 | | fēnix 9 Pro Solar 51 mm | `fenix9prosolar51mm` |
 | | Enduro 3 | `enduro3` |
 
-O **Farol** (a partir da 1.2.0) funciona também em:
+O **Farol**, o **Cumeada** e o **Serra** (a partir da 1.2.0) funcionam também em:
 
 | Relógios | Pasta em `Release\` |
 |---|---|
@@ -57,8 +57,9 @@ O **Farol** (a partir da 1.2.0) funciona também em:
 | Instinct 3 AMOLED 45 / 50 mm | `instinct3amoled45mm`, `instinct3amoled50mm` |
 | epix (Gen 2) | `epix2` |
 | epix Pro (Gen 2) 42 / 47 / 51 mm | `epix2pro42mm`, `epix2pro47mm`, `epix2pro51mm` |
+| Forerunner 165 / 165 Music (Farol a partir da 1.2.1) | `fr165`, `fr165m` |
 
-Os outros mostradores ainda não suportam os modelos Instinct nem AMOLED. O fēnix 8 AMOLED e os Forerunner não são suportados.
+Os outros mostradores ainda não suportam os modelos Instinct nem AMOLED. O fēnix 8 AMOLED e os outros Forerunner não são suportados.
 
 ## Organização
 ```

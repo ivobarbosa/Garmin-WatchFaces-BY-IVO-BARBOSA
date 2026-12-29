@@ -1,0 +1,4 @@
+<properties>
+    <!-- black and white Instinct: steps in the first column (they have no room beside the date) -->
+    <property id="Coluna1" type="number">0</property>
+</properties>

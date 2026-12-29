@@ -47,7 +47,7 @@ Connect IQ simulator screenshots with the default settings (Consoada: one per st
 | | fēnix 9 Pro Solar 51 mm | `fenix9prosolar51mm` |
 | | Enduro 3 | `enduro3` |
 
-**Farol** (from 1.2.0) also runs on:
+**Farol**, **Cumeada** and **Serra** (from 1.2.0) also run on:
 
 | Watches | `Release\` folder |
 |---|---|
@@ -57,8 +57,9 @@ Connect IQ simulator screenshots with the default settings (Consoada: one per st
 | Instinct 3 AMOLED 45 / 50 mm | `instinct3amoled45mm`, `instinct3amoled50mm` |
 | epix (Gen 2) | `epix2` |
 | epix Pro (Gen 2) 42 / 47 / 51 mm | `epix2pro42mm`, `epix2pro47mm`, `epix2pro51mm` |
+| Forerunner 165 / 165 Music (Farol from 1.2.1) | `fr165`, `fr165m` |
 
-The other faces do not support Instinct or AMOLED models yet. fēnix 8 AMOLED and Forerunner are not supported.
+The other faces do not support Instinct or AMOLED models yet. fēnix 8 AMOLED and the other Forerunner models are not supported.
 
 ## Layout
 ```

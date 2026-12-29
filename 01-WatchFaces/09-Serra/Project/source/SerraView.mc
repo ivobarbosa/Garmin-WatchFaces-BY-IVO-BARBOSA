@@ -1,4 +1,6 @@
-// Serra - customisable utility watch face for round MIP watches (designed at 260x260, scaled to 240/280 px)
+// Serra - customisable utility watch face for round screens in colour (designed at 260x260, scaled to the watch):
+// fēnix / Enduro (MIP) and epix / Instinct 3 AMOLED. The black and white Instinct uses SerraMono.mc; the data of both
+// is in SerraBase.mc
 // Author: Ivo Barbosa
 //
 // Everything is drawn in code (no background bitmap):
@@ -10,21 +12,16 @@
 //   AM/PM + alarm on the left, notifications on the right
 // - three data columns, next sunrise/sunset | altitude and a stepped "mountain" of the altitude history
 // Customisable (settings.txt): time font and colours, accent, both bands, the ring and the 5 data fields.
-import Toybox.Activity;
-import Toybox.ActivityMonitor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
-import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
-import Toybox.Weather;
 import Toybox.WatchUi;
 
-class SerraView extends WatchUi.WatchFace {
-
-    var C = 130;          // screen centre (device pixels)
+(:color)
+class SerraView extends SerraBase {
 
     const COL_WHITE  = 0xFFFFFF;
     const COL_LGREY  = 0xAAAAAA;
@@ -38,16 +35,7 @@ class SerraView extends WatchUi.WatchFace {
     const ICON_COLORS = [0xFFFF00, 0xFF0000, 0xFFAA00, 0xFF5500, 0xFFAA00, 0xFFFF00, 0xFFFF00,
                          0xFFFF55, 0xFFAA00, 0xFFFF00, 0xFFFFFF, 0xFFFF00, 0x555555];
 
-    // weather condition (Weather.CONDITION_* 0..53) -> icon: 0 clear, 1 partly cloudy, 2 cloudy, 3 rain, 4 snow
-    const WX_ICON = [0, 1, 2, 3, 4, 2, 3, 4, 2, 2,
-                     4, 3, 3, 3, 3, 3, 4, 4, 4, 4,
-                     2, 4, 1, 0, 3, 3, 3, 3, 3, 2,
-                     2, 3, 2, 2, 4, 2, 3, 2, 2, 2,
-                     0, 3, 3, 4, 4, 3, 4, 4, 4, 3,
-                     4, 4, 1, 2];
-
     const BAND_TICKS = 11;     // ticks in each edge band
-    const CHART_BARS = 6;      // levels of the altitude "mountain"
     const CHART_STATIC = [0.12, 0.28, 0.44, 0.6, 0.8, 1.0];   // decorative shape without history
 
     // geometry precomputed in onLayout (device pixels)
@@ -56,25 +44,7 @@ class SerraView extends WatchUi.WatchFace {
     var bandL as Array<Array<Number>> = [] as Array<Array<Number>>;       // [x1, y1, x2, y2], bottom to top
     var bandR as Array<Array<Number>> = [] as Array<Array<Number>>;
 
-    var hourFont;
-    var awake = true;
-
-    // values recalculated only every 10 minutes
-    var lastSlow = -100;
-    var sunTxt = "--:--";
-    var sunUp = true;           // next event: sunrise (true) or sunset (false)
-    var srSec = null;           // today's sunrise/sunset (seconds since the epoch) for the night icon
-    var ssSec = null;
-    var wxIcon = -1;            // -1 = no weather
-    var wxTemp = null;
-    var chartW as Array<Float>? = null;     // width fraction of each level (top to bottom)
-    var chartCur = -1;          // level of the current altitude
-    var lastElev = null;
-
-    function initialize() {
-        WatchFace.initialize();
-        hourFont = new FaceHourFont();
-    }
+    function initialize() { SerraBase.initialize(); }
 
     function onLayout(dc) {
         C = dc.getWidth() / 2;
@@ -124,6 +94,7 @@ class SerraView extends WatchUi.WatchFace {
     }
 
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
+
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
 
     function onUpdate(dc) {
@@ -148,6 +119,8 @@ class SerraView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
+        if (!awake && drawRest(dc, clock, colH, colM, colA)) { return; }      // AMOLED always-on
+
         // ---- 24-hour scale, edge bands and 24 h marker ----
         drawScale(dc);
         drawBand(dc, bandL, FaceOptions.arcData(FaceConfig.BANDAESQ));
@@ -170,15 +143,14 @@ class SerraView extends WatchUi.WatchFace {
         var t;
 
         // ---- Date | steps ----
-        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        var date = (info.day_of_week as String).toUpper() + " " + (info.day as Number).format("%02d") + " " + (info.month as String).toUpper();
+        var date = dateText();
         dc.setColor(COL_ORANGE, Graphics.COLOR_TRANSPARENT);
         // a wide date ("THU 17 DEC") moves the row to the right, away from the left band
         var xd = dc.getTextWidthInPixels(date, Graphics.FONT_TINY) - s(101);
         xd = C + (xd > 0 ? xd : 0);
         dc.drawText(xd - s(7), s(104), Graphics.FONT_TINY, date, rm);
         dc.setColor(COL_DGREY, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(xd - 1, s(95), 2, s(19));
+        dc.fillRectangle(xd - u(1), s(95), u(2), s(19));
         drawIcon(dc, 0, xd + s(15), s(105));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(xd + s(25), s(104), Graphics.FONT_TINY, FaceData.value(0)[0], lm);
@@ -215,26 +187,33 @@ class SerraView extends WatchUi.WatchFace {
 
         // ---- Three data columns (icon above the value) between thin lines ----
         dc.setColor(COL_DGREY, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(C - s(75), s(170), s(150), 1);
-        dc.fillRectangle(C - s(27), s(175), 1, s(30));
-        dc.fillRectangle(C + s(27), s(175), 1, s(30));
-        dc.fillRectangle(C, s(210), 1, s(13));      // sunrise/sunset | altitude
+        dc.fillRectangle(C - s(75), s(170), s(150), u(1));
+        dc.fillRectangle(C - s(27), s(175), u(1), s(30));
+        dc.fillRectangle(C + s(27), s(175), u(1), s(30));
+        dc.fillRectangle(C, s(210), u(1), s(13));      // sunrise/sunset | altitude
         for (var p = 0; p < 3; p++) {
             t = FaceOptions.get(FaceConfig.COLUNA1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
             var cx = C + s(50 * (p - 1));
             drawIcon(dc, t, cx, s(182));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx, s(198), Graphics.FONT_XTINY, valueText(t), mm);
+            var txt = valueText(t);
+            var n = txt.length();
+            // wide fonts (Forerunner 165): "km" left out when it would touch the lines
+            if (C > 150 && n > 2 && dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY) > s(52) && txt.substring(n - 2, n).equals("km")) {
+                txt = txt.substring(0, n - 2);
+            }
+            dc.drawText(cx, s(198), Graphics.FONT_XTINY, txt, mm);
         }
 
         // ---- Next sunrise/sunset | altitude ----
-        drawSunEvent(dc, C - s(57), s(219), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
+        var xSun = C - s(7) - dc.getTextWidthInPixels(sunTxt, Graphics.FONT_XTINY) - u(11);     // more to the left with wide fonts
+        drawSunEvent(dc, C > 150 && xSun < C - s(57) ? xSun : C - s(57), s(219), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(C - s(7), s(216), Graphics.FONT_XTINY, sunTxt, rm);
         var altTxt = valueText(5);
         dc.drawText(C + s(7), s(216), Graphics.FONT_XTINY, altTxt, lm);
-        var xAlt = C + s(7) + dc.getTextWidthInPixels(altTxt, Graphics.FONT_XTINY) + 12;     // "2412m" needs more room
+        var xAlt = C + s(7) + dc.getTextWidthInPixels(altTxt, Graphics.FONT_XTINY) + u(12);     // "2412m" needs more room
         drawIcon(dc, 5, xAlt > C + s(57) ? xAlt : C + s(57), s(215));
 
         // ---- Altitude "mountain" ----
@@ -257,23 +236,12 @@ class SerraView extends WatchUi.WatchFace {
         dc.drawText(x, y, Graphics.FONT_TINY, valueText(t), rm);
     }
 
-    // altitude: also uses the last value of the elevation history
-    function valueText(t) {
-        if (t == 5) {
-            var alt = getAltitude();
-            return alt != null ? alt.format("%d") + "m" : "--";
-        }
-        return FaceData.value(t)[0];
-    }
-
-    // ---------- Drawing ----------
-
     function drawScale(dc) {
         for (var i = 0; i < hourTicks.size(); i++) {
             var tk = hourTicks[i];
             var even = tk[4] == 1;
             dc.setColor(even ? COL_LGREY : COL_DGREY, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(even ? 2 : 1);
+            dc.setPenWidth(u(even ? 2 : 1));
             dc.drawLine(tk[0], tk[1], tk[2], tk[3]);
         }
         dc.setPenWidth(1);
@@ -292,17 +260,6 @@ class SerraView extends WatchUi.WatchFace {
         if (f < 0.67) { return COL_ORANGE; }
         if (f < 0.9) { return COL_DORANGE; }
         return COL_RED;
-    }
-
-    // number of lit elements (0..n) for data type t
-    function litCount(t, n) {
-        if (t == FaceOptions.DATA_NONE) { return 0; }
-        var f = FaceData.fraction(t);
-        if (f == null) { return 0; }
-        var k = (f * n + 0.5).toNumber();
-        if (k < 0) { k = 0; }
-        if (k > n) { k = n; }
-        return k;
     }
 
     function drawBand(dc, ticks as Array<Array<Number>>, t) {
@@ -335,13 +292,6 @@ class SerraView extends WatchUi.WatchFace {
         drawWeather(dc, x, y);
     }
 
-    function isNight() {
-        var now = Time.now().value();
-        if (srSec != null && ssSec != null) { return now < srSec || now >= ssSec; }
-        var h = System.getClockTime().hour;
-        return h < 7 || h >= 19;
-    }
-
     function drawWeather(dc, x, y) {
         if (wxIcon < 0) {
             dc.setColor(COL_DGREY, Graphics.COLOR_TRANSPARENT);
@@ -360,7 +310,7 @@ class SerraView extends WatchUi.WatchFace {
             drawCloud(dc, x, y - s(4), COL_LGREY);
             if (wxIcon == 3) {
                 dc.setColor(0x00AAFF, Graphics.COLOR_TRANSPARENT);
-                dc.setPenWidth(2);
+                dc.setPenWidth(u(2));
                 for (var i = -1; i <= 1; i++) {
                     var dx = x + i * s(6);
                     dc.drawLine(dx + s(1), y + s(5), dx - s(2), y + s(11));
@@ -369,7 +319,7 @@ class SerraView extends WatchUi.WatchFace {
             } else {
                 dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
                 for (var i = -1; i <= 1; i++) {
-                    dc.fillCircle(x + i * s(6), y + s(8) + (i == 0 ? s(3) : 0), 2);
+                    dc.fillCircle(x + i * s(6), y + s(8) + (i == 0 ? s(3) : 0), u(2));
                 }
             }
         }
@@ -378,12 +328,12 @@ class SerraView extends WatchUi.WatchFace {
     function drawSun(dc, x, y, r) {
         dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(x, y, r);
-        dc.setPenWidth(2);
+        dc.setPenWidth(u(2));
         for (var i = 0; i < 8; i++) {
             var a = Math.toRadians(i * 45);
             var c = Math.cos(a);
             var sn = Math.sin(a);
-            dc.drawLine(x + (r + 2) * c, y + (r + 2) * sn, x + (r + s(5)) * c, y + (r + s(5)) * sn);
+            dc.drawLine(x + (r + u(2)) * c, y + (r + u(2)) * sn, x + (r + s(5)) * c, y + (r + s(5)) * sn);
         }
         dc.setPenWidth(1);
     }
@@ -407,37 +357,37 @@ class SerraView extends WatchUi.WatchFace {
     // half sun on the horizon with an arrow up (sunrise) or down (sunset)
     function drawSunEvent(dc, x, y, color, up) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
-        dc.drawArc(x, y, 3, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.setPenWidth(u(6));
+        dc.drawArc(x, y, u(3), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
         dc.setPenWidth(1);
-        dc.fillRectangle(x - 9, y + 1, 19, 1);
+        dc.fillRectangle(x - u(9), y + u(1), u(19), u(1));
         if (up) {
-            dc.fillPolygon([[x, y - 13], [x - 3, y - 10], [x + 3, y - 10]]);
+            dc.fillPolygon([[x, y - u(13)], [x - u(3), y - u(10)], [x + u(3), y - u(10)]]);
         } else {
-            dc.fillPolygon([[x, y - 9], [x - 3, y - 12], [x + 3, y - 12]]);
+            dc.fillPolygon([[x, y - u(9)], [x - u(3), y - u(12)], [x + u(3), y - u(12)]]);
         }
     }
 
     // alarm clock
     function drawAlarm(dc, x, y, col) {
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawCircle(x, y, 6);
-        dc.drawLine(x, y, x, y - 3);
-        dc.drawLine(x, y, x + 3, y);
-        dc.drawLine(x - 4, y + 5, x - 6, y + 8);
-        dc.drawLine(x + 4, y + 5, x + 6, y + 8);
+        dc.setPenWidth(u(2));
+        dc.drawCircle(x, y, u(6));
+        dc.drawLine(x, y, x, y - u(3));
+        dc.drawLine(x, y, x + u(3), y);
+        dc.drawLine(x - u(4), y + u(5), x - u(6), y + u(8));
+        dc.drawLine(x + u(4), y + u(5), x + u(6), y + u(8));
         dc.setPenWidth(1);
-        dc.fillCircle(x - 6, y - 6, 2);
-        dc.fillCircle(x + 6, y - 6, 2);
+        dc.fillCircle(x - u(6), y - u(6), u(2));
+        dc.fillCircle(x + u(6), y - u(6), u(2));
     }
 
     function drawBell(dc, x, y, col) {
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y - 1, 5);
-        dc.fillRectangle(x - 5, y - 1, 11, 4);
-        dc.fillRectangle(x - 7, y + 3, 15, 2);
-        dc.fillCircle(x, y + 6, 2);
+        dc.fillCircle(x, y - u(1), u(5));
+        dc.fillRectangle(x - u(5), y - u(1), u(11), u(4));
+        dc.fillRectangle(x - u(7), y + u(3), u(15), u(2));
+        dc.fillCircle(x, y + u(6), u(2));
     }
 
     // icon of each data type in the warm palette, centred on (x, y)
@@ -448,39 +398,39 @@ class SerraView extends WatchUi.WatchFace {
             return;
         }
         if (t == 10) { drawBell(dc, x, y, COL_WHITE); return; }
-        if (t == 11) { drawSun(dc, x, y, 3); return; }
+        if (t == 11) { drawSun(dc, x, y, u(3)); return; }
         dc.setColor(ICON_COLORS[t], Graphics.COLOR_TRANSPARENT);
         if (t == 0) {          // steps
-            dc.fillEllipse(x - 4, y - 3, 3, 5);
-            dc.fillEllipse(x + 4, y + 1, 3, 5);
+            dc.fillEllipse(x - u(4), y - u(3), u(3), u(5));
+            dc.fillEllipse(x + u(4), y + u(1), u(3), u(5));
         } else if (t == 1) {   // heart
-            dc.fillCircle(x - 3, y - 1, 4);
-            dc.fillCircle(x + 3, y - 1, 4);
-            dc.fillPolygon([[x - 7, y], [x + 7, y], [x, y + 7]]);
+            dc.fillCircle(x - u(3), y - u(1), u(4));
+            dc.fillCircle(x + u(3), y - u(1), u(4));
+            dc.fillPolygon([[x - u(7), y], [x + u(7), y], [x, y + u(7)]]);
         } else if (t == 2) {   // bolt (Body Battery)
-            dc.fillPolygon([[x + 3, y - 9], [x - 5, y + 1], [x, y + 1], [x - 3, y + 9], [x + 5, y - 1], [x, y - 1]]);
+            dc.fillPolygon([[x + u(3), y - u(9)], [x - u(5), y + u(1)], [x, y + u(1)], [x - u(3), y + u(9)], [x + u(5), y - u(1)], [x, y - u(1)]]);
         } else if (t == 3) {   // flame (calories)
-            dc.fillCircle(x, y + 3, 5);
-            dc.fillPolygon([[x - 5, y + 3], [x + 5, y + 3], [x + 1, y - 9]]);
+            dc.fillCircle(x, y + u(3), u(5));
+            dc.fillPolygon([[x - u(5), y + u(3)], [x + u(5), y + u(3)], [x + u(1), y - u(9)]]);
             dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x, y + 4, 2);
+            dc.fillCircle(x, y + u(4), u(2));
         } else if (t == 4) {   // wave (stress)
             FaceData.polyline(dc, x, y, FaceData.WAVE);
         } else if (t == 5) {   // mountain (altitude)
-            dc.fillPolygon([[x - 9, y + 6], [x - 3, y - 6], [x + 1, y - 1], [x + 4, y - 4], [x + 9, y + 6]]);
+            dc.fillPolygon([[x - u(9), y + u(6)], [x - u(3), y - u(6)], [x + u(1), y - u(1)], [x + u(4), y - u(4)], [x + u(9), y + u(6)]]);
         } else if (t == 7) {   // stairs (floors)
             FaceData.polyline(dc, x, y, FaceData.STAIRS);
         } else if (t == 8) {   // stopwatch (intensity minutes)
-            dc.setPenWidth(2);
-            dc.drawCircle(x, y + 1, 6);
-            dc.drawLine(x, y + 1, x, y - 3);
+            dc.setPenWidth(u(2));
+            dc.drawCircle(x, y + u(1), u(6));
+            dc.drawLine(x, y + u(1), x, y - u(3));
             dc.setPenWidth(1);
-            dc.fillRectangle(x - 2, y - 9, 5, 2);
+            dc.fillRectangle(x - u(2), y - u(9), u(5), u(2));
         } else if (t == 9) {   // pin (distance)
-            dc.fillCircle(x, y - 3, 5);
-            dc.fillPolygon([[x - 5, y - 1], [x + 5, y - 1], [x, y + 8]]);
+            dc.fillCircle(x, y - u(3), u(5));
+            dc.fillPolygon([[x - u(5), y - u(1)], [x + u(5), y - u(1)], [x, y + u(8)]]);
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x, y - 3, 2);
+            dc.fillCircle(x, y - u(3), u(2));
         }
     }
 
@@ -506,110 +456,57 @@ class SerraView extends WatchUi.WatchFace {
         }
     }
 
-    // ---------- Slow data ----------
+    // ---------- Always-on (only the AMOLED screens need it) ----------
 
-    function updateSun() {
-        sunTxt = "--:--";
-        sunUp = true;
-        srSec = null;
-        ssSec = null;
-        var sun = FaceSun.times();
-        var sr = sun[0];
-        var ss = sun[1];
-        if (sr == null || ss == null) { return; }
-        srSec = sr.value();
-        ssSec = ss.value();
-        var n = Time.now().value();
-        if (n < srSec) {
-            sunTxt = fmtMoment(sr);
-        } else if (n < ssSec) {
-            sunTxt = fmtMoment(ss);
-            sunUp = false;
-        } else {
-            var sr2 = sun[2];
-            if (sr2 != null) { sunTxt = fmtMoment(sr2); }
-        }
+    // true when the resting screen was drawn; MIP screens keep the whole watch face
+    (:mip)
+    function drawRest(dc, clock, colH, colM, colA) as Boolean { return false; }
+
+    // time in thin outlines and the date, in darker colours, moved a little every minute: far below the 10 % of lit
+    // pixels that Garmin allows
+    (:amoled)
+    function drawRest(dc, clock, colH, colM, colA) as Boolean {
+        if (!System.getDeviceSettings().requiresBurnInProtection) { return false; }
+        var letra = FaceOptions.get(FaceConfig.LETRAHORA);
+        var x = C + s(REST_X[clock.min % 7]);
+        var y = C + s(REST_Y[clock.min % 5]);
+        var hh = FaceHourFont.hourText(clock);
+        var mn = clock.min.format("%02d");
+        var f = restFont(letra);
+        var wH = dc.getTextWidthInPixels(hh, f);
+        var wC = dc.getTextWidthInPixels(":", f);
+        var x0 = x - (wH + wC + dc.getTextWidthInPixels(mn, f)) / 2;
+        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        dc.setColor(dim(colH), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0, y, f, hh, lm);
+        dc.setColor(dim(colA), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + wH, y, f, ":", lm);
+        dc.setColor(dim(colM), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + wH + wC, y, f, mn, lm);
+        dc.setColor(0x777777, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y - s(46), Graphics.FONT_TINY, dateText(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        return true;
     }
 
-    function fmtMoment(m) {
-        var i = Gregorian.info(m, Time.FORMAT_SHORT);
-        return FaceHourFont.hourText(i) + ":" + (i.min as Number).format("%02d");
+    (:amoled) var restF as WatchUi.FontResource? = null;
+    (:amoled) var restIdx as Number = -1;
+    (:amoled) const REST_X = [-6, 0, -1, -5, 10, 6, 3];
+    (:amoled) const REST_Y = [-4, -8, -14, 14, 2];
+
+    // outlined version of the chosen time font (the watch's own font has none: Condensed)
+    (:amoled)
+    function restFont(letra as Number) as WatchUi.FontResource {
+        if (letra != restIdx) {
+            restF = null;
+            restF = WatchUi.loadResource(letra == 0 ? Rez.Fonts.FinaLcd : (letra == 3 ? Rez.Fonts.FinaItal : Rez.Fonts.FinaCond)) as WatchUi.FontResource;
+            restIdx = letra;
+        }
+        return restF as WatchUi.FontResource;
     }
 
-    function updateWeather() {
-        wxIcon = -1;
-        wxTemp = null;
-        if (!(Toybox has :Weather)) { return; }
-        var cc = Weather.getCurrentConditions();
-        if (cc == null) { return; }
-        var c = cc.condition;
-        if (c != null) {
-            wxIcon = (c >= 0 && c < WX_ICON.size()) ? WX_ICON[c] : 2;
-        }
-        var tc = cc.temperature;
-        if (tc != null) {
-            if (System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE) {
-                tc = tc * 9.0 / 5.0 + 32;
-            }
-            wxTemp = Math.round(tc).toNumber().format("%d");
-        }
-    }
-
-    // Last 4 hours of elevation -> width of each level of the "mountain"
-    function updateElevation() {
-        chartW = null;
-        chartCur = -1;
-        if (!(Toybox has :SensorHistory) || !(SensorHistory has :getElevationHistory)) { return; }
-        var it = SensorHistory.getElevationHistory({
-            :period => new Time.Duration(4 * 3600),
-            :order => SensorHistory.ORDER_OLDEST_FIRST
-        });
-        var vals = [] as Array<Float>;
-        var mn = 99999.0;
-        var mx = -99999.0;
-        var smp = it.next();
-        while (smp != null) {
-            if (smp.data != null) {
-                var v = smp.data.toFloat();
-                vals.add(v);
-                if (v < mn) { mn = v; }
-                if (v > mx) { mx = v; }
-            }
-            smp = it.next();
-        }
-        var n = vals.size();
-        if (n < 2) { return; }
-        lastElev = vals[n - 1];
-        var range = mx - mn;
-        if (range < 20.0) { mn -= (20.0 - range) / 2; range = 20.0; }
-
-        // level of each sample (0 = bottom .. CHART_BARS-1 = top), then cumulative from the top
-        var cnt = new Array<Number>[CHART_BARS];
-        for (var b = 0; b < CHART_BARS; b++) { cnt[b] = 0; }
-        for (var i = 0; i < n; i++) {
-            cnt[level(vals[i], mn, range)] += 1;
-        }
-        var w = new Array<Float>[CHART_BARS];
-        var acc = 0;
-        for (var b = CHART_BARS - 1; b >= 0; b--) {
-            acc += cnt[b];
-            w[CHART_BARS - 1 - b] = acc.toFloat() / n;     // index 0 = top bar
-        }
-        chartW = w;
-        chartCur = CHART_BARS - 1 - level(vals[n - 1], mn, range);
-    }
-
-    function level(v, mn, range) as Number {
-        var l = ((v - mn) / range * CHART_BARS).toNumber();
-        if (l < 0) { l = 0; }
-        if (l >= CHART_BARS) { l = CHART_BARS - 1; }
-        return l;
-    }
-
-    function getAltitude() {
-        var info = Activity.getActivityInfo();
-        if (info != null && info.altitude != null) { return info.altitude.toNumber(); }
-        if (lastElev != null) { return lastElev.toNumber(); }
-        return null;
+    // two thirds of the brightness of a colour
+    (:amoled)
+    function dim(c as Number) as Number {
+        return (((c >> 16) & 0xFF) * 2 / 3) << 16 | (((c >> 8) & 0xFF) * 2 / 3) << 8 | ((c & 0xFF) * 2 / 3);
     }
 }
