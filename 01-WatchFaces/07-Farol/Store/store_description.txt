@@ -14,7 +14,7 @@ Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sob
 - Proximo nascer ou por do sol e temperatura com icone do tempo
 - Frequencia cardiaca e passos
 - Bateria com arco segmentado em baixo
-- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com a Body Battery na janela redonda
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com a Body Battery na janela redonda (Instinct 2: calorias em vez do nascer/por do sol)
 - epix e Instinct 3 AMOLED: ecra em repouso so com a data e a hora em contorno
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, riscas nas horas, dado de cada arco e os 4 valores das linhas
 - Data em portugues
@@ -37,7 +37,7 @@ Farol is a bold, highly readable digital watch face with a two-tone time on a bl
 - Next sunrise or sunset and temperature with a weather icon
 - Heart rate and steps
 - Battery with a segmented bottom arc
-- Instinct 2, 3 Solar and E: the same design in black and white, with Body Battery in the round window
+- Instinct 2, 3 Solar and E: the same design in black and white, with Body Battery in the round window (Instinct 2: calories instead of sunrise/sunset)
 - epix and Instinct 3 AMOLED: resting screen with only the date and the outlined time
 - Customisable on the watch and in the Connect IQ app: time font and colours, hour hatching, data of each arc and the 4 row values
 
