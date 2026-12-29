@@ -7,5 +7,4 @@
     <property id="Dado2" type="number">1</property>
     <property id="Dado3" type="number">2</property>
     <property id="Dado4" type="number">6</property>
-    <property id="Anel" type="number">1</property>
 </properties>

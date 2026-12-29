@@ -7,25 +7,25 @@ tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#
 **Support (buy me a coffee):** https://ko-fi.com/ivobarbosa
 
 ## What it shows (defaults)
-- 60-tick ring that lights up with the step goal progress
 - Date (Portuguese, e.g. QUA 2 DEZ)
 - Hours above minutes, right-aligned, in a bold italic font; seconds when you raise your wrist
-- Right column: steps, heart rate and battery, each with a progress bar
-- Solar intensity at the bottom
+- Right column: steps, heart rate (last hour as bars), Body Battery and battery, each with a label
+- Solar intensity, temperature and next sunrise or sunset at the bottom
 
 ## Customisation
 On the watch: hold UP·MENU → Watch Face → Aurora → Customize (or in the Connect IQ phone app when installed from the store).
-Time font (LCD segments, System, Condensed, Italic), hour, minute and accent colours, the data of the 3 rows and
-of the tick ring.
+Time font (LCD segments, System, Condensed, Italic), hour, minute and accent colours, and the data of the 4 rows.
 - `settings.txt` – list of settings and defaults; after editing it, in this folder run
   `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`
 - `resources/fonts/` – time fonts for 260 px, generated with `gen_fonts.ps1 -Height 61` (same folder);
   `resources-round-240x240/fonts/` and `resources-round-280x280/fonts/` – the same at `-Height 56` and `-Height 66`
   (add `-Resources resources-round-240x240` / `-Resources resources-round-280x280`)
+- After generating fonts, save the PNGs as grey without alpha (`Image.open(f).convert("RGBA").split()[-1].save(f)`);
+  with alpha the compiler makes every edge pixel solid. `aurora_fonts.py` (label and value fonts) already does it
 - `source/FaceCommon.mc` – shared code (copy of `02-Tools\common`)
 
 ## Files
-- No background bitmap: the background (unlit ticks, divider line, sun), time, data and bars are all drawn in code,
+- No background bitmap: the background (divider lines, sun), time, data and bars are all drawn in code,
   scaled to the screen size (`FaceScale.s()` in `source/FaceCommon.mc`)
 - `resources/drawables/` – launcher icon only
 - `gen.py` – only generates the launcher icon (needs Python + Pillow + the Roboto font)

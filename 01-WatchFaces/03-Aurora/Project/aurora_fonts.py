@@ -7,7 +7,7 @@ TTF=sys.argv[1]; OUT=sys.argv[2]
 SETS={"rotulo":("ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÂÊÔÃÕÇ0123456789./-% bpmkcal",650,75),
       "valor":("0123456789%-.:°km ",700,90),
       "valorp":("0123456789%-.:°km ",700,90)}
-CAPS={"240":{"rotulo":6,"valor":12,"valorp":9},"260":{"rotulo":7,"valor":13,"valorp":10},"280":{"rotulo":7,"valor":14,"valorp":11}}
+CAPS={"240":{"rotulo":9,"valor":15,"valorp":11},"260":{"rotulo":10,"valor":16,"valorp":12},"280":{"rotulo":11,"valor":18,"valorp":13}}
 def font(sz,w,wd):
     f=ImageFont.truetype(TTF,sz);f.set_variation_by_axes([w,wd]);return f
 def fit(cap,w,wd):
@@ -32,7 +32,8 @@ def write(od,name,f,chars):
     for c,m,x,y,xo,yo,adv in pl:
         A.paste(Image.new("RGBA",m.size,(255,255,255,255)),(x,y),m)
         L.append(f"char id={ord(c)} x={x} y={y} width={m.size[0]} height={m.size[1]} xoffset={xo} yoffset={yo} xadvance={adv} page=0 chnl=15")
-    A.save(f"{od}/{name}.png"); open(f"{od}/{name}.fnt","w",encoding="utf-8").write("\n".join(L)+"\n")
+    # grey PNG without alpha: with alpha the compiler makes every edge pixel solid and small letters clog
+    A.split()[-1].save(f"{od}/{name}.png"); open(f"{od}/{name}.fnt","w",encoding="utf-8").write("\n".join(L)+"\n")
 for res,caps in CAPS.items():
     od=os.path.join(OUT,res);os.makedirs(od,exist_ok=True)
     for name,(chars,w,wd) in SETS.items():

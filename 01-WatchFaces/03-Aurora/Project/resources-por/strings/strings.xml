@@ -16,7 +16,7 @@
     <string id="C7">Rosa</string>
     <string id="C8">Cinzento</string>
     <string id="T_CorMinutos">Cor dos minutos</string>
-    <string id="T_CorDestaque">Cor de destaque (anel, data, segundos)</string>
+    <string id="T_CorDestaque">Cor de destaque (data, segundos)</string>
     <string id="T_Dado1">Linha 1</string>
     <string id="D0">Passos</string>
     <string id="D1">Frequência cardíaca</string>
@@ -34,13 +34,4 @@
     <string id="T_Dado2">Linha 2</string>
     <string id="T_Dado3">Linha 3</string>
     <string id="T_Dado4">Linha 4</string>
-    <string id="T_Anel">Anel de marcas</string>
-    <string id="A0">Bateria</string>
-    <string id="A1">Objetivo de passos</string>
-    <string id="A2">Body Battery</string>
-    <string id="A3">Stress</string>
-    <string id="A4">Andares</string>
-    <string id="A5">Minutos de intensidade</string>
-    <string id="A6">Intensidade solar</string>
-    <string id="A7">Nenhum</string>
 </strings>

@@ -38,6 +38,7 @@ Cor das horas|Hour colour
 Cor dos minutos|Minute colour
 Cor de destaque|Accent colour
 Cor de destaque (data)|Accent colour (date)
+Cor de destaque (data, segundos)|Accent colour (date, seconds)
 Cor de destaque (dia e segundos)|Accent colour (day and seconds)
 Cor de destaque (anel, data, segundos)|Accent colour (ring, date, seconds)
 Cor de destaque (linha, segundos)|Accent colour (line, seconds)
