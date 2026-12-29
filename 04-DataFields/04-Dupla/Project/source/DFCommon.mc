@@ -11,6 +11,7 @@ import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.Weather;
+import Toybox.WatchUi;
 
 module DF {
 
@@ -175,6 +176,114 @@ module DF {
         }
         dc.setPenWidth(1);
     }
+
+    // ---- half or a third of the screen: a name and one big number, as big as the watch's own fields ----
+    // (Ivo, 17/12: small text cannot be read while running). Kept away from the round edge: lower in a
+    // field at the top of the screen, higher in one at the bottom; the unit goes when the number is too wide.
+    function nameNumber(dc as Graphics.Dc, size as Number, flags as Number, label as String, lcol as Number,
+                        n as String, unit as String, col as Number, kind as Number, icol as Number) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var x = w / 2;
+        var wide = w >= System.getDeviceSettings().screenWidth * 3 / 4;
+        var big = (size == 1) ? (wide ? Graphics.FONT_NUMBER_THAI_HOT : Graphics.FONT_NUMBER_HOT) : Graphics.FONT_NUMBER_MEDIUM;
+        var lf = (size == 1) ? Graphics.FONT_SMALL : Graphics.FONT_TINY;
+        var top = (flags & WatchUi.DataField.OBSCURE_TOP) != 0;
+        var bottom = (flags & WatchUi.DataField.OBSCURE_BOTTOM) != 0;
+        var room = (top != bottom) ? w * 66 / 100 : w * 82 / 100;   // narrower where the number sits near the round edge
+        if (noValue(n) || dc.getTextWidthInPixels(n, big) + dc.getTextWidthInPixels(unit, lf) + 3 > room) { unit = ""; }
+        label = fitLabel(dc, label, lf, w * 82 / 100 - iconRoom(dc, lf));
+        var yl = h * 24 / 100;
+        var yn = h * 61 / 100;
+        if (top && !bottom) { yl = h * 34 / 100; yn = h * 70 / 100; }
+        else if (bottom && !top) { yl = h * 17 / 100; yn = h * 52 / 100; }
+        iconText(dc, x, yl, lf, label, lcol, kind, icol);
+        numUnit(dc, x, yn, big, n, lf, unit, col, fg());
+    }
+
+    // "--" and the like: no unit after them (a lone "%" under the dashes, Ivo 29/12)
+    function noValue(n as String) as Boolean {
+        var a = n.toCharArray();
+        for (var i = 0; i < a.size(); i++) { if (a[i] >= '0' && a[i] <= '9') { return false; } }
+        return true;
+    }
+
+    // only the last words of a label while it is wider than room
+    function fitLabel(dc as Graphics.Dc, label as String, f as Graphics.FontDefinition, room as Number) as String {
+        while (dc.getTextWidthInPixels(label, f) > room && label.find(" ") != null) {
+            label = label.substring((label.find(" ") as Number) + 1, label.length()) as String;
+        }
+        return label;
+    }
+
+    // the room an icon and its gap take before a label in font f
+    function iconRadius(dc as Graphics.Dc, f as Graphics.FontDefinition) as Number { return (dc.getFontHeight(f) * 27 + 50) / 100; }
+    function iconRoom(dc as Graphics.Dc, f as Graphics.FontDefinition) as Number { var r = iconRadius(dc, f); return 2 * r + r * 2 / 3; }   // the widest icon and its gap
+
+    // a label centred on x with the field's icon in its colour before it (Ivo, 29/12); kind < 0: no icon
+    function iconText(dc as Graphics.Dc, x as Number, y as Number, f as Graphics.FontDefinition, label as String, lcol as Number,
+                      kind as Number, icol as Number) as Void {
+        if (kind < 0) { text(dc, x, y, f, label, lcol); return; }
+        var r = iconRadius(dc, f);
+        iconLabel(dc, x, y, f, label, lcol, kind, icol, r, r * 2 / 3);
+    }
+
+    // icon + label as one block centred on x: every icon in a box as tall as the capitals, its centre on theirs,
+    // and the same gap from the icon's right edge to the text, whatever its shape (Ivo, 29/12: all aligned alike)
+    function iconLabel(dc as Graphics.Dc, x as Number, y as Number, f as Graphics.FontDefinition, label as String, lcol as Number,
+                       kind as Number, icol as Number, r as Number, gap as Number) as Void {
+        var iw = iconWidth(kind, r);
+        var tw = dc.getTextWidthInPixels(label, f);
+        var x0 = x - (iw + gap + tw) / 2;
+        // the capitals of a VCENTER text sit about one pixel below y
+        icon(dc, kind, x0 + iw / 2, y + 1, r, icol);
+        dc.setColor(lcol, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + iw + gap, y, f, label, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // drawn width of each icon (see icon())
+    function iconWidth(kind as Number, r as Number) as Number {
+        if (kind == 2) { return (r * 4 / 3) | 1; }
+        return 2 * r;
+    }
+
+    // the fields' icons, centred on (cx, y) in a box 2r tall: 0 finish flag, 1 mountain, 2 drop, 3 two stacked bars (Dupla).
+    // Each fills the box from top to bottom so that none looks higher or lower than the others.
+    function icon(dc as Graphics.Dc, kind as Number, cx as Number, y as Number, r as Number, col as Number) as Void {
+        dc.setColor(col, Graphics.COLOR_TRANSPARENT);
+        var t = y - r;
+        var h = 2 * r;
+        if (kind == 0) {
+            // flag: a pole the whole height and a 3 x 3 chequered cloth in its top part
+            var x0 = cx - r;
+            dc.fillRectangle(x0, t, 2, h);
+            var c = (h - 2) / 3;
+            for (var i = 0; i < 3; i++) {
+                for (var j = 0; j < 2; j++) {
+                    if ((i + j) % 2 == 0) { dc.fillRectangle(x0 + 2 + i * c, t + j * c, c, c); }
+                }
+            }
+            dc.drawRectangle(x0 + 2, t, 3 * c, 2 * c);
+        } else if (kind == 1) {
+            dc.fillPolygon([[cx - r, t + h], [cx - r / 3, t], [cx + r / 4, t + r * 3 / 4], [cx + r / 2, t + r / 2], [cx + r, t + h]]);
+        } else if (kind == 2) {
+            var rr = r * 2 / 3;
+            dc.fillCircle(cx, t + h - rr - 1, rr);
+            dc.fillPolygon([[cx, t], [cx - rr, t + h - rr - 1], [cx + rr, t + h - rr - 1]]);
+        } else {
+            var bh = r * 4 / 5;
+            dc.fillRectangle(cx - r, t, 2 * r, bh);
+            dc.fillRectangle(cx - r, t + h - bh, 2 * r, bh);
+        }
+    }
+
+    // the field's name, small and low on the whole screen, at the same height in all fields, with its icon
+    // before it in the field's colour (Ivo, 28/12: to tell them apart). icon: see icon()
+    function footer(dc as Graphics.Dc, name as String, kind as Number, col as Number) as Void {
+        var h = dc.getHeight();
+        iconLabel(dc, dc.getWidth() / 2, s(233, h), Graphics.FONT_XTINY, name, dark ? 0xAAAAAA : 0x555555, kind, col, s(6, h), s(4, h));
+    }
+
     // scale a 260 px design value to this field's full-screen size
     function s(v as Number, h as Number) as Number { return (v * h + 130) / 260; }
 }

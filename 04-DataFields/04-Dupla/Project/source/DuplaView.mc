@@ -4,6 +4,7 @@
 import Toybox.Activity;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.WatchUi;
 
 class DuplaView extends WatchUi.DataField {
@@ -67,9 +68,11 @@ class DuplaView extends WatchUi.DataField {
         if (size == 2) {
             // one above the other, as big as the watch's own 2-field screen: a name and one number each
             // (260 px design scaled to this field; Ivo found the small lines unreadable while running)
-            dc.fillRectangle(0, h / 2 - 1, w, 2);
-            big(dc, a, top, w / 2, DF.s(38, h), DF.s(87, h));
-            big(dc, b, bottom, w / 2, DF.s(149, h), DF.s(195, h));
+            // a little higher than the middle, to leave room for the name at the bottom (Ivo, 29/12)
+            dc.fillRectangle(0, DF.s(119, h) - 1, w, 2);
+            big(dc, a, top, w / 2, DF.s(32, h), DF.s(81, h));
+            big(dc, b, bottom, w / 2, DF.s(136, h), DF.s(183, h));
+            DF.footer(dc, "DUPLA", 3, DF.teal());
         } else if (size == 1) {
             // half screen: side by side
             // away from the edge where the round screen is narrow: lower in a top field, higher in a bottom one
@@ -91,6 +94,7 @@ class DuplaView extends WatchUi.DataField {
         var label = c[0] as String;
         var n = c[2] as String;
         var unit = c[3] as String;
+        if (DF.noValue(n)) { unit = ""; }
         if (n.find(":") == null && n.length() > 3 && unit.length() > 0) {
             // only the last word of the name, to fit with the unit ("SUBIR · m")
             while (label.find(" ") != null) { label = label.substring((label.find(" ") as Number) + 1, label.length()) as String; }
@@ -98,7 +102,14 @@ class DuplaView extends WatchUi.DataField {
             unit = "";
         }
         if (c.size() > 9) { DF.pill(dc, x, yl, f, label, c[1] as Number); }
-        else { DF.text(dc, x, yl, f, label, DF.fg()); }
+        else {
+            // the field's icon before the name; a long name keeps its last word where the round screen is narrow
+            var r = dc.getWidth() / 2;
+            var dy = (yl - dc.getHeight() / 2).abs() + dc.getFontHeight(f) * 20 / 100;
+            var room = (Math.sqrt(r * r - dy * dy) * 2).toNumber() - DF.s(4, dc.getHeight()) - DF.iconRoom(dc, f);
+            label = DF.fitLabel(dc, label, f, room);
+            DF.iconText(dc, x, yl, f, label, DF.fg(), which, (which == 0) ? DF.green() : ((which == 1) ? DF.orange() : DF.blue()));
+        }
         var col = c[4] as Number;
         if (which == 0 && (c[6] as Number) != DF.grey()) { col = c[6] as Number; }
         DF.numUnit(dc, x, yn, Graphics.FONT_NUMBER_THAI_HOT, n, f, unit, col, DF.fg());

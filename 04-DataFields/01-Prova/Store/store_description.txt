@@ -12,10 +12,13 @@ Prova e um campo de dados para provas de trilho e corrida, pensado para relogios
 - Diferenca para o teu objetivo de tempo, a verde ou a vermelho
 - Diz se chegas antes de escurecer (por do sol calculado pela tua posicao)
 - Diz se a bateria do relogio aguenta ate ao fim, ao ritmo de consumo da prova
+- Corrida livre, sem percurso nem distancia: a luz do dia que resta ate escurecer e o esforco feito; de noite, o esforco e a hora a que amanhece
 - A ecra inteiro mostra tudo; em meio ecra ou menos mostra o tempo previsto
+- Numeros grandes, legiveis a correr, como os campos da propria Garmin
+- Nome e icone do campo no fundo do ecra, para os distinguires
 
-Na app Connect IQ defines a distancia, o desnivel positivo (D+) e o objetivo (h:mm).
-Sem distancia, usa a distancia ate ao fim do percurso que estiveres a navegar, e conta com o D+ se o definires.
+No relogio (definicoes do campo) ou na app Connect IQ defines a distancia, o desnivel positivo (D+) e o objetivo (h:mm), se fores a uma prova.
+Sem distancia, usa a distancia ate ao fim do percurso que estiveres a seguir, e conta com o D+ se o definires. Sem percurso nem distancia, passa a corrida livre.
 A previsao aparece depois do primeiro minuto. A bateria precisa de 10 minutos de prova.
 
 Criado por Ivo Barbosa.
@@ -29,10 +32,13 @@ Prova is a data field for trail and road races, designed for round watches with 
 - Difference to your time goal, in green or red
 - Tells you whether you finish before dark (sunset from your position)
 - Tells you whether the watch battery lasts to the finish, at the drain measured in the race
+- Free run, with no course and no distance: the daylight left before dark and the effort so far; at night, the effort and the sunrise time
 - Full screen shows everything; half screen or smaller shows the predicted time
+- Big numbers you can read while running, like Garmin's own fields
+- The field's name and icon at the bottom of the screen, to tell them apart
 
-In the Connect IQ app set the race distance, elevation gain (D+) and goal (h:mm).
-Without a distance it uses the distance to the end of the course you are navigating, and counts the D+ if you set it.
+On the watch (field settings) or in the Connect IQ app set the race distance, elevation gain (D+) and goal (h:mm) when you go to a race.
+Without a distance it uses the distance to the end of the course you are following, and counts the D+ if you set it. With no course and no distance it switches to free run.
 The prediction appears after the first minute. The battery check needs 10 minutes of racing.
 
 Created by Ivo Barbosa.

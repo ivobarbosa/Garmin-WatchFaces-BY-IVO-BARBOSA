@@ -12,8 +12,10 @@ Subida e um campo de dados para subidas em trilho, corrida de montanha e caminha
 - VAM (velocidade de subida em metros por hora) e inclinacao
 - Perfil de altitude dos ultimos 2 km
 - A ecra inteiro mostra tudo; em meio ecra ou menos mostra os metros que faltam
+- Numeros grandes, legiveis a correr, como os campos da propria Garmin
+- Nome e icone do campo no fundo do ecra, para os distinguires
 
-Na app Connect IQ defines a altitude do cume ou o desnivel positivo total (D+).
+No relogio (definicoes do campo) ou na app Connect IQ defines a altitude do cume ou o desnivel positivo total (D+).
 Sem nenhum dos dois, mostra a inclinacao, a VAM e o perfil.
 
 Criado por Ivo Barbosa.
@@ -27,8 +29,10 @@ Subida is a climbing data field for trail running, mountain running and hiking, 
 - VAM (vertical speed in metres per hour) and grade
 - Elevation profile of the last 2 km
 - Full screen shows everything; half screen or smaller shows the metres left
+- Big numbers you can read while running, like Garmin's own fields
+- The field's name and icon at the bottom of the screen, to tell them apart
 
-In the Connect IQ app set the summit altitude or the total elevation gain (D+).
+On the watch (field settings) or in the Connect IQ app set the summit altitude or the total elevation gain (D+).
 Without either it shows grade, VAM and the profile.
 
 Created by Ivo Barbosa.

@@ -139,28 +139,23 @@ class AbasteceView extends WatchUi.DataField {
         var alerting = t < alertUntil;
 
         if (size < 2) {
-            // the next of the two reminders
-            var isGel = (ng >= 0 && (nw < 0 || ng <= nw));
-            var n = isGel ? ng : nw;
-            var ly = (size == 1) ? h * 22 / 100 : h * 18 / 100;
-            if (alerting) { DF.pill(dc, x, ly, Graphics.FONT_XTINY, alertTxt, DF.orange()); }
-            else { DF.text(dc, x, ly, Graphics.FONT_XTINY, n < 0 ? "ABASTECE" : (isGel ? DF.t("PRÓXIMO GEL", "NEXT GEL") : DF.t("PRÓXIMA ÁGUA", "NEXT DRINK")), DF.grey()); }
-            DF.text(dc, x, h / 2, (size == 1) ? Graphics.FONT_NUMBER_MEDIUM : Graphics.FONT_NUMBER_MILD,
-                    n < 0 ? "--" : DF.mmss(n), isGel ? DF.fg() : DF.blue());
-            if (size == 1 && !isGel && ng >= 0) { DF.text(dc, x, h * 80 / 100, Graphics.FONT_XTINY, DF.t("gel em ", "gel in ") + DF.mmss(ng), DF.grey()); }
-            else if (size == 1 && isGel && nw >= 0) { DF.text(dc, x, h * 80 / 100, Graphics.FONT_XTINY, DF.t("água em ", "water in ") + DF.mmss(nw), DF.blue()); }
+            // half screen or smaller: the next of the two reminders, as big as the watch's own fields
+            var c = half();
+            DF.nameNumber(dc, size, getObscurityFlags(), c[0] as String, (c.size() > 9) ? c[1] as Number : DF.fg(), c[2] as String, "", c[4] as Number, (c.size() > 9) ? -1 : 2, DF.blue());
             return;
         }
 
-        // whole screen: ring = time since the last gel
+        // whole screen (260 px design scaled to this field): ring = time since the last gel;
+        // the next gel big, then water and kcal in two columns
+        DF.footer(dc, "ABASTECE", 2, DF.blue());
         if (gelSec > 0) { DF.ring(dc, 1.0 - ng.toFloat() / gelSec, DF.blue(), DF.s(10, h)); }
-        if (alerting) { DF.pill(dc, x, DF.s(58, h), Graphics.FONT_TINY, alertTxt, DF.orange()); }
-        else { DF.text(dc, x, DF.s(60, h), Graphics.FONT_XTINY, ng >= 0 ? DF.t("PRÓXIMO GEL", "NEXT GEL") : "ABASTECE", DF.grey()); }
-        DF.text(dc, x, DF.s(106, h), Graphics.FONT_NUMBER_HOT, ng >= 0 ? DF.mmss(ng) : "--", DF.fg());
-        var sub = (gelSec > 0) ? "gel " + (lastGel + 1).toString() + DF.t(" · a cada ", " · every ") + (gelSec / 60).toString() + " min" : DF.t("gel desligado", "gel off");
-        DF.text(dc, x, DF.s(147, h), Graphics.FONT_XTINY, sub, DF.grey());
-        colm(dc, x - DF.s(44, h), DF.s(176, h), DF.t("ÁGUA", "WATER"), nw >= 0 ? DF.mmss(nw) : "--", DF.blue());
-        colm(dc, x + DF.s(44, h), DF.s(176, h), "KCAL", kcal.toString(), DF.fg());
+        if (alerting) { DF.pill(dc, x, DF.s(58, h), Graphics.FONT_SMALL, alertTxt, DF.orange()); }
+        else { DF.text(dc, x, DF.s(58, h), Graphics.FONT_SMALL, ng >= 0 ? DF.t("PRÓXIMO GEL", "NEXT GEL") : "ABASTECE", DF.fg()); }
+        DF.text(dc, x, DF.s(110, h), Graphics.FONT_NUMBER_HOT, ng >= 0 ? DF.mmss(ng) : "--", DF.fg());
+        dc.setColor(DF.track(), Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(x - 1, DF.s(142, h), 2, DF.s(58, h));
+        colm(dc, x - DF.s(54, h), DF.s(154, h), DF.s(184, h), DF.t("ÁGUA", "WATER"), nw >= 0 ? DF.mmss(nw) : "--", DF.blue());
+        colm(dc, x + DF.s(54, h), DF.s(154, h), DF.s(184, h), "KCAL", kcal.toString(), DF.fg());
     }
 
     // the same in half a screen, for Dupla: [label, colour (an alert has a tenth item: drawn as a pill), number, unit, colour, line 1, colour, line 2 (shorter), colour]
@@ -179,8 +174,11 @@ class AbasteceView extends WatchUi.DataField {
         return a;
     }
 
-    function colm(dc as Graphics.Dc, x as Number, y as Number, label as String, value as String, c as Number) as Void {
-        DF.text(dc, x, y, Graphics.FONT_XTINY, label, DF.grey());
-        DF.text(dc, x, y + dc.getFontHeight(Graphics.FONT_XTINY) + 2, Graphics.FONT_SMALL, value, c);
+    // a name above a number, centred on x
+    function colm(dc as Graphics.Dc, x as Number, yl as Number, yn as Number, label as String, value as String, c as Number) as Void {
+        DF.text(dc, x, yl, Graphics.FONT_SMALL, label, DF.fg());
+        // a long number (12345 kcal) in a narrower font, to keep clear of the middle line
+        var f = (dc.getTextWidthInPixels(value, Graphics.FONT_NUMBER_MILD) > dc.getHeight() * 30 / 100) ? Graphics.FONT_MEDIUM : Graphics.FONT_NUMBER_MILD;
+        DF.text(dc, x, yn, f, value, c);
     }
 }

@@ -14,8 +14,10 @@ Abastece e um campo de dados que te lembra de comer e beber durante treinos e pr
 - Numero do gel e calorias gastas
 - Segue o cronometro da atividade: para quando paras
 - A ecra inteiro mostra tudo; em meio ecra ou menos mostra o proximo aviso
+- Numeros grandes, legiveis a correr, como os campos da propria Garmin
+- Nome e icone do campo no fundo do ecra, para os distinguires
 
-Na app Connect IQ defines os intervalos (minutos; 0 desliga) e se queres vibracao, som e a repeticao. O som precisa dos sons de alerta ligados no relogio.
+No relogio (definicoes do campo) ou na app Connect IQ defines os intervalos (minutos; 0 desliga) e se queres vibracao, som e a repeticao. O som precisa dos sons de alerta ligados no relogio.
 
 Criado por Ivo Barbosa.
 Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
@@ -30,8 +32,10 @@ Abastece is a data field that reminds you to eat and drink during long workouts 
 - Gel number and calories burned
 - Follows the activity timer: pauses when you pause
 - Full screen shows everything; half screen or smaller shows the next reminder
+- Big numbers you can read while running, like Garmin's own fields
+- The field's name and icon at the bottom of the screen, to tell them apart
 
-In the Connect IQ app set the intervals (minutes; 0 turns one off) and whether you want vibration, sound and the repeat. The sound needs the alert tones turned on in the watch.
+On the watch (field settings) or in the Connect IQ app set the intervals (minutes; 0 turns one off) and whether you want vibration, sound and the repeat. The sound needs the alert tones turned on in the watch.
 
 Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA

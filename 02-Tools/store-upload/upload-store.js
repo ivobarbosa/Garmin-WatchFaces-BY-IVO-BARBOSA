@@ -30,6 +30,7 @@ const { chromium } = require('playwright-core');
 const BASE = 'https://apps-developer.garmin.com';
 const ROOT = path.resolve(__dirname, '..', '..');
 const FACES_DIR = path.join(ROOT, '01-WatchFaces');
+const FIELDS_DIR = path.join(ROOT, '04-DataFields');
 const CONFIG_FILE = path.join(__dirname, 'faces.json');
 const PROFILE_DIR = path.join(__dirname, '.chrome-profile');
 
@@ -56,10 +57,13 @@ function parseArgs(argv) {
 }
 
 // ---------- local data ----------
+// watch faces and data fields (04-DataFields) have the same Store folder
 function faceDir(name) {
-  const d = fs.readdirSync(FACES_DIR).find(n => n.replace(/^\d+-/, '') === name);
-  if (!d) throw new Error(`Não encontrei a pasta do mostrador "${name}" em ${FACES_DIR}`);
-  return path.join(FACES_DIR, d);
+  for (const base of [FACES_DIR, FIELDS_DIR]) {
+    const d = fs.existsSync(base) && fs.readdirSync(base).find(n => n.replace(/^\d+-/, '') === name);
+    if (d) return path.join(base, d);
+  }
+  throw new Error(`Não encontrei a pasta "${name}" em ${FACES_DIR} nem em ${FIELDS_DIR}`);
 }
 
 const HEADERS = ['APP NAME', 'CATEGORY', 'DESCRIPTION (PT)', 'DESCRIPTION (EN)', 'RELEASE NOTES', 'RELEASE NOTES (PT)'];
