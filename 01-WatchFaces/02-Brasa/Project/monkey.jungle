@@ -1,1 +1,17 @@
 project.manifest = manifest.xml
+
+# fenix / Enduro (64-colour MIP): BrasaView.mc, whole watch face always on
+base.excludeAnnotations = mono;amoled;ownfont
+
+# AMOLED (Instinct 3 AMOLED, Forerunner 165, epix Gen 2 and Pro): BrasaView.mc + resting screen; fonts in resources-round-<size>;
+# the Forerunner 165 also brings its text fonts (FaceFont.mc, resources-texto165)
+instinct3amoled45mm.excludeAnnotations = mono;mip;ownfont
+instinct3amoled50mm.excludeAnnotations = mono;mip;ownfont
+fr165.excludeAnnotations = mono;mip;sysfont
+fr165.resourcePath = $(fr165.resourcePath);resources-texto165
+fr165m.excludeAnnotations = mono;mip;sysfont
+fr165m.resourcePath = $(fr165m.resourcePath);resources-texto165
+epix2.excludeAnnotations = mono;mip;ownfont
+epix2pro42mm.excludeAnnotations = mono;mip;ownfont
+epix2pro47mm.excludeAnnotations = mono;mip;ownfont
+epix2pro51mm.excludeAnnotations = mono;mip;ownfont

@@ -20,6 +20,7 @@ import Toybox.Time.Gregorian;
 import Toybox.Weather;
 import Toybox.WatchUi;
 
+(:color)
 class MeridianoView extends WatchUi.WatchFace {
 
     var C = 130;          // screen centre (device pixels)
@@ -35,7 +36,7 @@ class MeridianoView extends WatchUi.WatchFace {
     const IC_BATTERY = 101;
     const IC_RISE = 102;
     const IC_SET = 103;
-    const ICON_W = 18;    // icons are drawn at a fixed size (watch pixels), like FaceData
+    const ICON_W = 18;    // pixels of the MIP screens, through u() like the icons
     const GAP = 4;
 
     // short labels of the data types (lower grid), same order as FaceOptions.DATA_NAMES
@@ -74,6 +75,9 @@ class MeridianoView extends WatchUi.WatchFace {
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
 
+    // pixel size of the original -> device pixels: unchanged on the MIP screens, scaled on the AMOLED ones (390 px and more)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
+
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
 
@@ -94,6 +98,11 @@ class MeridianoView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
+
+        // resting screen, only on the AMOLED watches
+        if (!awake) {
+            if (FaceRest.draw(dc, FaceOptions.get(FaceConfig.LETRAHORA), FaceHourFont.hourText(clock), clock.min, colH, colM, false)) { return; }
+        }
 
         drawRing(dc, nowMin, colA);
         drawGrid(dc);
@@ -120,13 +129,13 @@ class MeridianoView extends WatchUi.WatchFace {
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var dw = days[(info.day_of_week as Number) - 1];
         var dd = " " + (info.day as Number).format("%d");
-        var wD = dc.getTextWidthInPixels(dw, Graphics.FONT_TINY);
-        var x0 = C - s(35) - (wD + dc.getTextWidthInPixels(dd, Graphics.FONT_TINY)) / 2;
+        var wD = dc.getTextWidthInPixels(dw, FaceFont.tiny());
+        var x0 = C - s(35) - (wD + dc.getTextWidthInPixels(dd, FaceFont.tiny())) / 2;
         var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x0, s(87), Graphics.FONT_TINY, dw, lm);
+        dc.drawText(x0, s(87), FaceFont.tiny(), dw, lm);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x0 + wD, s(87), Graphics.FONT_TINY, dd, lm);
+        dc.drawText(x0 + wD, s(87), FaceFont.tiny(), dd, lm);
 
         drawHistogram(dc, colA);
 
@@ -137,12 +146,12 @@ class MeridianoView extends WatchUi.WatchFace {
             var bx = s(45);
             var by = s(137);
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawRoundedRectangle(bx - s(15), by - s(8), s(30), s(17), 3);
-            dc.drawText(bx, by, Graphics.FONT_XTINY, clock.hour < 12 ? "AM" : "PM", mm);
+            dc.drawRoundedRectangle(bx - s(15), by - s(8), s(30), s(17), u(3));
+            dc.drawText(bx, by, FaceFont.xt(), clock.hour < 12 ? "AM" : "PM", mm);
         }
         if (awake) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(215), s(137), Graphics.FONT_XTINY, clock.sec.format("%02d"), mm);
+            dc.drawText(s(215), s(137), FaceFont.xt(), clock.sec.format("%02d"), mm);
         }
         drawBluetooth(dc, s(45), s(111), settings.phoneConnected ? COL_BLUE : COL_DARK);
         drawAlarm(dc, s(215), s(111), settings.alarmCount > 0 ? COL_WHITE : COL_DARK);
@@ -151,13 +160,15 @@ class MeridianoView extends WatchUi.WatchFace {
         for (var p = 0; p < 3; p++) {
             var t = FaceOptions.get(FaceConfig.LINHA1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
-            drawGroup(dc, C + s(52 * (p - 1)), s(164), t, FaceData.value(t)[0] as String, s(52), true, COL_WHITE, colA);
+            drawGroup(dc, C + s(52 * (p - 1)), s(164), t, FaceData.value(t)[0] as String, s(FaceScale.k > 1.2 ? 50 : 52), true, COL_WHITE, colA);
         }
 
         // ---- Lower grid: label + value ----
         var ev = nextSunEvent();
+        var hasSun = Toybox has :Complications;    // without it (fēnix 6) the watch gives no sunrise or sunset: distance and altitude instead
         for (var p = 0; p < 2; p++) {
             var t = FaceOptions.get(FaceConfig.GRELHAESQ + p);
+            if (p == 1 && t == FaceOptions.DATA_NONE && !hasSun) { t = 9; }
             var cx = C + (p == 0 ? -s(33) : s(33));
             if (t == FaceOptions.DATA_NONE) {
                 if (p == 0) { continue; }
@@ -174,6 +185,7 @@ class MeridianoView extends WatchUi.WatchFace {
 
         // ---- Bottom: small field ("none" = time left until the next sunrise/sunset) ----
         var tb = FaceOptions.get(FaceConfig.RODAPE);
+        if (tb == FaceOptions.DATA_NONE && !hasSun) { tb = 5; }
         if (tb == FaceOptions.DATA_NONE) {
             var txt = "--";
             var rise = true;
@@ -200,7 +212,7 @@ class MeridianoView extends WatchUi.WatchFace {
         var rArc = s(117);
         // night track + daylight arc
         dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth(u(2));
         dc.drawCircle(C, C, rArc);
         if (riseMin >= 0 && setMin >= 0 && setMin != riseMin) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
@@ -213,7 +225,7 @@ class MeridianoView extends WatchUi.WatchFace {
             var major = (h % 3 == 0);
             var r1 = s(major ? 121 : 123);
             dc.setColor(major ? COL_LIGHT : COL_DARK, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(major ? 2 : 1);
+            dc.setPenWidth(u(major ? 2 : 1));
             dc.drawLine(ringX(m, r1), ringY(m, r1), ringX(m, s(129)), ringY(m, s(129)));
         }
         dc.setPenWidth(1);
@@ -221,7 +233,7 @@ class MeridianoView extends WatchUi.WatchFace {
         dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
         var mm = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         for (var h = 3; h < 24; h += 3) {
-            dc.drawText(ringX(h * 60, s(106)), ringY(h * 60, s(106)), Graphics.FONT_XTINY, h.format("%02d"), mm);
+            dc.drawText(ringX(h * 60, s(106)), ringY(h * 60, s(106)), FaceFont.xt(), h.format("%02d"), mm);
         }
         // current time of day: white triangle pointing inwards, with a black edge
         var a = Math.toRadians(nowMin * 0.25 + 180);
@@ -234,7 +246,7 @@ class MeridianoView extends WatchUi.WatchFace {
                    [C + base * sn + hw * cs, C - base * cs + hw * sn],
                    [C + base * sn - hw * cs, C - base * cs - hw * sn]];
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(3);
+        dc.setPenWidth(u(3));
         dc.drawLine(pts[0][0], pts[0][1], pts[1][0], pts[1][1]);
         dc.drawLine(pts[0][0], pts[0][1], pts[2][0], pts[2][1]);
         dc.setPenWidth(1);
@@ -245,13 +257,14 @@ class MeridianoView extends WatchUi.WatchFace {
     // thin grey grid lines
     function drawGrid(dc) {
         dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(1);
+        dc.setPenWidth(u(1));
         dc.drawLine(C - s(56), s(53), C + s(57), s(53));
         dc.drawLine(C - s(88), s(99), C + s(89), s(99));
         dc.drawLine(C, s(53), C, s(99));
         dc.drawLine(C - s(88), s(150), C + s(89), s(150));
         dc.drawLine(C - s(80), s(178), C + s(81), s(178));
         dc.drawLine(C, s(178), C, s(219));
+        dc.setPenWidth(1);
     }
 
     // 7 bars: steps of the previous 6 days and today (accent colour)
@@ -270,11 +283,11 @@ class MeridianoView extends WatchUi.WatchFace {
             var x = x0 + s(i * 7.6);
             if (v < 0) {
                 dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-                dc.fillRectangle(x, yb - 1, w, 2);
+                dc.fillRectangle(x, yb - u(1), w, u(2));
                 continue;
             }
             var h = (hMax * v / mx).toNumber();
-            if (h < 2) { h = 2; }
+            if (h < u(2)) { h = u(2); }
             dc.setColor(i == 6 ? colA : COL_LIGHT, Graphics.COLOR_TRANSPARENT);
             dc.fillRectangle(x, yb - h, w, h);
         }
@@ -284,7 +297,7 @@ class MeridianoView extends WatchUi.WatchFace {
     // label of a lower grid field (icon + name). A long name with its icon ("PASSOS", "STRESS", "NASCER") is wider
     // than the field: move it outwards (away from the centre line) instead of dropping the icon
     function drawLabel(dc, cx, p, icon, txt as String, colA) {
-        var w = ICON_W + GAP + dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+        var w = u(ICON_W + GAP) + dc.getTextWidthInPixels(txt, FaceFont.xt());
         // keep a small margin from the centre line
         var inner = s(5) + w / 2;
         if (p == 0 && cx > C - inner) { cx = C - inner; }
@@ -296,30 +309,30 @@ class MeridianoView extends WatchUi.WatchFace {
     function drawCalories(dc, cx, y, colA) {
         var txt = FaceData.value(3)[0] as String;
         var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
-        var wU = dc.getTextWidthInPixels("kcal", Graphics.FONT_XTINY) + 1;
-        var font = Graphics.FONT_TINY;
-        if (dc.getTextWidthInPixels(txt, font) + wU > s(62)) { font = Graphics.FONT_XTINY; }
+        var wU = dc.getTextWidthInPixels("kcal", FaceFont.xt()) + u(1);
+        var font = FaceFont.tiny();
+        if (dc.getTextWidthInPixels(txt, font) + wU > s(62)) { font = FaceFont.xt(); }
         var w = dc.getTextWidthInPixels(txt, font);
-        var iw = ICON_W + w + wU <= s(62) ? ICON_W : 0;
-        var x0 = cx - (iw + w + wU) / 2 + 1;
-        if (iw > 0) { drawIcon(dc, 3, x0 + 7, y, colA); }
+        var iw = u(ICON_W) + w + wU <= s(62) ? u(ICON_W) : 0;
+        var x0 = cx - (iw + w + wU) / 2 + u(1);
+        if (iw > 0) { drawIcon(dc, 3, x0 + u(7), y, colA); }
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x0 + iw, y, font, txt, lm);
         dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x0 + iw + w + 1, y + (font == Graphics.FONT_TINY ? s(2) : 0), Graphics.FONT_XTINY, "kcal", lm);
+        dc.drawText(x0 + iw + w + u(1), y + (font == FaceFont.tiny() ? s(2) : 0), FaceFont.xt(), "kcal", lm);
     }
 
     function drawGroup(dc, cx, y, icon, txt as String, maxW, big, color, colA) {
-        var font = big ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
-        var iw = icon == IC_NONE ? 0 : ICON_W + GAP;
+        var font = big ? FaceFont.tiny() : FaceFont.xt();
+        var iw = icon == IC_NONE ? 0 : u(ICON_W + GAP);
         var w = dc.getTextWidthInPixels(txt, font);
         if (big && iw + w > maxW) {
-            font = Graphics.FONT_XTINY;
+            font = FaceFont.xt();
             w = dc.getTextWidthInPixels(txt, font);
         }
         if (iw + w > maxW) { iw = 0; }
         var x0 = cx - (iw + w) / 2;
-        if (iw > 0) { drawIcon(dc, icon, x0 + ICON_W / 2, y, colA); }
+        if (iw > 0) { drawIcon(dc, icon, x0 + u(ICON_W) / 2, y, colA); }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x0 + iw, y, font, txt, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
@@ -328,7 +341,7 @@ class MeridianoView extends WatchUi.WatchFace {
         if (icon == IC_WEATHER) {
             drawWeather(dc, x, y);
         } else if (icon == IC_BATTERY) {
-            FaceData.drawBatteryIcon(dc, x - 1, y, System.getSystemStats().battery, colA);
+            FaceData.drawBatteryIcon(dc, x - u(1), y, System.getSystemStats().battery, colA);
         } else if (icon == IC_RISE || icon == IC_SET) {
             drawSunHorizon(dc, x, y, colA, icon == IC_RISE);
         } else {
@@ -339,15 +352,15 @@ class MeridianoView extends WatchUi.WatchFace {
     // half sun on a horizon line with a small arrow (up = sunrise, down = sunset)
     function drawSunHorizon(dc, x, y, color, up) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y + 3, 5);
+        dc.fillCircle(x, y + u(3), u(5));
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x - 6, y + 4, 13, 6);
+        dc.fillRectangle(x - u(6), y + u(4), u(13), u(6));
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x - 8, y + 5, 17, 2);
+        dc.fillRectangle(x - u(8), y + u(5), u(17), u(2));
         if (up) {
-            dc.fillPolygon([[x, y - 9], [x - 3, y - 5], [x + 3, y - 5]]);
+            dc.fillPolygon([[x, y - u(9)], [x - u(3), y - u(5)], [x + u(3), y - u(5)]]);
         } else {
-            dc.fillPolygon([[x, y - 4], [x - 3, y - 8], [x + 3, y - 8]]);
+            dc.fillPolygon([[x, y - u(4)], [x - u(3), y - u(8)], [x + u(3), y - u(8)]]);
         }
     }
 
@@ -363,58 +376,58 @@ class MeridianoView extends WatchUi.WatchFace {
         if (c < 0) { kind = 2; }
 
         if (kind == 0 || kind == 1) {
-            var sx = kind == 0 ? x : x + 3;
-            var sy = kind == 0 ? y : y - 3;
+            var sx = kind == 0 ? x : x + u(3);
+            var sy = kind == 0 ? y : y - u(3);
             dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(sx, sy, 4);
-            dc.setPenWidth(2);
+            dc.fillCircle(sx, sy, u(4));
+            dc.setPenWidth(u(2));
             for (var i = 0; i < 8; i++) {
                 var a = i * Math.PI / 4;
-                dc.drawLine(sx + 6 * Math.cos(a), sy + 6 * Math.sin(a), sx + 8 * Math.cos(a), sy + 8 * Math.sin(a));
+                dc.drawLine(sx + u(6) * Math.cos(a), sy + u(6) * Math.sin(a), sx + u(8) * Math.cos(a), sy + u(8) * Math.sin(a));
             }
             dc.setPenWidth(1);
             if (kind == 0) { return; }
         }
-        var cy = kind >= 3 ? y - 3 : y + 1;
+        var cy = kind >= 3 ? y - u(3) : y + u(1);
         dc.setColor(kind == 1 ? COL_WHITE : COL_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x - 4, cy + 1, 4);
-        dc.fillCircle(x + 1, cy - 2, 5);
-        dc.fillCircle(x + 5, cy + 1, 4);
-        dc.fillRectangle(x - 4, cy + 1, 10, 4);
+        dc.fillCircle(x - u(4), cy + u(1), u(4));
+        dc.fillCircle(x + u(1), cy - u(2), u(5));
+        dc.fillCircle(x + u(5), cy + u(1), u(4));
+        dc.fillRectangle(x - u(4), cy + u(1), u(10), u(4));
         if (kind == 3) {
             dc.setColor(COL_BLUE, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(2);
-            for (var i = -1; i <= 1; i++) { dc.drawLine(x + 4 * i, cy + 7, x + 4 * i - 2, cy + 11); }
+            dc.setPenWidth(u(2));
+            for (var i = -1; i <= 1; i++) { dc.drawLine(x + u(4) * i, cy + u(7), x + u(4) * i - u(2), cy + u(11)); }
             dc.setPenWidth(1);
         } else if (kind == 4) {
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            for (var i = -1; i <= 1; i++) { dc.fillCircle(x + 4 * i, cy + 9, 1); }
+            for (var i = -1; i <= 1; i++) { dc.fillCircle(x + u(4) * i, cy + u(9), u(1)); }
         } else if (kind == 5) {
             dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
-            dc.fillPolygon([[x + 1, cy + 5], [x - 3, cy + 10], [x, cy + 10], [x - 2, cy + 14], [x + 3, cy + 8], [x, cy + 8]]);
+            dc.fillPolygon([[x + u(1), cy + u(5)], [x - u(3), cy + u(10)], [x, cy + u(10)], [x - u(2), cy + u(14)], [x + u(3), cy + u(8)], [x, cy + u(8)]]);
         }
     }
 
     function drawBluetooth(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawLine(x, y - 8, x, y + 8);
-        dc.drawLine(x, y - 8, x + 5, y - 4);
-        dc.drawLine(x + 5, y - 4, x - 4, y + 4);
-        dc.drawLine(x, y + 8, x + 5, y + 4);
-        dc.drawLine(x + 5, y + 4, x - 4, y - 4);
+        dc.setPenWidth(u(2));
+        dc.drawLine(x, y - u(8), x, y + u(8));
+        dc.drawLine(x, y - u(8), x + u(5), y - u(4));
+        dc.drawLine(x + u(5), y - u(4), x - u(4), y + u(4));
+        dc.drawLine(x, y + u(8), x + u(5), y + u(4));
+        dc.drawLine(x + u(5), y + u(4), x - u(4), y - u(4));
         dc.setPenWidth(1);
     }
 
     function drawAlarm(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawCircle(x, y + 1, 6);
-        dc.drawLine(x, y + 1, x, y - 3);
-        dc.drawLine(x, y + 1, x + 3, y + 2);
+        dc.setPenWidth(u(2));
+        dc.drawCircle(x, y + u(1), u(6));
+        dc.drawLine(x, y + u(1), x, y - u(3));
+        dc.drawLine(x, y + u(1), x + u(3), y + u(2));
         dc.setPenWidth(1);
-        dc.fillCircle(x - 6, y - 6, 2);
-        dc.fillCircle(x + 6, y - 6, 2);
+        dc.fillCircle(x - u(6), y - u(6), u(2));
+        dc.fillCircle(x + u(6), y - u(6), u(2));
     }
 
     // ---------- Slow data ----------

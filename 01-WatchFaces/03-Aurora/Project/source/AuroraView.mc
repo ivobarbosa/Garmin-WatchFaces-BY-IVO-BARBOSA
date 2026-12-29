@@ -16,6 +16,7 @@ import Toybox.Time.Gregorian;
 import Toybox.Weather;
 import Toybox.WatchUi;
 
+(:color)
 class AuroraView extends WatchUi.WatchFace {
 
     var hourFont;
@@ -71,6 +72,9 @@ class AuroraView extends WatchUi.WatchFace {
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
 
+    // pixel size of the original -> device pixels: unchanged on the MIP screens, scaled on the AMOLED ones (390 px and more)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
+
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
 
@@ -93,17 +97,22 @@ class AuroraView extends WatchUi.WatchFace {
         var rightT = Graphics.TEXT_JUSTIFY_RIGHT;
         var centerT = Graphics.TEXT_JUSTIFY_CENTER;
 
+        var clock = System.getClockTime();
+        // resting screen, only on the AMOLED watches
+        if (!awake) {
+            if (FaceRest.draw(dc, FaceOptions.get(FaceConfig.LETRAHORA), FaceHourFont.hourText(clock), clock.min, colH, colM, true)) { return; }
+        }
+
         // ---- Date, with a thin line under it ----
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C, s(28), Graphics.FONT_TINY,
+        dc.drawText(C, s(28), FaceFont.tiny(),
             days[info.day_of_week - 1] + " " + info.day.format("%d") + " " + months[info.month - 1],
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.setColor(COL_LINE, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(C - s(75), s(42), s(150), 1);
+        dc.fillRectangle(C - s(75), s(42), s(150), u(1));
 
         // ---- Time: hours above minutes, right-aligned at C-12 ----
-        var clock = System.getClockTime();
         var f = hourFont.get(FaceOptions.get(FaceConfig.LETRAHORA));
         dc.setColor(colH, Graphics.COLOR_TRANSPARENT);
         dc.drawText(C - s(16), C - s(42), f, FaceHourFont.hourText(clock), right);
@@ -115,7 +124,7 @@ class AuroraView extends WatchUi.WatchFace {
 
         // ---- Vertical divider between time and data column ----
         dc.setColor(0x005555, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(C - s(8), s(49), 1, s(124));     // ends above the seconds
+        dc.fillRectangle(C - s(8), s(49), u(1), s(124));     // ends above the seconds
 
         // ---- Data rows: icon | label above, value below, bar (or last-hour heart rate) ----
         var nowMin = clock.hour * 60 + clock.min;
@@ -131,7 +140,7 @@ class AuroraView extends WatchUi.WatchFace {
             var y = s(46) + p * pitch;
             var v = FaceData.value(t);
             var txt = t == 0 ? formatSteps(v[0].toNumber()) : v[0];
-            FaceData.drawIcon(dc, t, t == 4 || t == 5 || t == 7 ? xI - 2 : xI, y + s(p == 3 ? 14 : 17));
+            FaceData.drawIcon(dc, t, t == 4 || t == 5 || t == 7 ? xI - u(2) : xI, y + s(p == 3 ? 14 : 17));
             textBase(dc, xL, y + s(10), fLabel, labels[t], COL_LABEL, leftT);
             // goal % on the label line, only where the value is not a % already
             if ((t == 0 || t == 7 || t == 8) && v[1] != null) {
@@ -164,13 +173,16 @@ class AuroraView extends WatchUi.WatchFace {
             lastSlow = nowMin;
         }
         dc.setColor(COL_LINE, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(C - s(88), s(195), s(176), 1);
-        dc.fillRectangle(C - s(24), s(201), 1, s(28));
-        dc.fillRectangle(C + s(24), s(201), 1, s(28));
+        dc.fillRectangle(C - s(88), s(195), s(176), u(1));
+        dc.fillRectangle(C - s(24), s(201), u(1), s(28));
+        dc.fillRectangle(C + s(24), s(201), u(1), s(28));
 
         var stats = System.getSystemStats();
         var solar = (stats has :solarIntensity) ? stats.solarIntensity : null;
         var solTxt = (solar != null && solar >= 0) ? solar.format("%d") + "%" : "--";
+        // the AMOLED watches have no solar charging: calories instead
+        var first = FaceScale.k > 1.2 ? 3 : 11;
+        if (first == 3) { solTxt = FaceData.value(3)[0] as String; }
         var tTxt = "--";
         if (tempC != null) {
             var tv = tempC;
@@ -182,22 +194,32 @@ class AuroraView extends WatchUi.WatchFace {
         var yl = s(229);       // legend baseline (clear of the thermometer bulb)
 
         // solar (cell centred on C-50)
-        var x = cellStart(dc, C - s(57), 16, solTxt);
+        var x = cellStart(dc, C - s(57), u(16), solTxt);
         // "100%" fills the cell at 240 px: keep the group clear of the divider
-        var xMax = C - s(24) - 3 - (16 + s(4) + dc.getTextWidthInPixels(solTxt, fSmall));
+        var xMax = C - s(24) - u(3) - (u(16) + s(4) + dc.getTextWidthInPixels(solTxt, fSmall));
         if (x > xMax) { x = xMax; }
-        FaceData.drawIcon(dc, 11, x + 8, yi);
-        textBase(dc, x + 16 + s(4), yv, fSmall, solTxt, COL_SUN, leftT);
-        textBase(dc, C - s(53), yl, fLabel, footer[0], COL_LABEL, centerT);
+        FaceData.drawIcon(dc, first, x + u(8), yi);
+        textBase(dc, x + u(16) + s(4), yv, fSmall, solTxt, first == 3 ? COL_VALUE : COL_SUN, leftT);
+        textBase(dc, C - s(53), yl, fLabel, first == 3 ? "KCAL" : footer[0], COL_LABEL, centerT);
         // temperature (cell centred on C)
-        x = cellStart(dc, C, 8, tTxt);
-        drawThermo(dc, x + 4, yi);
-        textBase(dc, x + 8 + s(4), yv, fSmall, tTxt, COL_VALUE, leftT);
+        x = cellStart(dc, C, u(8), tTxt);
+        drawThermo(dc, x + u(4), yi);
+        textBase(dc, x + u(8) + s(4), yv, fSmall, tTxt, COL_VALUE, leftT);
         textBase(dc, C, yl, fLabel, footer[1], COL_LABEL, centerT);
         // next sunrise/sunset (cell centred on C+50)
-        x = cellStart(dc, C + s(58), 19, sunTxt);
-        drawSunEvent(dc, x + 9, yi + 4, sunUp);
-        textBase(dc, x + 19 + s(4), yv, fSmall, sunTxt, COL_VALUE, leftT);
+        if (!(Toybox has :Complications)) {      // fēnix 6: the watch gives no sunrise or sunset, calories instead
+            var kcal = FaceData.value(3)[0] as String;
+            x = cellStart(dc, C + s(55), u(16), kcal);
+            FaceData.drawIcon(dc, 3, x + u(8), yi);
+            textBase(dc, x + u(16) + s(4), yv, fSmall, kcal, COL_VALUE, leftT);
+            textBase(dc, C + s(53), yl, fLabel, "KCAL", COL_LABEL, centerT);
+            return;
+        }
+        x = cellStart(dc, C + s(58), u(19), sunTxt);
+        // clear of the divider
+        if (FaceScale.k > 1.2 && x < C + s(24) + u(5)) { x = C + s(24) + u(5); }
+        drawSunEvent(dc, x + u(9), yi + u(4), sunUp);
+        textBase(dc, x + u(19) + s(4), yv, fSmall, sunTxt, COL_VALUE, leftT);
         textBase(dc, C + s(53), yl, fLabel, sunUp ? footer[3] : footer[2], COL_LABEL, centerT);
     }
 
@@ -209,14 +231,14 @@ class AuroraView extends WatchUi.WatchFace {
     // thermometer: stem and bulb
     function drawThermo(dc, x, y) {
         dc.setColor(COL_VALUE, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(x - 2, y - 9, 5, 11, 2);
-        dc.fillCircle(x, y + 4, 3);
+        dc.fillRoundedRectangle(x - u(2), y - u(9), u(5), u(11), u(2));
+        dc.fillCircle(x, y + u(4), u(3));
     }
 
     // last hour of heart rate as thin bars (dark red, newest bright red); grey track when there is no data
     function drawHrBars(dc, x, yBase, w, h) {
         dc.setColor(COL_LINE, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x, yBase - 1, w, 1);
+        dc.fillRectangle(x, yBase - u(1), w, u(1));
         if (!awake || hrBins.size() != HR_BARS) { return; }
         var lo = 999;
         var hi = 0;
@@ -226,7 +248,7 @@ class AuroraView extends WatchUi.WatchFace {
         }
         if (hi == 0) { return; }
         var step = w.toFloat() / HR_BARS;
-        var bw = (step - 1).toNumber();
+        var bw = (step - u(1)).toNumber();
         if (bw < 1) { bw = 1; }
         for (var i = 0; i < HR_BARS; i++) {
             var b = hrBins[i];
@@ -269,14 +291,14 @@ class AuroraView extends WatchUi.WatchFace {
     // half sun on the horizon with an arrow up (sunrise) or down (sunset)
     function drawSunEvent(dc, x, y, up) {
         dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
-        dc.drawArc(x, y, 3, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.setPenWidth(u(6));
+        dc.drawArc(x, y, u(3), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
         dc.setPenWidth(1);
-        dc.fillRectangle(x - 9, y + 1, 19, 1);
+        dc.fillRectangle(x - u(9), y + u(1), u(19), u(1));
         if (up) {
-            dc.fillPolygon([[x, y - 13], [x - 3, y - 10], [x + 3, y - 10]]);
+            dc.fillPolygon([[x, y - u(13)], [x - u(3), y - u(10)], [x + u(3), y - u(10)]]);
         } else {
-            dc.fillPolygon([[x, y - 9], [x - 3, y - 12], [x + 3, y - 12]]);
+            dc.fillPolygon([[x, y - u(9)], [x - u(3), y - u(12)], [x + u(3), y - u(12)]]);
         }
     }
 

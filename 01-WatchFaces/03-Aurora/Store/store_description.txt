@@ -12,6 +12,9 @@ Mostrador desportivo em verde-agua, com numeros grandes em italico.
 - Quatro linhas de dados com rotulo, valor grande e barra de progresso
 - Grafico da frequencia cardiaca da ultima hora
 - Data em portugues; rodape com intensidade solar, temperatura e proximo nascer ou por do sol
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com a primeira linha de dados na janela redonda
+- epix, Instinct 3 AMOLED e Forerunner 165: calorias em vez da intensidade solar, e ecra em repouso
+- Instinct 2 e fenix 6: calorias em vez do nascer/por do sol
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada linha
 
 Criado por Ivo Barbosa.
@@ -26,6 +29,9 @@ Sporty teal face with large italic numerals.
 - Four labelled data rows with large values and progress bars
 - Last-hour heart rate chart
 - Footer with solar intensity, temperature and next sunrise or sunset
+- Instinct 2, 3 Solar and E: the same design in black and white, with the first data row in the round window
+- epix, Instinct 3 AMOLED and Forerunner 165: calories instead of solar intensity, and a resting screen
+- Instinct 2 and fenix 6: calories instead of sunrise/sunset
 - Customisable on the watch and in the Connect IQ app: time font and colours, data in each row
 
 Created by Ivo Barbosa.
@@ -33,6 +39,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.2 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white; for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen; and for fenix 6 Pro, 6S Pro and 6X Pro. The sunrise and sunset times are not available on the Instinct 2 and the fenix 6: calories instead.
 1.2.1 - Easier to read in sunlight: bigger, cleaner and whiter texts. The minute ticks around the screen are gone, with their "Tick ring" setting.
 1.2.0 - New layout: four data rows with the label above each value, last-hour heart rate, temperature, labelled footer.
 1.1.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
@@ -43,6 +50,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.2 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro. No Instinct 2 e no fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra as calorias.
 1.2.1 - Mais fácil de ler ao sol: textos maiores, mais nítidos e a branco. Saíram as marcas dos minutos à volta do ecrã e a definição "Anel de marcas".
 1.2.0 - Layout novo: quatro linhas de dados com o rótulo por cima de cada valor, FC da última hora, temperatura, rodapé com legendas.
 1.1.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.

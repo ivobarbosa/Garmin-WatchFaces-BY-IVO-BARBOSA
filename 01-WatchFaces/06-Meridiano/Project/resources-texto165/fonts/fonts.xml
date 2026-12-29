@@ -1,0 +1,5 @@
+<fonts>
+    <font id="TextoXt" filename="texto_xt.fnt" antialias="true" />
+    <font id="HoraSis" filename="hora_sis.fnt" antialias="true" />
+    <font id="TextoT" filename="texto_t.fnt" antialias="true" />
+</fonts>

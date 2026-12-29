@@ -1,0 +1,15 @@
+info face="fina_ital" size=92 bold=1 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1
+common lineHeight=92 base=92 scaleW=512 scaleH=256 pages=1 packed=0
+page id=0 file="fina_ital.png"
+chars count=11
+char id=48 x=1 y=1 width=62 height=92 xoffset=0 yoffset=0 xadvance=62 page=0 chnl=15
+char id=49 x=65 y=1 width=62 height=89 xoffset=0 yoffset=1 xadvance=62 page=0 chnl=15
+char id=50 x=129 y=1 width=63 height=90 xoffset=-1 yoffset=0 xadvance=62 page=0 chnl=15
+char id=51 x=194 y=1 width=62 height=92 xoffset=0 yoffset=0 xadvance=62 page=0 chnl=15
+char id=52 x=258 y=1 width=62 height=88 xoffset=0 yoffset=2 xadvance=62 page=0 chnl=15
+char id=53 x=322 y=1 width=62 height=90 xoffset=0 yoffset=2 xadvance=62 page=0 chnl=15
+char id=54 x=386 y=1 width=62 height=90 xoffset=0 yoffset=2 xadvance=62 page=0 chnl=15
+char id=55 x=1 y=94 width=65 height=88 xoffset=0 yoffset=2 xadvance=62 page=0 chnl=15
+char id=56 x=68 y=94 width=62 height=92 xoffset=0 yoffset=0 xadvance=62 page=0 chnl=15
+char id=57 x=132 y=94 width=62 height=90 xoffset=0 yoffset=0 xadvance=62 page=0 chnl=15
+char id=58 x=196 y=94 width=36 height=70 xoffset=0 yoffset=22 xadvance=36 page=0 chnl=15

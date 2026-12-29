@@ -47,13 +47,13 @@ Connect IQ simulator screenshots with the default settings (Consoada: one per st
 | | fēnix 9 Pro Solar 51 mm | `fenix9prosolar51mm` |
 | | Enduro 3 | `enduro3` |
 
-**Farol**, **Cumeada** and **Serra** (from 1.2.0) also run on:
+**Farol**, **Cumeada** and **Serra** (from 1.2.0), **Meridiano** (from 1.2.0), **Aurora** and **Brasa** (from 1.2.2) also run on:
 
 | Watches | `Release\` folder |
 |---|---|
-| Instinct 2 / 2S / 2X | `instinct2`, `instinct2s`, `instinct2x` |
-| Instinct 3 Solar 45 and 50 mm | `instinct3solar45mm` |
-| Instinct E 40 / 45 mm | `instincte40mm`, `instincte45mm` |
+| Instinct 2 / 2S / 2X (not Brasa) | `instinct2`, `instinct2s`, `instinct2x` |
+| Instinct 3 Solar 45 and 50 mm (not Brasa) | `instinct3solar45mm` |
+| Instinct E 40 / 45 mm (not Brasa) | `instincte40mm`, `instincte45mm` |
 | Instinct 3 AMOLED 45 / 50 mm | `instinct3amoled45mm`, `instinct3amoled50mm` |
 | epix (Gen 2) | `epix2` |
 | epix Pro (Gen 2) 42 / 47 / 51 mm | `epix2pro42mm`, `epix2pro47mm`, `epix2pro51mm` |

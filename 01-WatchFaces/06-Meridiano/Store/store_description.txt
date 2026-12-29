@@ -14,6 +14,9 @@ Meridiano e um mostrador utilitario com um anel de 24 horas que mostra o dia e a
 - Andares subidos, frequencia cardiaca e Body Battery
 - Passos, proximo nascer ou por do sol e tempo que falta ate ele
 - Estado do Bluetooth e do alarme
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o anel de 24 horas na janela redonda
+- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a hora e a data
+- Sem nascer/por do sol nem arco do dia no fenix 6 (distancia e altitude) e no Instinct 2 (calorias e bateria)
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque e dado de cada posicao
 - Data em portugues
 
@@ -33,6 +36,9 @@ Meridiano is a utility watch face with a 24-hour ring that shows day and night, 
 - Floors climbed, heart rate and Body Battery
 - Steps, next sunrise or sunset and the time left until it
 - Bluetooth and alarm status
+- Instinct 2, 3 Solar and E: the same design in black and white, with the 24-hour ring in the round window
+- epix, Instinct 3 AMOLED and Forerunner 165: resting screen with only the time and the date
+- No sunrise/sunset or daylight arc on the fenix 6 (distance and altitude) and the Instinct 2 (calories and battery)
 - Customisable on the watch and in the Connect IQ app: time font and colours, accent colour and the data in each field
 
 Sunrise/sunset and the daylight arc use the times calculated by the watch.
@@ -42,6 +48,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.0 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white; for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen; and for fenix 6 Pro, 6S Pro and 6X Pro. The sunrise and sunset times are not available on the fenix 6 and the Instinct 2: other data instead, and no daylight arc.
 1.1.0 - Calories added, and a battery icon instead of the lightning bolt. The flame only shows when there is room for it.
 1.0.6 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.5 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
@@ -52,6 +59,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.0 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro. No fenix 6 e no Instinct 2 a hora do nascer e do pôr do sol não está disponível: mostra outros dados, sem o arco do dia.
 1.1.0 - Calorias acrescentadas e ícone de pilha em vez do raio. A chama só aparece quando há espaço para ela.
 1.0.6 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.5 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.

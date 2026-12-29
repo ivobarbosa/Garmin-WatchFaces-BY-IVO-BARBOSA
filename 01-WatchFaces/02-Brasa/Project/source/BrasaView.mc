@@ -18,6 +18,7 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
+(:color)
 class BrasaView extends WatchUi.WatchFace {
 
     var cx = 130;
@@ -73,6 +74,9 @@ class BrasaView extends WatchUi.WatchFace {
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
 
+    // pixel size of the original -> device pixels: unchanged on the MIP screens, scaled on the AMOLED ones (390 px and more)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
+
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
 
@@ -88,6 +92,12 @@ class BrasaView extends WatchUi.WatchFace {
         var just = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
+        var clock = System.getClockTime();
+        // resting screen, only on the AMOLED watches
+        if (!awake) {
+            if (FaceRest.draw(dc, FaceOptions.get(FaceConfig.LETRAHORA), FaceHourFont.hourText(clock), clock.min, colH, colM, false)) { return; }
+        }
+
         // ---- Tick ring ----
         var ringT = FaceOptions.arcData(FaceConfig.ANEL);
         var pct = FaceData.fraction(ringT);
@@ -98,17 +108,17 @@ class BrasaView extends WatchUi.WatchFace {
         var today = info.day_of_week - 1; // 0 = Sunday
         for (var i = 0; i < 7; i++) {
             dc.setColor(i == today ? colA : C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx + s((i - 3) * 15), s(31), Graphics.FONT_XTINY, dayLetters[i], center);
+            dc.drawText(cx + s((i - 3) * 15), s(31), FaceFont.xt(), dayLetters[i], center);
         }
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(cx + s((today - 3) * 15) - 4, s(31) + 9, 8, 2);     // under the letter (the font is not scaled)
+        dc.fillRectangle(cx + s((today - 3) * 15) - u(4), s(31) + u(9), u(8), u(2));     // under the letter (the font is not scaled)
 
         // ---- Date in a slanted capsule, with wing lines ----
         var dy = s(52);
         var tD = dayNames[today] + " ";
         var tN = (info.day as Number).format("%d");
         var tM = " " + monthNames[(info.month as Number) - 1];
-        var f = Graphics.FONT_XTINY;
+        var f = FaceFont.xt();
         var wD = dc.getTextWidthInPixels(tD, f);
         var wN = dc.getTextWidthInPixels(tN, f);
         var wT = wD + wN + dc.getTextWidthInPixels(tM, f);
@@ -117,11 +127,11 @@ class BrasaView extends WatchUi.WatchFace {
         var top = dy - s(9);
         var bot = dy + s(9);
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth(u(2));
         drawPara(dc, cx - hw, top, cx + hw, bot, sk);
         dc.setPenWidth(1);
         dc.setColor(colF, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth(u(2));
         dc.drawLine(cx - hw - s(3), dy, cx - s(70), dy);
         dc.drawLine(cx - s(70), dy, cx - s(82), dy + s(10));
         dc.drawLine(cx + hw + s(3), dy, cx + s(70), dy);
@@ -136,14 +146,13 @@ class BrasaView extends WatchUi.WatchFace {
         dc.drawText(x + wD + wN, dy, f, tM, just);
 
         // ---- Time ----
-        var clock = System.getClockTime();
         var ty = s(89);
         var xEnd = hourFont.drawTime(dc, cx, ty, FaceOptions.get(FaceConfig.LETRAHORA),
             FaceHourFont.hourText(clock), clock.min.format("%02d"), colH, C_DARK, colM);
         if (awake) {
             // seconds beside the bottom of the minutes, where the ring leaves room
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xEnd + 2, ty + s(17), Graphics.FONT_XTINY, clock.sec.format("%02d"), just);
+            dc.drawText(xEnd + u(2), ty + s(17), FaceFont.xt(), clock.sec.format("%02d"), just);
         }
 
         // ---- Slanted frame with two rows of data ----
@@ -153,30 +162,32 @@ class BrasaView extends WatchUi.WatchFace {
         var fw = s(89);         // half width of the frame
         var fsk = s(8);
         dc.setColor(colF, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth(u(2));
         drawPara(dc, cx - fw, fy0, cx + fw, fy1, fsk);
         dc.setPenWidth(1);
         dc.setColor(C_DARK, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(cx - fw + s(10), ry, 2 * fw - s(20), 1);
+        dc.fillRectangle(cx - fw + s(10), ry, 2 * fw - s(20), u(1));
+        dc.setPenWidth(u(1));
         for (var d = -1; d <= 1; d += 2) {      // slanted dividers between the columns, in both rows
             var dx = cx + d * s(23);
             dc.drawLine(dx + s(4), fy0 + s(6), dx - s(1), ry - s(5));
             dc.drawLine(dx + s(1), ry + s(5), dx - s(3), fy1 - s(5));
         }
+        dc.setPenWidth(1);
 
         // row 1: icon, value and label, one under the other
         for (var p = 0; p < 3; p++) {
             var t = FaceOptions.get(FaceConfig.DADO1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
             var xc = colX(p, s(140), fy0, fy1, fw, fsk);
-            FaceData.drawIcon(dc, t, xc, s(127));
+            FaceData.drawIcon(dc, t, xc, s(FaceScale.k > 1.2 ? 126.5 : 127));
             var txt = (t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0];
-            var vf = dc.getTextWidthInPixels(txt, Graphics.FONT_TINY) > s(50) ? Graphics.FONT_XTINY : Graphics.FONT_TINY;
+            var vf = dc.getTextWidthInPixels(txt, FaceFont.tiny()) > s(50) ? FaceFont.xt() : FaceFont.tiny();
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xc, s(139), vf, txt, center);
+            dc.drawText(xc, s(FaceScale.k > 1.2 ? 140.5 : 139), vf, txt, center);
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            var ly = s(156);
-            dc.drawText(colX(p, ly, fy0, fy1, fw, fsk), ly, Graphics.FONT_XTINY, fit(dc, labels[t], shortLabels[t], colW(p, ly, fy0, fy1, fw, fsk)), center);
+            var ly = s(FaceScale.k > 1.2 ? 157 : 156);
+            dc.drawText(colX(p, ly, fy0, fy1, fw, fsk), ly, FaceFont.xt(), fit(dc, labels[t], shortLabels[t], colW(p, ly, fy0, fy1, fw, fsk)), center);
         }
 
         // row 2: icon beside the value, label under them (2 fields from the menu + next sunrise/sunset)
@@ -185,33 +196,34 @@ class BrasaView extends WatchUi.WatchFace {
             updateSun();
             lastSun = nowMin;
         }
-        var vf2 = Graphics.FONT_TINY;
+        var sunCell = (Toybox has :Complications) ? -1 : 9;     // without Complications (fēnix 6) the watch gives no sunrise or sunset: distance instead
+        var vf2 = FaceFont.tiny();
         for (var p = 0; p < 3; p++) {
-            var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : -1;
+            var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : sunCell;
             if (t == FaceOptions.DATA_NONE) { continue; }
             var txt = (t == -1) ? sunTxt : ((t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0]);
-            if (19 + dc.getTextWidthInPixels(txt, vf2) > colW(p, s(173), fy0, fy1, fw, fsk) - s(4)) { vf2 = Graphics.FONT_XTINY; }
+            if (u(19) + dc.getTextWidthInPixels(txt, vf2) > colW(p, s(173), fy0, fy1, fw, fsk) - s(4)) { vf2 = FaceFont.xt(); }
         }
         for (var p = 0; p < 3; p++) {
             var vy = s(173);
             var xc = colX(p, vy, fy0, fy1, fw, fsk);
-            var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : -1;
+            var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : sunCell;
             if (t == FaceOptions.DATA_NONE) { continue; }
             var txt = (t == -1) ? sunTxt : ((t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0]);
             var lab = (t == -1) ? fit(dc, sunLabels[sunUp ? 0 : 1], sunShort[sunUp ? 0 : 1], colW(p, s(188), fy0, fy1, fw, fsk))
                                 : fit(dc, labels[t], shortLabels[t], colW(p, s(188), fy0, fy1, fw, fsk));
-            var iw = 19;        // icon + space (the icons are not scaled)
+            var iw = u(19);     // icon + space
             var tw = dc.getTextWidthInPixels(txt, vf2);
             if (iw + tw > colW(p, vy, fy0, fy1, fw, fsk) - s(4)) { iw = 0; }     // too long: value only (the label still says what it is)
             var x0 = xc - (iw + tw) / 2;
             if (iw > 0) {
-                if (t == -1) { drawSunEvent(dc, x0 + 9, vy + 5, sunUp); }
-                else { FaceData.drawIcon(dc, t, x0 + 8, vy); }
+                if (t == -1) { drawSunEvent(dc, x0 + u(9), vy + u(5), sunUp); }
+                else { FaceData.drawIcon(dc, t, x0 + u(8), vy); }
             }
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawText(x0 + iw, vy, vf2, txt, just);
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(colX(p, s(188), fy0, fy1, fw, fsk), s(188), Graphics.FONT_XTINY, lab, center);
+            dc.drawText(colX(p, s(188), fy0, fy1, fw, fsk), s(188), FaceFont.xt(), lab, center);
         }
 
         // ---- Battery | calories | solar (fixed), centred as a whole ----
@@ -219,11 +231,13 @@ class BrasaView extends WatchUi.WatchFace {
         var batt = stats.battery;
         var bCol = batt <= 20 ? C_RED : (batt <= 50 ? C_AMBER : C_WHITE);
         var solar = (stats has :solarIntensity) ? stats.solarIntensity : null;
+        // the AMOLED watches have no solar charging: outside temperature beside the sun instead
+        var solTxt = FaceScale.k > 1.2 ? FaceData.temperature() : null;
         var pc = "%";
         var cols = [bCol, C_WHITE, C_YELLOW];
-        var iws = [22, 15, 19];      // icon + space (the icons are not scaled)
+        var iws = [u(22), u(15), u(19)];      // icon + space
         var by = s(211);
-        var bf = Graphics.FONT_TINY;
+        var bf = FaceFont.tiny();
         var yb = by + dc.getFontHeight(bf) * 2 / 5;     // bottom of the letters
         // on small screens the row is narrowed until it clears the ring: without "%", then closer together,
         // then without the solar intensity
@@ -233,20 +247,20 @@ class BrasaView extends WatchUi.WatchFace {
         var w = 0;
         for (var step = -2; step < 4; step++) {
             if (step == -1) { gap = s(3); }
-            if (step == 0) { bf = Graphics.FONT_XTINY; gap = s(7); yb = by + dc.getFontHeight(bf) * 2 / 5; }
+            if (step == 0) { bf = FaceFont.xt(); gap = s(7); yb = by + dc.getFontHeight(bf) * 2 / 5; }
             if (step == 1) { pc = ""; }
             if (step == 2) { gap = s(3); }
             if (step == 3) { n = 2; }
-            txts = [batt.format("%d") + pc, FaceData.value(3)[0], (solar != null && solar >= 0) ? solar.format("%d") + pc : "--"];
+            txts = [batt.format("%d") + pc, FaceData.value(3)[0], solTxt != null ? solTxt : (solar != null && solar >= 0) ? solar.format("%d") + pc : "--"];
             w = (n - 1) * gap;
             for (var i = 0; i < n; i++) { w += iws[i] + dc.getTextWidthInPixels(txts[i], bf); }
             if (clearOfRing(w / 2 + 1, yb)) { break; }
         }
         var bx = cx - w / 2;
         for (var i = 0; i < n; i++) {
-            if (i == 0) { drawBattery(dc, bx + 10, by, batt, bCol); }
-            else if (i == 1) { FaceData.drawIcon(dc, 3, bx + 6, by); }
-            else { drawSun(dc, bx + 8, by, C_YELLOW); }
+            if (i == 0) { drawBattery(dc, bx + u(10), by, batt, bCol); }
+            else if (i == 1) { FaceData.drawIcon(dc, 3, bx + u(6), by); }
+            else { drawSun(dc, bx + u(8), by, C_YELLOW); }
             dc.setColor(cols[i], Graphics.COLOR_TRANSPARENT);
             dc.drawText(bx + iws[i], by, bf, txts[i], just);
             bx += iws[i] + dc.getTextWidthInPixels(txts[i], bf) + gap;
@@ -256,24 +270,24 @@ class BrasaView extends WatchUi.WatchFace {
         if (ringT != FaceOptions.DATA_NONE && pct != null) {
             var isGoal = ringT == 0 || ringT == 7 || ringT == 8;
             var gy = s(227);
-            var gyb = gy + dc.getFontHeight(Graphics.FONT_XTINY) * 2 / 5;
+            var gyb = gy + dc.getFontHeight(FaceFont.xt()) * 2 / 5;
             var num = (pct * 100).toNumber().format("%d") + "%";
             // full name, else the short one, else only the percentage (small screens)
             var txt = (isGoal ? goalLabel : labels[ringT]) + " " + num;
-            if (!clearOfRing(dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY) / 2 + 1, gyb)) {
+            if (!clearOfRing(dc.getTextWidthInPixels(txt, FaceFont.xt()) / 2 + 1, gyb)) {
                 txt = (isGoal ? goalShort : shortLabels[ringT]) + " " + num;
-                if (!clearOfRing(dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY) / 2 + 1, gyb)) { txt = num; }
+                if (!clearOfRing(dc.getTextWidthInPixels(txt, FaceFont.xt()) / 2 + 1, gyb)) { txt = num; }
             }
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
             var gname = (isGoal ? goalLabel : labels[ringT]) + " ";
-            var wG = dc.getTextWidthInPixels(gname, Graphics.FONT_XTINY);
-            var wP = dc.getTextWidthInPixels(num, Graphics.FONT_TINY);
-            var gyb2 = gy + dc.getFontHeight(Graphics.FONT_TINY) * 2 / 5;
-            if (clearOfRing((wG + wP) / 2 + 1, gyb2)) {
-                dc.drawText(cx - (wG + wP) / 2, gy + 1, Graphics.FONT_XTINY, gname, just);
-                dc.drawText(cx - (wG + wP) / 2 + wG, gy, Graphics.FONT_TINY, num, just);
+            var wG = dc.getTextWidthInPixels(gname, FaceFont.xt());
+            var wP = dc.getTextWidthInPixels(num, FaceFont.tiny());
+            var gyb2 = gy + dc.getFontHeight(FaceFont.tiny()) * 2 / 5;
+            if (clearOfRing((wG + wP) / 2 + u(1), gyb2)) {
+                dc.drawText(cx - (wG + wP) / 2, gy + u(1), FaceFont.xt(), gname, just);
+                dc.drawText(cx - (wG + wP) / 2 + wG, gy, FaceFont.tiny(), num, just);
             } else {
-                dc.drawText(cx, gy, Graphics.FONT_XTINY, txt, center);
+                dc.drawText(cx, gy, FaceFont.xt(), txt, center);
             }
         }
     }
@@ -293,7 +307,7 @@ class BrasaView extends WatchUi.WatchFace {
                 if (t < r0) { t = r0; }
                 var ex = px - t * ca;
                 var ey = dy - t * sa;
-                if (ex * ex + ey * ey < 10) { return false; }     // ticks are 3-4 px wide: keep a clear pixel between
+                if (ex * ex + ey * ey < u(3) * u(3) + 1) { return false; }     // ticks are 3-4 px wide: keep a clear pixel between
             }
         }
         // and inside the ring
@@ -337,7 +351,7 @@ class BrasaView extends WatchUi.WatchFace {
 
     // the long label when it fits in the width, otherwise the short one
     function fit(dc, long, short, w) {
-        return dc.getTextWidthInPixels(long, Graphics.FONT_XTINY) <= w ? long : short;
+        return dc.getTextWidthInPixels(long, FaceFont.xt()) <= w ? long : short;
     }
 
     // parallelogram slanted to the right: top edge shifted right by sk
@@ -356,7 +370,7 @@ class BrasaView extends WatchUi.WatchFace {
             var a = Math.toRadians(i * 6 - 90);
             var rIn = s((i % 5 == 0) ? 114 : 119);
             dc.setColor((i + 22) % 60 < lit ? colA : C_DARK, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(i % 5 == 0 ? 4 : 3);
+            dc.setPenWidth(u(i % 5 == 0 ? 4 : 3));
             dc.drawLine(cx + rIn * Math.cos(a), cy + rIn * Math.sin(a),
                         cx + s(128) * Math.cos(a), cy + s(128) * Math.sin(a));
         }
@@ -365,21 +379,21 @@ class BrasaView extends WatchUi.WatchFace {
 
     function drawBattery(dc, x, y, pct, col) {
         dc.setColor(C_GREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawRectangle(x - 10, y - 5, 18, 10);
-        dc.fillRectangle(x + 8, y - 2, 2, 4);
+        dc.drawRectangle(x - u(10), y - u(5), u(18), u(10));
+        dc.fillRectangle(x + u(8), y - u(2), u(2), u(4));
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        var w = (14 * pct / 100.0).toNumber();
-        if (w > 0) { dc.fillRectangle(x - 8, y - 3, w, 6); }
+        var w = (u(14) * pct / 100.0).toNumber();
+        if (w > 0) { dc.fillRectangle(x - u(8), y - u(3), w, u(6)); }
     }
 
     function drawSun(dc, x, y, col) {
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, 3);
-        dc.setPenWidth(2);
+        dc.fillCircle(x, y, u(3));
+        dc.setPenWidth(u(2));
         for (var i = 0; i < 8; i++) {
             var a = Math.PI * i / 4;
-            dc.drawLine(x + 5 * Math.cos(a), y + 5 * Math.sin(a),
-                        x + 8 * Math.cos(a), y + 8 * Math.sin(a));
+            dc.drawLine(x + u(5) * Math.cos(a), y + u(5) * Math.sin(a),
+                        x + u(8) * Math.cos(a), y + u(8) * Math.sin(a));
         }
         dc.setPenWidth(1);
     }
@@ -387,14 +401,14 @@ class BrasaView extends WatchUi.WatchFace {
     // half sun on the horizon with an arrow up (sunrise) or down (sunset)
     function drawSunEvent(dc, x, y, up) {
         dc.setColor(C_AMBER, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
-        dc.drawArc(x, y, 3, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.setPenWidth(u(6));
+        dc.drawArc(x, y, u(3), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
         dc.setPenWidth(1);
-        dc.fillRectangle(x - 9, y + 1, 19, 1);
+        dc.fillRectangle(x - u(9), y + u(1), u(19), u(1));
         if (up) {
-            dc.fillPolygon([[x, y - 11], [x - 3, y - 8], [x + 3, y - 8]]);
+            dc.fillPolygon([[x, y - u(11)], [x - u(3), y - u(8)], [x + u(3), y - u(8)]]);
         } else {
-            dc.fillPolygon([[x, y - 7], [x - 3, y - 10], [x + 3, y - 10]]);
+            dc.fillPolygon([[x, y - u(7)], [x - u(3), y - u(10)], [x + u(3), y - u(10)]]);
         }
     }
 
