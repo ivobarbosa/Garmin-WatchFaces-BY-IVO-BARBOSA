@@ -1,7 +1,7 @@
 # Farol – bold two-tone digital watch face for fēnix, tactix and Enduro MIP watches
 
 Scales to the round MIP screens of 240, 260 and 280 px: fēnix 7S/7/7X (and Pro), fēnix 8 Solar, fēnix 9 Pro Solar,
-tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#supported-watches).
+tactix 7/8 and Enduro 2/3. Also Instinct 2, 3 Solar and E (black and white) and Instinct 3 AMOLED, epix Gen 2 and epix Pro – full list in the [main README](../../../README.md#supported-watches).
 
 **Author:** Ivo Barbosa  
 **Support (buy me a coffee):** https://ko-fi.com/ivobarbosa
@@ -26,7 +26,13 @@ On the watch: hold UP·MENU → Watch Face → Farol → Customize (or in the Co
 
 ## Files
 - `source/FarolView.mc` – drawing (everything in code, scaled with `FaceScale.s()`), extra settings and menu
-- `source/FaceCommon.mc` – shared code (unchanged copy of `02-Tools\common`)
+- `source/FarolMono.mc` – the black and white Instinct (176x176, 166x166, 163x156): same layout, top arc in the round window
+- `source/FaceCommon.mc`, `source/FaceSun.mc` – shared code, ahead of `02-Tools\common`: icons that scale on AMOLED, no colour
+  items in black and white, and no crash without Complications (Instinct 2). Do not overwrite them with the common files
+- `monkey.jungle` – which class and resources each watch gets (`mono`, `amoled`, `mip` and `color` annotations)
+- `resources-mono/settings/` – phone settings of the Instinct (no colours); edit by hand, gen_settings does not handle it
+- `resources-semioctagon-*`, `resources-round-390x390|416x416|454x454` – time fonts and launcher icons of the new screens;
+  on AMOLED `fina_*` is the outlined time of the resting screen (`drawRest` in `FarolView.mc`)
 - `resources/fonts/` – time fonts for 260 px: LCD and Italic with `gen_fonts.ps1 -Height 52`, Condensed with
   `-Height 60` (generated in a temporary folder and only `hora_cond.*` copied, as it is narrower);
   `resources-round-240x240/fonts/` 48/55 and `resources-round-280x280/fonts/` 56/65

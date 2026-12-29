@@ -109,9 +109,11 @@ class FarolSettingsDelegate extends FaceSettingsDelegate {
             var cur = FarolOptions.row(r);
             var sub = new WatchUi.Menu2({:title => FaceLang.t((FarolOptions.ROW_TITLES as Array<String>)[r])});
             for (var k = 0; k < names.size(); k++) {
+                // beside the round window of the Instinct there is only room for the temperature
+                if (FaceScale.mono && r == 1 && k != FarolOptions.ROW_TEMP && k != FarolOptions.ROW_NONE) { continue; }
                 sub.addItem(new WatchUi.MenuItem(FaceLang.t(names[k]), k == cur ? FaceLang.t("Atual") : null, k, {}));
             }
-            sub.setFocus(cur);
+            sub.setFocus(FaceScale.mono && r == 1 ? (cur == FarolOptions.ROW_NONE ? 1 : 0) : cur);
             WatchUi.pushView(sub, new FarolRowDelegate(r, item), WatchUi.SLIDE_LEFT);
             return;
         }
@@ -145,6 +147,7 @@ class FarolRowDelegate extends WatchUi.Menu2InputDelegate {
 // ===================================================================
 // Watch face
 // ===================================================================
+(:color)
 class FarolView extends WatchUi.WatchFace {
 
     var C = 130;          // screen centre (device pixels)
@@ -206,6 +209,9 @@ class FarolView extends WatchUi.WatchFace {
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
 
+    // icon size -> device pixels (unchanged on the MIP screens)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
+
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
 
@@ -233,15 +239,16 @@ class FarolView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
+        if (!awake && drawRest(dc, clock, colH, colM)) { return; }      // AMOLED always-on
 
         // ---- Thin lines and the row dividers ----
         dc.setColor(COL_DIM, Graphics.COLOR_TRANSPARENT);
         for (var i = 0; i < 4; i++) {
             var y = s(Y_LINE[i]);
-            dc.fillRectangle(C - s(86), y, s(172), 1);
+            dc.fillRectangle(C - s(86), y, s(172), u(1));
         }
-        dc.fillRectangle(C, s(Y_LINE[0] + 7), 1, s(Y_LINE[1] - Y_LINE[0] - 14));
-        dc.fillRectangle(C, s(Y_LINE[2] + 7), 1, s(Y_LINE[3] - Y_LINE[2] - 14));
+        dc.fillRectangle(C, s(Y_LINE[0] + 7), u(1), s(Y_LINE[1] - Y_LINE[0] - 14));
+        dc.fillRectangle(C, s(Y_LINE[2] + 7), u(1), s(Y_LINE[3] - Y_LINE[2] - 14));
 
         // ---- Arcs ----
         drawTopArc(dc);
@@ -283,9 +290,9 @@ class FarolView extends WatchUi.WatchFace {
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         var bTxt = FaceData.value(tb)[0];
         if (tb == 6) {      // battery: icon before the value
-            var bx = C - (dc.getTextWidthInPixels(bTxt, Graphics.FONT_SMALL) + 18) / 2;
-            dc.drawText(bx + 18, s(218), Graphics.FONT_SMALL, bTxt, lm);
-            FaceData.drawBatteryIcon(dc, bx + 6, s(218), System.getSystemStats().battery, arcColor(6));
+            var bx = C - (dc.getTextWidthInPixels(bTxt, Graphics.FONT_SMALL) + u(18)) / 2;
+            dc.drawText(bx + u(18), s(218), Graphics.FONT_SMALL, bTxt, lm);
+            FaceData.drawBatteryIcon(dc, bx + u(6), s(218), System.getSystemStats().battery, arcColor(6));
         } else {
             dc.drawText(C, s(218), Graphics.FONT_SMALL, bTxt, mm);
         }
@@ -306,8 +313,8 @@ class FarolView extends WatchUi.WatchFace {
         var sf = Graphics.FONT_TINY;
         var notif = System.getDeviceSettings().notificationCount;
         var nTxt = notif > 99 ? "99" : notif.format("%d");
-        var bh = dc.getFontHeight(nf) - 2;
-        var bw = dc.getTextWidthInPixels(nTxt, nf) + 8;
+        var bh = dc.getFontHeight(nf) - u(2);
+        var bw = dc.getTextWidthInPixels(nTxt, nf) + u(8);
         if (bw < bh) { bw = bh; }
         var wS = dc.getTextWidthInPixels("88", sf);
         if (wS < bw) { wS = bw; }
@@ -328,14 +335,14 @@ class FarolView extends WatchUi.WatchFace {
         // notification box (filled when there are notifications) and seconds below it
         var cx = x0 + wH + wC + wM + gap + wS / 2;
         var by = C - s(6);
-        drawBell(dc, cx, by - bh / 2 - 9);
+        drawBell(dc, cx, by - bh / 2 - u(9));
         if (notif > 0) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.fillRoundedRectangle(cx - bw / 2, by - bh / 2, bw, bh, 3);
+            dc.fillRoundedRectangle(cx - bw / 2, by - bh / 2, bw, bh, u(3));
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         } else {
             dc.setColor(COL_DIM, Graphics.COLOR_TRANSPARENT);
-            dc.drawRoundedRectangle(cx - bw / 2, by - bh / 2, bw, bh, 3);
+            dc.drawRoundedRectangle(cx - bw / 2, by - bh / 2, bw, bh, u(3));
             dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
         }
         dc.drawText(cx, by, nf, nTxt, mm);
@@ -348,6 +355,7 @@ class FarolView extends WatchUi.WatchFace {
     // diagonal black stripes cut through the hour digits
     function hatch(dc, x0, w, f) {
         var h = dc.getFontHeight(f);
+        if (h > s(68)) { h = s(68); }           // the watch's own font is taller than its digits: stay between the lines
         var y0 = C - h / 2;
         dc.setClip(x0, y0, w, h);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
@@ -460,7 +468,7 @@ class FarolView extends WatchUi.WatchFace {
         }
         // heart rate: value + small grey unit, centred together in the cell
         var unit = opt - 2 == 1 ? "bpm" : "";
-        var wU = unit.length() > 0 ? dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) + 3 : 0;
+        var wU = unit.length() > 0 ? dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) + u(3) : 0;
         var f = Graphics.FONT_MEDIUM;
         if (dc.getTextWidthInPixels(txt, f) + wU > s(76)) { f = Graphics.FONT_SMALL; }
         if (dc.getTextWidthInPixels(txt, f) + wU > s(76)) { f = Graphics.FONT_TINY; }
@@ -471,7 +479,7 @@ class FarolView extends WatchUi.WatchFace {
         dc.drawText(x0, y, f, txt, lm);
         if (wU > 0) {
             dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x0 + w + 3, y + s(4), Graphics.FONT_XTINY, unit, lm);
+            dc.drawText(x0 + w + u(3), y + s(4), Graphics.FONT_XTINY, unit, lm);
         }
     }
 
@@ -480,24 +488,24 @@ class FarolView extends WatchUi.WatchFace {
     // small grey bell above the notification box
     function drawBell(dc, x, y) {
         dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y - 2, 4);
-        dc.fillRectangle(x - 4, y - 2, 9, 4);
-        dc.fillRectangle(x - 6, y + 2, 13, 2);
-        dc.fillCircle(x, y + 5, 1);
+        dc.fillCircle(x, y - u(2), u(4));
+        dc.fillRectangle(x - u(4), y - u(2), u(9), u(4));
+        dc.fillRectangle(x - u(6), y + u(2), u(13), u(2));
+        dc.fillCircle(x, y + u(5), u(1));
     }
 
     // horizon with a half sun and an arrow up (sunrise) or down (sunset)
     function drawSunEvent(dc, x, y, up) {
         dc.setColor(COL_SUN, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawArc(x, y + 5, 5, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.setPenWidth(u(2));
+        dc.drawArc(x, y + u(5), u(5), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
         dc.setPenWidth(1);
-        dc.fillRectangle(x - 9, y + 5, 19, 2);
-        dc.fillRectangle(x, y - 9, 2, 9);
+        dc.fillRectangle(x - u(9), y + u(5), u(19), u(2));
+        dc.fillRectangle(x, y - u(9), u(2), u(9));
         if (up) {
-            dc.fillPolygon([[x + 1, y - 12], [x - 4, y - 6], [x + 6, y - 6]]);
+            dc.fillPolygon([[x + u(1), y - u(12)], [x - u(4), y - u(6)], [x + u(6), y - u(6)]]);
         } else {
-            dc.fillPolygon([[x + 1, y + 2], [x - 4, y - 4], [x + 6, y - 4]]);
+            dc.fillPolygon([[x + u(1), y + u(2)], [x - u(4), y - u(4)], [x + u(6), y - u(4)]]);
         }
     }
 
@@ -508,38 +516,38 @@ class FarolView extends WatchUi.WatchFace {
         }
         var cy = y;
         if (wxIcon == 1) {
-            if (sunUp) { drawMoon(dc, x + 4, y - 4, 0xFFFFAA); } else { drawSun(dc, x + 4, y - 4, 4); }
-            cy = y + 3;
+            if (sunUp) { drawMoon(dc, x + u(4), y - u(4), 0xFFFFAA); } else { drawSun(dc, x + u(4), y - u(4), 4); }
+            cy = y + u(3);
         } else if (wxIcon >= 3) {
-            cy = y - 3;
+            cy = y - u(3);
         }
         // cloud
         dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x - 5, cy + 1, 4);
-        dc.fillCircle(x + 1, cy - 2, 6);
-        dc.fillCircle(x + 6, cy + 1, 4);
-        dc.fillRectangle(x - 5, cy + 1, 12, 5);
+        dc.fillCircle(x - u(5), cy + u(1), u(4));
+        dc.fillCircle(x + u(1), cy - u(2), u(6));
+        dc.fillCircle(x + u(6), cy + u(1), u(4));
+        dc.fillRectangle(x - u(5), cy + u(1), u(12), u(5));
         if (wxIcon == 3) {          // rain
             dc.setColor(0x00AAFF, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(2);
-            for (var i = -1; i <= 1; i++) { dc.drawLine(x + i * 5 + 1, cy + 8, x + i * 5 - 1, cy + 12); }
+            dc.setPenWidth(u(2));
+            for (var i = -1; i <= 1; i++) { dc.drawLine(x + u(i * 5 + 1), cy + u(8), x + u(i * 5 - 1), cy + u(12)); }
             dc.setPenWidth(1);
         } else if (wxIcon == 4) {   // snow
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            for (var i = -1; i <= 1; i++) { dc.fillCircle(x + i * 5, cy + 10, 1); }
+            for (var i = -1; i <= 1; i++) { dc.fillCircle(x + u(i * 5), cy + u(10), u(1)); }
         } else if (wxIcon == 5) {   // storm
             dc.setColor(0xFFFF00, Graphics.COLOR_TRANSPARENT);
-            dc.fillPolygon([[x + 2, cy + 6], [x - 3, cy + 12], [x, cy + 12], [x - 2, cy + 16], [x + 4, cy + 10], [x + 1, cy + 10]]);
+            dc.fillPolygon([[x + u(2), cy + u(6)], [x - u(3), cy + u(12)], [x, cy + u(12)], [x - u(2), cy + u(16)], [x + u(4), cy + u(10)], [x + u(1), cy + u(10)]]);
         }
     }
 
     function drawSun(dc, x, y, r) {
         dc.setColor(0xFFFF00, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, r - 1);
-        dc.setPenWidth(2);
+        dc.fillCircle(x, y, u(r - 1));
+        dc.setPenWidth(u(2));
         for (var i = 0; i < 8; i++) {
             var a = i * Math.PI / 4;
-            dc.drawLine(x + (r + 2) * Math.cos(a), y + (r + 2) * Math.sin(a), x + (r + 5) * Math.cos(a), y + (r + 5) * Math.sin(a));
+            dc.drawLine(x + u(r + 2) * Math.cos(a), y + u(r + 2) * Math.sin(a), x + u(r + 5) * Math.cos(a), y + u(r + 5) * Math.sin(a));
         }
         dc.setPenWidth(1);
     }
@@ -547,57 +555,57 @@ class FarolView extends WatchUi.WatchFace {
     // crescent moon (Do Not Disturb / clear night)
     function drawMoon(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, 7);
+        dc.fillCircle(x, y, u(7));
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x + 4, y - 3, 6);
+        dc.fillCircle(x + u(4), y - u(3), u(6));
     }
 
     function drawBluetooth(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawLine(x - 5, y - 4, x + 4, y + 4);
-        dc.drawLine(x + 4, y + 4, x, y + 8);
-        dc.drawLine(x, y + 8, x, y - 8);
-        dc.drawLine(x, y - 8, x + 4, y - 4);
-        dc.drawLine(x + 4, y - 4, x - 5, y + 4);
+        dc.setPenWidth(u(2));
+        dc.drawLine(x - u(5), y - u(4), x + u(4), y + u(4));
+        dc.drawLine(x + u(4), y + u(4), x, y + u(8));
+        dc.drawLine(x, y + u(8), x, y - u(8));
+        dc.drawLine(x, y - u(8), x + u(4), y - u(4));
+        dc.drawLine(x + u(4), y - u(4), x - u(5), y + u(4));
         dc.setPenWidth(1);
     }
 
     function drawAlarm(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawCircle(x, y + 1, 6);
-        dc.drawLine(x, y + 1, x, y - 2);
-        dc.drawLine(x, y + 1, x + 3, y + 3);
+        dc.setPenWidth(u(2));
+        dc.drawCircle(x, y + u(1), u(6));
+        dc.drawLine(x, y + u(1), x, y - u(2));
+        dc.drawLine(x, y + u(1), x + u(3), y + u(3));
         dc.setPenWidth(1);
-        dc.fillCircle(x - 6, y - 6, 2);
-        dc.fillCircle(x + 6, y - 6, 2);
+        dc.fillCircle(x - u(6), y - u(6), u(2));
+        dc.fillCircle(x + u(6), y - u(6), u(2));
     }
 
     // heart outline (heart rate)
     function drawHeart(dc, x, y) {
         dc.setColor(COL_RED, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawArc(x - 4, y - 2, 4, Graphics.ARC_COUNTER_CLOCKWISE, 0, 210);
-        dc.drawArc(x + 4, y - 2, 4, Graphics.ARC_COUNTER_CLOCKWISE, 330, 180);
-        dc.drawLine(x - 8, y, x, y + 8);
-        dc.drawLine(x + 8, y, x, y + 8);
+        dc.setPenWidth(u(2));
+        dc.drawArc(x - u(4), y - u(2), u(4), Graphics.ARC_COUNTER_CLOCKWISE, 0, 210);
+        dc.drawArc(x + u(4), y - u(2), u(4), Graphics.ARC_COUNTER_CLOCKWISE, 330, 180);
+        dc.drawLine(x - u(8), y, x, y + u(8));
+        dc.drawLine(x + u(8), y, x, y + u(8));
         dc.setPenWidth(1);
     }
 
     // running figure (steps)
     function drawRunner(dc, x, y) {
         dc.setColor(0x00FFAA, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x + 3, y - 8, 2);
-        dc.setPenWidth(2);
-        dc.drawLine(x + 2, y - 4, x - 1, y + 2);        // body
-        dc.drawLine(x - 5, y - 2, x - 1, y - 4);        // back arm
-        dc.drawLine(x - 1, y - 4, x + 2, y - 4);
-        dc.drawLine(x + 2, y - 4, x + 6, y - 1);        // front arm
-        dc.drawLine(x - 1, y + 2, x + 3, y + 5);        // front leg
-        dc.drawLine(x + 3, y + 5, x + 2, y + 9);
-        dc.drawLine(x - 1, y + 2, x - 4, y + 6);        // back leg
-        dc.drawLine(x - 4, y + 6, x - 8, y + 6);
+        dc.fillCircle(x + u(3), y - u(8), u(2));
+        dc.setPenWidth(u(2));
+        dc.drawLine(x + u(2), y - u(4), x - u(1), y + u(2));        // body
+        dc.drawLine(x - u(5), y - u(2), x - u(1), y - u(4));        // back arm
+        dc.drawLine(x - u(1), y - u(4), x + u(2), y - u(4));
+        dc.drawLine(x + u(2), y - u(4), x + u(6), y - u(1));        // front arm
+        dc.drawLine(x - u(1), y + u(2), x + u(3), y + u(5));        // front leg
+        dc.drawLine(x + u(3), y + u(5), x + u(2), y + u(9));
+        dc.drawLine(x - u(1), y + u(2), x - u(4), y + u(6));        // back leg
+        dc.drawLine(x - u(4), y + u(6), x - u(8), y + u(6));
         dc.setPenWidth(1);
     }
 
@@ -656,5 +664,55 @@ class FarolView extends WatchUi.WatchFace {
         else if ((WX_RAIN as Array).indexOf(c) >= 0) { wxIcon = 3; }
         else if ((WX_SNOW as Array).indexOf(c) >= 0) { wxIcon = 4; }
         else if ((WX_STORM as Array).indexOf(c) >= 0) { wxIcon = 5; }
+    }
+
+    // ---------- Always-on (only the AMOLED screens need it) ----------
+
+    // true when the resting screen was drawn; MIP screens keep the whole watch face
+    (:mip)
+    function drawRest(dc, clock, colH, colM) as Boolean { return false; }
+
+    // time in thin outlines and the date, in darker colours, moved a little every minute: far below the 10 % of lit
+    // pixels that Garmin allows, and no pixel stays lit for 3 minutes
+    (:amoled)
+    function drawRest(dc, clock, colH, colM) as Boolean {
+        if (!System.getDeviceSettings().requiresBurnInProtection) { return false; }
+        var letra = FaceOptions.get(FaceConfig.LETRAHORA);
+        if (letra != restIdx) {
+            restFont = null;
+            restFont = WatchUi.loadResource(letra == 0 ? Rez.Fonts.FinaLcd : (letra == 3 ? Rez.Fonts.FinaItal : Rez.Fonts.FinaCond));
+            restIdx = letra;
+        }
+        var f = restFont as WatchUi.FontResource;
+        var m = clock.min;
+        var x = C + s(REST_X[m % 7]);
+        var y = C + s(REST_Y[m % 5]);
+        var hh = FaceHourFont.hourText(clock);
+        var mn = m.format("%02d");
+        var wH = dc.getTextWidthInPixels(hh, f);
+        var wC = dc.getTextWidthInPixels(":", f);
+        var x0 = x - (wH + wC + dc.getTextWidthInPixels(mn, f)) / 2;
+        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        dc.setColor(dim(colH), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0, y, f, hh, lm);
+        dc.setColor(dim(colM), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + wH, y, f, ":", lm);
+        dc.drawText(x0 + wH + wC, y, f, mn, lm);
+        var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+        dc.setColor(0x777777, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y - s(52), Graphics.FONT_TINY, days[(info.day_of_week as Number) - 1] + " " + (info.day as Number).format("%d"),
+                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        return true;
+    }
+
+    (:amoled) var restFont as WatchUi.FontResource? = null;
+    (:amoled) var restIdx as Number = -1;
+    (:amoled) const REST_X = [-6, 0, -1, -5, 10, 6, 3];
+    (:amoled) const REST_Y = [-4, -8, -14, 14, 2];
+
+    // two thirds of the brightness of a colour
+    (:amoled)
+    function dim(c as Number) as Number {
+        return (((c >> 16) & 0xFF) * 2 / 3) << 16 | (((c >> 8) & 0xFF) * 2 / 3) << 8 | ((c & 0xFF) * 2 / 3);
     }
 }

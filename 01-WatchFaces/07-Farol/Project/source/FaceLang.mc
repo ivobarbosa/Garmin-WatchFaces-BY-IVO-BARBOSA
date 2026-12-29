@@ -19,6 +19,8 @@ module FaceLang {
             "Atual" => "Current",
             "Linha 1 à esquerda" => "Row 1 left",
             "Linha 1 à direita" => "Row 1 right",
+            "Janela redonda" => "Round window",
+            "Barra de baixo" => "Bottom bar",
             "Linha 2 à esquerda" => "Row 2 left",
             "Linha 2 à direita" => "Row 2 right",
             "Riscas nas horas" => "Hour stripes",

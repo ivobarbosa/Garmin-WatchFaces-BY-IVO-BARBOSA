@@ -55,6 +55,8 @@ Arco esquerdo|Left arc
 Arco direito|Right arc
 Arco de cima|Top arc
 Arco de baixo|Bottom arc
+Janela redonda|Round window
+Barra de baixo|Bottom bar
 Anel de marcas|Tick ring
 Linha 1|Row 1
 Linha 2|Row 2
