@@ -305,6 +305,7 @@ class FarolView extends WatchUi.WatchFace {
         else if (o == FarolOptions.ROW_TEMP) { drawThermometer(dc, x, y); }
         else if (o == 2) { drawRunner(dc, x, y); }
         else if (o == 3) { drawHeart(dc, x, y); }
+        else if (o == FarolOptions.ROW_CALORIES) { drawFlame(dc, x, y); }
         else { icon(dc, o - 2, x, y); }
     }
 
@@ -333,6 +334,16 @@ class FarolView extends WatchUi.WatchFace {
         dc.fillRectangle(x - 2, y - 2, 5, 6);                   // body
         dc.fillRectangle(x - 2, y + 4, 2, 5);                   // legs
         dc.fillRectangle(x + 1, y + 4, 2, 5);
+    }
+
+    // flame (calories), with a dark core so that it does not look like a water drop
+    function drawFlame(dc, x as Number, y as Number) as Void {
+        dc.fillCircle(x, y + 2, 5);
+        dc.fillPolygon([[x - 5, y + 2], [x - 5, y - 4], [x - 2, y - 2], [x + 1, y - 9], [x + 3, y - 4], [x + 5, y + 2]]);
+        dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y + 4, 2);
+        dc.fillPolygon([[x - 2, y + 4], [x + 1, y - 1], [x + 2, y + 4]]);
+        dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
     }
 
     // heart outline (heart rate)

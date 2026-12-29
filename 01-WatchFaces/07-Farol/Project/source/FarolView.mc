@@ -31,6 +31,7 @@ module FarolOptions {
     // row option: 0 sunrise/sunset, 1 temperature, 2..13 = FaceOptions data type 0..11, 14 none
     const ROW_SUN = 0;
     const ROW_TEMP = 1;
+    const ROW_CALORIES = 5;
     const ROW_NONE = 14;
     const HATCH_KEY = "Riscas";
     const HATCH_TITLE = "Riscas nas horas";
@@ -53,10 +54,14 @@ module FarolOptions {
             v = null;
         }
         if (v == null || !(v instanceof Lang.Number) || v < 0 || v > ROW_NONE) {
-            return ROW_DEFAULTS[i] as Number;
+            v = ROW_DEFAULTS[i] as Number;
         }
+        // without Complications (Instinct 2) the watch gives no sunrise or sunset: calories instead
+        if (v == ROW_SUN && !hasSun()) { return ROW_CALORIES; }
         return v as Number;
     }
+
+    function hasSun() as Boolean { return Toybox has :Complications; }
 
     function setRow(i as Number, v as Number) as Void {
         Application.Properties.setValue(ROW_KEYS[i] as String, v);
@@ -111,9 +116,10 @@ class FarolSettingsDelegate extends FaceSettingsDelegate {
             for (var k = 0; k < names.size(); k++) {
                 // beside the round window of the Instinct there is only room for the temperature
                 if (FaceScale.mono && r == 1 && k != FarolOptions.ROW_TEMP && k != FarolOptions.ROW_NONE) { continue; }
+                if (k == FarolOptions.ROW_SUN && !FarolOptions.hasSun()) { continue; }
                 sub.addItem(new WatchUi.MenuItem(FaceLang.t(names[k]), k == cur ? FaceLang.t("Atual") : null, k, {}));
             }
-            sub.setFocus(FaceScale.mono && r == 1 ? (cur == FarolOptions.ROW_NONE ? 1 : 0) : cur);
+            sub.setFocus(FaceScale.mono && r == 1 ? (cur == FarolOptions.ROW_NONE ? 1 : 0) : (FarolOptions.hasSun() ? cur : cur - 1));
             WatchUi.pushView(sub, new FarolRowDelegate(r, item), WatchUi.SLIDE_LEFT);
             return;
         }
