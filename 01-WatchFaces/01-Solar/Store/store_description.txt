@@ -12,6 +12,8 @@ Mostrador digital simples e legivel, com destaque para a energia solar.
 - Frequencia cardiaca e Body Battery
 - Passos com arco de progresso
 - Bateria com arco colorido
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com um dado na janela redonda
+- epix, Instinct 3 AMOLED e Forerunner 165: calorias em vez da intensidade solar, e ecra em repouso
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e dos arcos
 
 Criado por Ivo Barbosa.
@@ -25,12 +27,15 @@ A clean, readable digital face highlighting solar charging.
 - Heart rate and Body Battery
 - Steps with progress arc
 - Battery arc
+- Instinct 2, 3 Solar and E: the same design in black and white, with one field in the round window
+- epix, Instinct 3 AMOLED and Forerunner 165: calories instead of solar intensity, and a resting screen
 - Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and arc
 
 Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.3.0 - More room between the labels and the arcs, and sharper time digits. Now also for Instinct 2, 2S, 2X, 3 and E, in black and white; for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen; and for fenix 6 Pro, 6S Pro and 6X Pro.
 1.2.0 - New layout: three data fields with icon, value and label, labels on the arcs, 7-day bars and a fine 60-tick scale.
 1.1.4 - The Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
 1.1.3 - The Customise menu on the watch ends with the version of the watch face and its author.
@@ -40,6 +45,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.3.0 - Mais espaço entre os rótulos e os arcos, e algarismos da hora mais nítidos. Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro.
 1.2.0 - Layout novo: três dados com ícone, valor e rótulo, legendas nos arcos, barras dos últimos 7 dias e uma escala fina de 60 marcas.
 1.1.4 - O menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
 1.1.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.

@@ -55,7 +55,7 @@ class BasaltoHourFont {
 
     // largest number font of the watch that fits the hexagon
     function systemFont(dc, maxW as Number) {
-        if (dc.getTextWidthInPixels("00", Graphics.FONT_NUMBER_HOT) <= maxW) { return Graphics.FONT_NUMBER_HOT; }
+        if (dc.getTextWidthInPixels("00", FaceFont.hot()) <= maxW) { return FaceFont.hot(); }
         if (dc.getTextWidthInPixels("00", Graphics.FONT_NUMBER_MEDIUM) <= maxW) { return Graphics.FONT_NUMBER_MEDIUM; }
         return Graphics.FONT_NUMBER_MILD;
     }

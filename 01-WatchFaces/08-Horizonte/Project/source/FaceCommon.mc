@@ -21,10 +21,30 @@ import Toybox.WatchUi;
 // ===================================================================
 module FaceScale {
     var k as Float = 1.0;
+    // 1-bit black and white screen with a round window (Instinct): everything is drawn in white
+    var mono as Boolean = System.getDeviceSettings().screenShape == System.SCREEN_SHAPE_SEMI_OCTAGON;
 
     // call from onLayout
     function init(dc as Graphics.Dc) as Void {
         k = dc.getWidth() / 260.0;
+    }
+
+    // size of the icons: exact pixels on the 240-280 px MIP screens, scaled on the AMOLED screens (390 px and more)
+    function px(v as Numeric) as Numeric {
+        return k > 1.2 ? Math.round(v * k).toNumber() : v;
+    }
+
+    // list of offsets of an icon, through px()
+    function pxs(pts as Array<Array<Number>>) as Array<Array<Number>> {
+        if (k <= 1.2) { return pts; }
+        var out = new Array<Array<Number>>[pts.size()];
+        for (var i = 0; i < pts.size(); i++) {
+            var p = pts[i];
+            var q = new Array<Number>[p.size()];
+            for (var j = 0; j < p.size(); j++) { q[j] = px(p[j]) as Number; }
+            out[i] = q;
+        }
+        return out;
     }
 
     // design value (260 px screen) -> device pixels
@@ -126,6 +146,14 @@ class FaceColorDot extends WatchUi.Drawable {
 }
 
 module FaceMenu {
+    // the black and white Instinct has a round window and a bar instead of the arcs
+    function title(s as String) as String {
+        if (!FaceScale.mono) { return s; }
+        if (s.equals("Arco de cima")) { return "Janela redonda"; }
+        if (s.equals("Arco de baixo")) { return "Barra de baixo"; }
+        return s;
+    }
+
     // menu entry: colour lists (kind 0) get a colour sample before the name
     function item(kind as Number, label as String, sub as String?, id as Number, value as Number) as WatchUi.MenuItem {
         if (kind == 0) {
@@ -147,9 +175,10 @@ class FaceSettingsMenu extends WatchUi.Menu2 {
     function initialize() {
         Menu2.initialize({:title => FaceConfig.TITLE});
         for (var i = 0; i < FaceConfig.KEYS.size(); i++) {
+            if (FaceScale.mono && FaceConfig.KINDS[i] == 0) { continue; }      // no colours in black and white
             var names = FaceOptions.names(FaceConfig.KINDS[i]);
             var cur = FaceOptions.get(i);
-            addItem(FaceMenu.item(FaceConfig.KINDS[i], FaceConfig.TITLES[i], names[cur], i, cur));
+            addItem(FaceMenu.item(FaceConfig.KINDS[i], FaceMenu.title(FaceConfig.TITLES[i] as String), names[cur], i, cur));
         }
     }
 
@@ -169,7 +198,7 @@ class FaceSettingsDelegate extends WatchUi.Menu2InputDelegate {
         if (i == FaceMenu.ABOUT) { return; }
         var names = FaceOptions.names(FaceConfig.KINDS[i]);
         var cur = FaceOptions.get(i);
-        var sub = new WatchUi.Menu2({:title => FaceLang.t(FaceConfig.TITLES[i] as String)});
+        var sub = new WatchUi.Menu2({:title => FaceLang.t(FaceMenu.title(FaceConfig.TITLES[i] as String))});
         for (var k = 0; k < names.size(); k++) {
             sub.addItem(FaceMenu.item(FaceConfig.KINDS[i], names[k], k == cur ? "Atual" : null, k, k));
         }
@@ -356,57 +385,71 @@ module FaceData {
         return null;
     }
 
+    // outside temperature of the phone weather, in the unit of the watch
+    function temperature() as String {
+        var cc = (Toybox has :Weather) ? Weather.getCurrentConditions() : null;
+        if (cc == null || cc.temperature == null) { return "--"; }
+        var t = (cc.temperature as Numeric).toFloat();
+        if (System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE) { t = t * 9 / 5 + 32; }
+        return Math.round(t).toNumber().format("%d") + "°";
+    }
+
+    // icon size in device pixels
+    function u(v as Number) as Number { return FaceScale.px(v) as Number; }
+
     // icon of each data type, centred on (x, y)
     function drawIcon(dc, t, x, y) {
-        dc.setColor(DATA_COLORS[t], Graphics.COLOR_TRANSPARENT);
+        dc.setColor(FaceScale.mono ? Graphics.COLOR_WHITE : DATA_COLORS[t], Graphics.COLOR_TRANSPARENT);
         if (t == 0) {          // steps
-            dc.fillEllipse(x - 4, y - 3, 3, 5);
-            dc.fillEllipse(x + 4, y + 1, 3, 5);
+            dc.fillEllipse(x - u(4), y - u(3), u(3), u(5));
+            dc.fillEllipse(x + u(4), y + u(1), u(3), u(5));
         } else if (t == 1) {   // heart
-            dc.fillCircle(x - 3, y - 1, 4);
-            dc.fillCircle(x + 3, y - 1, 4);
-            dc.fillPolygon([[x - 7, y], [x + 7, y], [x, y + 7]]);
+            dc.fillCircle(x - u(3), y - u(1), u(4));
+            dc.fillCircle(x + u(3), y - u(1), u(4));
+            dc.fillPolygon([[x - u(7), y], [x + u(7), y], [x, y + u(7)]]);
         } else if (t == 2) {   // bolt (Body Battery)
-            dc.fillPolygon([[x + 3, y - 9], [x - 5, y + 1], [x, y + 1], [x - 3, y + 9], [x + 5, y - 1], [x, y - 1]]);
+            dc.fillPolygon([[x + u(3), y - u(9)], [x - u(5), y + u(1)], [x, y + u(1)], [x - u(3), y + u(9)], [x + u(5), y - u(1)], [x, y - u(1)]]);
         } else if (t == 3) {   // flame (calories)
-            dc.fillCircle(x, y + 3, 5);
-            dc.fillPolygon([[x - 5, y + 3], [x + 5, y + 3], [x + 1, y - 9]]);
+            dc.fillCircle(x, y + u(3), u(5));
+            dc.fillPolygon([[x - u(5), y + u(3)], [x + u(5), y + u(3)], [x + u(1), y - u(9)]]);
         } else if (t == 4) {   // wave (stress)
             polyline(dc, x, y, WAVE);
         } else if (t == 5) {   // mountain (altitude)
-            dc.fillPolygon([[x - 9, y + 6], [x - 3, y - 6], [x + 1, y - 1], [x + 4, y - 4], [x + 9, y + 6]]);
+            dc.fillPolygon([[x - u(9), y + u(6)], [x - u(3), y - u(6)], [x + u(1), y - u(1)], [x + u(4), y - u(4)], [x + u(9), y + u(6)]]);
         } else if (t == 6) {   // battery icon
-            drawBatteryIcon(dc, x, y, System.getSystemStats().battery, DATA_COLORS[6]);
+            drawBatteryIcon(dc, x, y, System.getSystemStats().battery, FaceScale.mono ? Graphics.COLOR_WHITE : DATA_COLORS[6]);
         } else if (t == 7) {   // stairs (floors)
             polyline(dc, x, y, STAIRS);
         } else if (t == 8) {   // stopwatch (intensity minutes)
-            dc.setPenWidth(2);
-            dc.drawCircle(x, y + 1, 6);
-            dc.drawLine(x, y + 1, x, y - 3);
+            dc.setPenWidth(u(2));
+            dc.drawCircle(x, y + u(1), u(6));
+            dc.drawLine(x, y + u(1), x, y - u(3));
             dc.setPenWidth(1);
-            dc.fillRectangle(x - 2, y - 9, 5, 2);
+            dc.fillRectangle(x - u(2), y - u(9), u(5), u(2));
         } else if (t == 9) {   // pin (distance)
-            dc.fillCircle(x, y - 3, 5);
-            dc.fillPolygon([[x - 5, y - 1], [x + 5, y - 1], [x, y + 8]]);
+            dc.fillCircle(x, y - u(3), u(5));
+            dc.fillPolygon([[x - u(5), y - u(1)], [x + u(5), y - u(1)], [x, y + u(8)]]);
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x, y - 3, 2);
+            dc.fillCircle(x, y - u(3), u(2));
         } else if (t == 10) {  // bell (notifications)
-            dc.fillCircle(x, y - 1, 5);
-            dc.fillRectangle(x - 5, y - 1, 11, 4);
-            dc.fillRectangle(x - 7, y + 3, 15, 2);
-            dc.fillCircle(x, y + 6, 2);
+            dc.fillCircle(x, y - u(1), u(5));
+            dc.fillRectangle(x - u(5), y - u(1), u(11), u(4));
+            dc.fillRectangle(x - u(7), y + u(3), u(15), u(2));
+            dc.fillCircle(x, y + u(6), u(2));
         } else if (t == 11) {  // sun (solar intensity)
-            dc.fillCircle(x, y, 3);
-            dc.setPenWidth(2);
-            for (var i = 0; i < RAYS.size(); i++) {
-                dc.drawLine(x + RAYS[i][0], y + RAYS[i][1], x + RAYS[i][2], y + RAYS[i][3]);
+            dc.fillCircle(x, y, u(3));
+            dc.setPenWidth(u(2));
+            var rays = FaceScale.pxs(RAYS);
+            for (var i = 0; i < rays.size(); i++) {
+                dc.drawLine(x + rays[i][0], y + rays[i][1], x + rays[i][2], y + rays[i][3]);
             }
             dc.setPenWidth(1);
         }
     }
 
-    function polyline(dc, x, y, pts as Array<Array<Number>>) {
-        dc.setPenWidth(2);
+    function polyline(dc, x, y, points as Array<Array<Number>>) {
+        var pts = FaceScale.pxs(points);
+        dc.setPenWidth(u(2));
         for (var i = 1; i < pts.size(); i++) {
             dc.drawLine(x + pts[i - 1][0], y + pts[i - 1][1], x + pts[i][0], y + pts[i][1]);
         }
@@ -415,24 +458,24 @@ module FaceData {
 
     function drawBatteryIcon(dc, x, y, batt, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawRectangle(x - 6, y - 5, 12, 10);
+        dc.setPenWidth(u(2));
+        dc.drawRectangle(x - u(6), y - u(5), u(12), u(10));
         dc.setPenWidth(1);
-        dc.fillRectangle(x + 6, y - 2, 2, 4);
-        var bw = (8 * batt / 100).toNumber();
-        if (bw > 0) { dc.fillRectangle(x - 4, y - 3, bw, 6); }
+        dc.fillRectangle(x + u(6), y - u(2), u(2), u(4));
+        var bw = (u(8) * batt / 100).toNumber();
+        if (bw > 0) { dc.fillRectangle(x - u(4), y - u(3), bw, u(6)); }
     }
 
     // progress bar (grey track + filled part)
     function drawBar(dc, x, y, w, pct, color) {
         dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x, y, w, 3);
+        dc.fillRectangle(x, y, w, u(3));
         if (pct == null || pct <= 0.0) { return; }
         if (pct > 1.0) { pct = 1.0; }
         var fw = (w * pct).toNumber();
         if (fw < 2) { fw = 2; }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(x, y, fw, 3);
+        dc.fillRectangle(x, y, fw, u(3));
     }
 
     // side arc that fills from bottom to top (Garmin angles: 0 = 3 o'clock, counter-clockwise)
@@ -468,7 +511,7 @@ class FaceHourFont {
     function initialize() { }
 
     function get(letra) {
-        if (letra == 1) { return Graphics.FONT_NUMBER_HOT; }
+        if (letra == 1) { return FaceFont.hot(); }
         if (letra != idx) {
             font = null;    // free the previous one
             if (letra == 0) { font = WatchUi.loadResource(Rez.Fonts.HoraLcd); }

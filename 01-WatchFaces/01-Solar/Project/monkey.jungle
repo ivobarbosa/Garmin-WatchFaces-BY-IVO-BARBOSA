@@ -1,1 +1,31 @@
 project.manifest = manifest.xml
+
+# fenix / Enduro (64-colour MIP): SolarFaceView.mc, whole watch face always on
+base.excludeAnnotations = mono;amoled;ownfont
+
+# AMOLED (Instinct 3 AMOLED, Forerunner 165, epix Gen 2 and Pro): SolarFaceView.mc + resting screen; fonts in resources-round-<size>;
+# the Forerunner 165 also brings its text fonts (FaceFont.mc, resources-texto165)
+instinct3amoled45mm.excludeAnnotations = mono;mip;ownfont
+instinct3amoled50mm.excludeAnnotations = mono;mip;ownfont
+fr165.excludeAnnotations = mono;mip;sysfont
+fr165.resourcePath = $(fr165.resourcePath);resources-texto165
+fr165m.excludeAnnotations = mono;mip;sysfont
+fr165m.resourcePath = $(fr165m.resourcePath);resources-texto165
+epix2.excludeAnnotations = mono;mip;ownfont
+epix2pro42mm.excludeAnnotations = mono;mip;ownfont
+epix2pro47mm.excludeAnnotations = mono;mip;ownfont
+epix2pro51mm.excludeAnnotations = mono;mip;ownfont
+
+# Instinct with the black and white screen (FaceMono.mc): SolarFaceMono.mc, phone settings without the colours (resources-mono)
+instinct2.excludeAnnotations = color;mip;amoled;ownfont
+instinct2.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176
+instinct2x.excludeAnnotations = color;mip;amoled;ownfont
+instinct2x.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176
+instinct2s.excludeAnnotations = color;mip;amoled;ownfont
+instinct2s.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-163x156
+instinct3solar45mm.excludeAnnotations = color;mip;amoled;ownfont
+instinct3solar45mm.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176
+instincte45mm.excludeAnnotations = color;mip;amoled;ownfont
+instincte45mm.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-176x176;resources-sem-solar
+instincte40mm.excludeAnnotations = color;mip;amoled;ownfont
+instincte40mm.resourcePath = resources/properties;resources/strings;resources-mono;resources-semioctagon-166x166;resources-sem-solar

@@ -1,0 +1,4 @@
+<properties>
+    <!-- the Instinct E has no solar charging: calories at the top by default -->
+    <property id="Topo" type="number">3</property>
+</properties>

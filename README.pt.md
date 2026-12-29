@@ -47,7 +47,7 @@ Capturas do simulador do Connect IQ com as opções por omissão (Consoada: uma 
 | | fēnix 9 Pro Solar 51 mm | `fenix9prosolar51mm` |
 | | Enduro 3 | `enduro3` |
 
-O **Farol**, o **Cumeada** e o **Serra** (a partir da 1.2.0), o **Meridiano** (a partir da 1.2.0), o **Aurora** e o **Brasa** (a partir da 1.2.2) funcionam também em:
+O **Farol**, o **Cumeada** e o **Serra** (a partir da 1.2.0), o **Meridiano** (a partir da 1.2.0), o **Aurora** e o **Brasa** (a partir da 1.2.2), o **Cume** e o **Horizonte** (a partir da 1.2.0), o **Basalto** (a partir da 1.1.0) e o **Solar** (a partir da 1.3.0) funcionam também em:
 
 | Relógios | Pasta em `Release\` |
 |---|---|
@@ -60,7 +60,7 @@ O **Farol**, o **Cumeada** e o **Serra** (a partir da 1.2.0), o **Meridiano** (a
 | Forerunner 165 / 165 Music (Farol a partir da 1.2.1) | `fr165`, `fr165m` |
 | fēnix 6 Pro / 6S Pro / 6X Pro, também Solar e Sapphire (Cumeada e Serra a partir da 1.2.1, Farol a partir da 1.2.2) | `fenix6pro`, `fenix6spro`, `fenix6xpro` |
 
-Os outros mostradores ainda não suportam os modelos Instinct, AMOLED nem fēnix 6. O fēnix 8 AMOLED e os outros Forerunner não são suportados.
+O Consoada não suporta os modelos Instinct, AMOLED nem fēnix 6. O fēnix 8 AMOLED e os outros Forerunner não são suportados.
 
 ## Organização
 ```

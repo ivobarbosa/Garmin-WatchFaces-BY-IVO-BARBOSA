@@ -5,7 +5,7 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Horizonte e um mostrador elegante e cheio de informacao, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Horizonte e um mostrador elegante e cheio de informacao, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
 
 - Disco azul-marinho dentro de um anel de minutos com marcas de destaque a cada 5 minutos
 - Hora grande e legivel, segundos quando levantas o pulso
@@ -16,6 +16,9 @@ Horizonte e um mostrador elegante e cheio de informacao, pensado para relogios r
 - Dois arcos em segmentos: Body Battery e bateria
 - Faixa colorida com o nivel de stress
 - Andares e minutos de intensidade ao lado da hora
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com um dado na janela redonda
+- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a hora e a data
+- Instinct 2 e fenix 6: calorias em vez do nascer/por do sol
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque, dados ao lado da hora, as tres posicoes por baixo da hora, os arcos e a faixa
 
 Nascer/por do sol usam as horas calculadas pelo relogio.
@@ -26,7 +29,7 @@ Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Horizonte is a stylish, data-rich watch face designed for round watches with a MIP screen (240 to 280 px).
+Horizonte is a stylish, data-rich watch face designed for round watches: fenix, tactix and Enduro with a MIP screen, epix, Instinct and Forerunner 165.
 
 - Navy disc inside a minute ring with accent ticks every 5 minutes
 - Large, readable time with seconds on wrist turn
@@ -37,6 +40,9 @@ Horizonte is a stylish, data-rich watch face designed for round watches with a M
 - Two segmented gauges: Body Battery and battery
 - Colour strip with the stress level
 - Floors and intensity minutes beside the time
+- Instinct 2, 3 Solar and E: the same design in black and white, with one field in the round window
+- epix, Instinct 3 AMOLED and Forerunner 165: resting screen with only the time and the date
+- Instinct 2 and fenix 6: calories instead of sunrise/sunset
 - Customisable on the watch and in the Connect IQ app: time font and colours, accent colour, the fields beside the time, the three slots under the time, the gauges and the strip
 
 Sunrise/sunset use the times calculated by the watch.
@@ -47,6 +53,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.0 - Easier to read: larger values, and nothing touches the arcs any more. Now also for Instinct 2, 2S, 2X, 3 and E, in black and white; for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen; and for fenix 6 Pro, 6S Pro and 6X Pro. The sunrise and sunset times are not available on the Instinct 2 and the fenix 6: calories instead.
 1.1.0 - The chart name follows the watch language, the date shows the month (THU 17 DEC) and the battery icon replaces the lightning bolt.
 1.0.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.0.4 - The Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
@@ -56,6 +63,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.0 - Mais fácil de ler: valores maiores e nada encostado aos arcos. Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro. No Instinct 2 e no fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra as calorias.
 1.1.0 - O nome do gráfico segue a língua do relógio, a data mostra o mês (QUI 17 DEZ) e a pilha substitui o raio.
 1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.

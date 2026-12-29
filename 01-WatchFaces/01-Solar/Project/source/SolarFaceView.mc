@@ -18,6 +18,7 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
+(:color)
 class SolarFaceView extends WatchUi.WatchFace {
 
     const C_TEXT = 0xFFFFFF;
@@ -43,6 +44,7 @@ class SolarFaceView extends WatchUi.WatchFace {
     var cx = 130;
     var cy = 130;
     var hourFont;
+    var awake = true;
     var ticks as Array<Array<Number>> = [] as Array<Array<Number>>;   // scale around the edge: [x1, y1, x2, y2, long]
 
     function initialize() {
@@ -69,6 +71,12 @@ class SolarFaceView extends WatchUi.WatchFace {
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
 
+    // pixel size of the original -> device pixels: unchanged on the MIP screens, scaled on the AMOLED ones (390 px and more)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
+
+    function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
+    function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
+
     function onUpdate(dc) {
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
@@ -79,6 +87,12 @@ class SolarFaceView extends WatchUi.WatchFace {
         var colH = FaceOptions.color(FaceConfig.CORHORAS);
         var colM = FaceOptions.color(FaceConfig.CORMINUTOS);
         var colA = FaceOptions.color(FaceConfig.CORDESTAQUE);
+
+        var clock = System.getClockTime();
+        // resting screen, only on the AMOLED watches
+        if (!awake) {
+            if (FaceRest.draw(dc, FaceOptions.get(FaceConfig.LETRAHORA), FaceHourFont.hourText(clock), clock.min, colH, colM, false)) { return; }
+        }
 
         // ---- Side arcs + legend (icon and value inside the lower end of each arc) ----
         var tl = FaceArc.draw(dc, cx, cy, cx - s(16), s(7), true, FaceConfig.ARCOESQ);
@@ -92,30 +106,37 @@ class SolarFaceView extends WatchUi.WatchFace {
         if (t != FaceOptions.DATA_NONE) {
             FaceData.drawIcon(dc, t, cx - s(20), s(32));
             dc.setColor(FaceData.DATA_COLORS[t], Graphics.COLOR_TRANSPARENT);
-            dc.drawText(cx - s(6), s(32), Graphics.FONT_XTINY, FaceData.value(t)[0], lm);
+            dc.drawText(cx - s(6), s(32), FaceFont.xt(), FaceData.value(t)[0], lm);
         }
 
         // ---- Date ----
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var dateStr = Lang.format("$1$ $2$ $3$", [info.day_of_week, info.day, info.month]).toUpper();
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, s(Y_DATE), Graphics.FONT_TINY, dateStr, mm);
+        dc.drawText(cx, s(Y_DATE), FaceFont.tinyFor(dateStr), dateStr, mm);
 
         // ---- Time ----
-        var clock = System.getClockTime();
         hourFont.drawTime(dc, cx, s(Y_TIME), FaceOptions.get(FaceConfig.LETRAHORA),
             FaceHourFont.hourText(clock), clock.min.format("%02d"), colH, colH, colM);
 
         // ---- Thin lines around the metric row ----
         dc.setColor(C_LINE, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(u(1));
         dc.drawLine(cx - s(80), s(Y_LINE1), cx + s(80), s(Y_LINE1));
         dc.drawLine(cx - s(60), s(Y_LINE2), cx + s(60), s(Y_LINE2));
-        dc.drawLine(cx - s(CELL / 2), s(Y_LINE1 + 6), cx - s(CELL / 2), s(Y_LABEL - 9));
-        dc.drawLine(cx + s(CELL / 2), s(Y_LINE1 + 6), cx + s(CELL / 2), s(Y_LABEL - 9));
+        // 260 px: a wide "BODY BAT" in an outer cell needs room, the middle cell and its lines move 3 px away from it
+        var mid = cx;
+        if (cx == 130) {
+            if (FaceOptions.get(FaceConfig.DIREITA) == 2) { mid -= 3; }
+            if (FaceOptions.get(FaceConfig.ESQUERDA) == 2) { mid += 3; }
+        }
+        dc.drawLine(mid - s(CELL / 2), s(Y_LINE1 + 6), mid - s(CELL / 2), s(Y_LABEL - 9));
+        dc.drawLine(mid + s(CELL / 2), s(Y_LINE1 + 6), mid + s(CELL / 2), s(Y_LABEL - 9));
+        dc.setPenWidth(1);
 
         // ---- Metric row: left, bottom (centre) and right fields; icon, value and label ----
         drawCell(dc, FaceOptions.get(FaceConfig.ESQUERDA), cx - s(CELL));
-        drawCell(dc, FaceOptions.get(FaceConfig.BAIXO), cx);
+        drawCell(dc, FaceOptions.get(FaceConfig.BAIXO), mid);
         drawCell(dc, FaceOptions.get(FaceConfig.DIREITA), cx + s(CELL));
 
         // ---- Steps of the last 7 days ----
@@ -126,22 +147,24 @@ class SolarFaceView extends WatchUi.WatchFace {
             var batt = System.getSystemStats().battery;
             var bc = batt <= 20 ? 0xFF0000 : (batt <= 50 ? 0xFFFF00 : 0x00FF00);
             var bt = batt.format("%d") + "%";
-            var bw = s(16) + dc.getTextWidthInPixels(bt, Graphics.FONT_XTINY);
+            var bw = s(16) + dc.getTextWidthInPixels(bt, FaceFont.xt());
             var bx = cx - bw / 2;
             FaceData.drawBatteryIcon(dc, bx + s(6), s(Y_BATT), batt, bc);
             dc.setColor(bc, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(bx + s(16), s(Y_BATT), Graphics.FONT_XTINY, bt, lm);
+            dc.drawText(bx + s(16), s(Y_BATT), FaceFont.xt(), bt, lm);
         }
     }
 
     // scale around the edge; the marks at the bottom are left out when the battery is written there
     function drawTicks(dc, batteryBelow) {
+        dc.setPenWidth(u(1));
         for (var i = 0; i < ticks.size(); i++) {
             if (batteryBelow && i >= 28 && i <= 32) { continue; }
             var k = ticks[i];
             dc.setColor(k[4] == 1 ? C_DIM : C_LINE, Graphics.COLOR_TRANSPARENT);
             dc.drawLine(k[0], k[1], k[2], k[3]);
         }
+        dc.setPenWidth(1);
     }
 
     // legend of a side arc: icon of its data and the value, in the colour of the arc
@@ -160,7 +183,7 @@ class SolarFaceView extends WatchUi.WatchFace {
         var txt = v[0];
         if ((t == 0 || t == 7 || t == 8) && v[1] != null) { txt = ((v[1] as Float) * 100).toNumber().format("%d") + "%"; }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(Y_LEG + 14), Graphics.FONT_XTINY, txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x, s(Y_LEG + 14), FaceFont.xt(), txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // one cell of the metric row: icon above, value, label (word or unit) below
@@ -171,13 +194,23 @@ class SolarFaceView extends WatchUi.WatchFace {
         dc.setColor(C_TEXT, Graphics.COLOR_TRANSPARENT);
         var v = FaceData.value(t)[0];
         // a value wider than the cell (e.g. 42.2km) goes in the smaller font
-        var f = dc.getTextWidthInPixels(v, Graphics.FONT_TINY) > s(CELL) - 3 ? Graphics.FONT_XTINY : Graphics.FONT_TINY;
+        var f = dc.getTextWidthInPixels(v, FaceFont.tiny()) > s(CELL) - u(3) ? FaceFont.xt() : FaceFont.tiny();
         dc.drawText(x, s(Y_VALUE), f, v, mm);
         dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
-        // "BODY BAT" is a little wider than the cell: outer cells move it outwards, away from the next label
         var lb = label(t);
-        if (x != cx && dc.getTextWidthInPixels(lb, Graphics.FONT_XTINY) > s(CELL) - 2) { x += x > cx ? 2 : -2; }
-        dc.drawText(x, s(Y_LABEL), Graphics.FONT_XTINY, lb, mm);
+        var w = dc.getTextWidthInPixels(lb, FaceFont.xt());
+        if ((x - cx).abs() > s(CELL) / 2 && w > s(CELL) - u(2) && t == 2) {
+            // "BODY BAT" is wider than the cell: narrower space and clear of both the side arc and the next label
+            var w1 = dc.getTextWidthInPixels("BODY", FaceFont.xt());
+            var w2 = dc.getTextWidthInPixels("BAT", FaceFont.xt());
+            w = w1 + u(3) + w2;
+            var x0 = x > cx ? cx + s(95) - w : cx - s(95);
+            var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+            dc.drawText(x0, s(Y_LABEL), FaceFont.xt(), "BODY", lm);
+            dc.drawText(x0 + w1 + u(3), s(Y_LABEL), FaceFont.xt(), "BAT", lm);
+            return;
+        }
+        dc.drawText(x, s(Y_LABEL), FaceFont.xt(), lb, mm);
     }
 
     // short label of each data type, in the watch language
@@ -201,7 +234,7 @@ class SolarFaceView extends WatchUi.WatchFace {
         var mx = (act != null && act.stepGoal != null && act.stepGoal > 0) ? act.stepGoal : 10000;
         for (var i = 0; i < 7; i++) { if (vals[i] > mx) { mx = vals[i]; } }
         var bw = s(5);
-        var gap = 2;
+        var gap = u(2);
         var x0 = cx - (7 * bw + 6 * gap) / 2;
         var yb = s(Y_WEEK);
         var hMax = s(20);
@@ -213,7 +246,7 @@ class SolarFaceView extends WatchUi.WatchFace {
         }
         var pt = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR;
         dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, s(Y_WEEK + 13), Graphics.FONT_XTINY, pt ? "PASSOS 7 DIAS" : "STEPS 7 DAYS",
+        dc.drawText(cx, s(Y_WEEK + 13), FaceFont.xt(), pt ? "PASSOS 7 DIAS" : "STEPS 7 DAYS",
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }

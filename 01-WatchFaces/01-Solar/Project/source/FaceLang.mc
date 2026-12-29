@@ -51,7 +51,8 @@ module FaceLang {
             "Dado em baixo" => "Bottom field",
             "Arco esquerdo" => "Left arc",
             "Objetivo de passos" => "Step goal",
-            "Arco direito" => "Right arc"
+            "Arco direito" => "Right arc",
+            "Janela redonda" => "Round window"
         };
     }
 }

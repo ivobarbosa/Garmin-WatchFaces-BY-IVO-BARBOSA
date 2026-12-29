@@ -35,6 +35,12 @@ class SerraView extends SerraBase {
     const ICON_COLORS = [0xFFFF00, 0xFF0000, 0xFFAA00, 0xFF5500, 0xFFAA00, 0xFFFF00, 0xFFFF00,
                          0xFFFF55, 0xFFAA00, 0xFFFF00, 0xFFFFFF, 0xFFFF00, 0x555555];
 
+    // MIP screens (fēnix / Enduro): medium size values, with the rows moved to make room for them;
+    // the AMOLED screens keep the font of the watch, which is already larger there
+    (:mip) const BIG = true;
+    (:amoled) const BIG = false;
+    (:mip) var text as FaceText = new FaceText();
+
     const BAND_TICKS = 11;     // ticks in each edge band
     const CHART_STATIC = [0.12, 0.28, 0.44, 0.6, 0.8, 1.0];   // decorative shape without history
 
@@ -86,6 +92,24 @@ class SerraView extends SerraBase {
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
 
+    // small value: y is the middle of the digits on MIP screens (BIG), the old position of the text on AMOLED
+    (:mip)
+    function small(dc, x as Numeric, y as Numeric, txt as String, just as Number, maxW as Number) as Void {
+        text.draw(dc, x, y, txt, just, maxW);
+    }
+
+    (:amoled)
+    function small(dc, x as Numeric, y as Numeric, txt as String, just as Number, maxW as Number) as Void {
+        dc.drawText(x, y, Graphics.FONT_XTINY, txt, just | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // width of a small value
+    (:mip)
+    function smallW(dc, txt as String) as Number { return text.width(dc, txt); }
+
+    (:amoled)
+    function smallW(dc, txt as String) as Number { return dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY); }
+
     // point at clock angle deg (0 = 12 o'clock, clockwise) and design radius r
     function polar(deg, r) as Array<Number> {
         var a = Math.toRadians(deg);
@@ -114,7 +138,6 @@ class SerraView extends SerraBase {
         var colA = FaceOptions.color(FaceConfig.CORDESTAQUE);
         var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         var rm = Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER;
-        var mm = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
@@ -135,7 +158,7 @@ class SerraView extends SerraBase {
         // ---- Weather ring + temperature ----
         drawGauge(dc, s(86), s(70), FaceOptions.arcData(FaceConfig.ANEL));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(s(59), s(70), Graphics.FONT_XTINY, wxTemp != null ? wxTemp + "°" : "--", rm);
+        small(dc, s(BIG ? 58 : 59), s(BIG ? 73 : 70), wxTemp != null ? wxTemp + "°" : "--", Graphics.TEXT_JUSTIFY_RIGHT, s(36));
 
         // ---- Upper right: two data fields, right aligned: value, small unit and icon ----
         drawField(dc, FaceOptions.get(FaceConfig.DIR1), s(54));
@@ -174,8 +197,8 @@ class SerraView extends SerraBase {
 
         // ---- Left of the time: AM/PM + alarm ----
         if (!settings.is24Hour) {
-            dc.setColor(COL_LGREY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(47), s(144), Graphics.FONT_XTINY, clock.hour < 12 ? "AM" : "PM", mm);
+            dc.setColor(BIG ? COL_WHITE : COL_LGREY, Graphics.COLOR_TRANSPARENT);
+            small(dc, s(BIG ? 44 : 47), s(BIG ? 140 : 144), clock.hour < 12 ? "AM" : "PM", Graphics.TEXT_JUSTIFY_CENTER, s(40));
         }
         drawAlarm(dc, s(27), s(155), settings.alarmCount > 0 ? colA : COL_DGREY);
 
@@ -183,19 +206,20 @@ class SerraView extends SerraBase {
         var nc = settings.notificationCount;
         drawBell(dc, s(230), s(152), nc > 0 ? COL_WHITE : COL_DGREY);
         dc.setColor(nc > 0 ? COL_WHITE : COL_DGREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(s(226), s(170), Graphics.FONT_XTINY, nc.format("%d"), mm);
+        small(dc, s(BIG ? 229 : 226), s(BIG ? 174 : 170), nc.format("%d"), Graphics.TEXT_JUSTIFY_CENTER, s(24));
 
         // ---- Three data columns (icon above the value) between thin lines ----
         dc.setColor(COL_DGREY, Graphics.COLOR_TRANSPARENT);
+        var half = BIG ? 33 : 27;      // half width of the middle column
         dc.fillRectangle(C - s(75), s(170), s(150), u(1));
-        dc.fillRectangle(C - s(27), s(175), u(1), s(30));
-        dc.fillRectangle(C + s(27), s(175), u(1), s(30));
-        dc.fillRectangle(C, s(210), u(1), s(13));      // sunrise/sunset | altitude
+        dc.fillRectangle(C - s(half), s(BIG ? 174 : 175), u(1), s(30));
+        dc.fillRectangle(C + s(half), s(BIG ? 174 : 175), u(1), s(30));
+        dc.fillRectangle(C, s(BIG ? 211 : 210), u(1), s(13));      // sunrise/sunset | altitude
         for (var p = 0; p < 3; p++) {
             t = FaceOptions.get(FaceConfig.COLUNA1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
-            var cx = C + s(50 * (p - 1));
-            drawIcon(dc, t, cx, s(182));
+            var cx = C + s((BIG ? 57 : 50) * (p - 1));
+            drawIcon(dc, t, cx, s(BIG ? 181 : 182));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
             var txt = valueText(t);
             var n = txt.length();
@@ -203,26 +227,26 @@ class SerraView extends SerraBase {
             if (C > 150 && n > 2 && dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY) > s(52) && txt.substring(n - 2, n).equals("km")) {
                 txt = txt.substring(0, n - 2);
             }
-            dc.drawText(cx, s(198), Graphics.FONT_XTINY, txt, mm);
+            small(dc, cx, s(BIG ? 199 : 198), txt, Graphics.TEXT_JUSTIFY_CENTER, s(p == 1 ? 62 : 46));
         }
 
         // ---- Next sunrise/sunset | altitude (without Complications, fēnix 6: intensity minutes instead of the sun) ----
         var hasSun = Toybox has :Complications;
         var leftTxt = hasSun ? sunTxt : valueText(8);
-        var xSun = C - s(7) - dc.getTextWidthInPixels(leftTxt, Graphics.FONT_XTINY) - u(11);     // more to the left with wide fonts
-        xSun = C > 150 && xSun < C - s(57) ? xSun : C - s(57);
+        var xSun = C - s(7) - smallW(dc, leftTxt) - u(BIG ? 12 : 11);     // more to the left with wide fonts
+        xSun = (BIG || C > 150) && xSun < C - s(57) ? xSun : C - s(57);
         if (hasSun) {
-            drawSunEvent(dc, xSun, s(219), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
+            drawSunEvent(dc, xSun, s(BIG ? 222 : 219), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
         } else {
-            xSun = C - s(7) - dc.getTextWidthInPixels(leftTxt, Graphics.FONT_XTINY) - u(14);        // next to the value
-            drawIcon(dc, 8, xSun, s(218));
+            xSun = C - s(7) - smallW(dc, leftTxt) - u(14);        // next to the value
+            drawIcon(dc, 8, xSun, s(BIG ? 217 : 218));
         }
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - s(7), s(216), Graphics.FONT_XTINY, leftTxt, rm);
+        small(dc, C - s(7), s(BIG ? 217 : 216), leftTxt, Graphics.TEXT_JUSTIFY_RIGHT, s(56));
         var altTxt = valueText(5);
-        dc.drawText(C + s(7), s(216), Graphics.FONT_XTINY, altTxt, lm);
-        var xAlt = C + s(7) + dc.getTextWidthInPixels(altTxt, Graphics.FONT_XTINY) + u(12);     // "2412m" needs more room
-        drawIcon(dc, 5, xAlt > C + s(57) ? xAlt : C + s(57), s(215));
+        small(dc, C + s(7), s(BIG ? 217 : 216), altTxt, Graphics.TEXT_JUSTIFY_LEFT, s(56));
+        var xAlt = C + s(7) + smallW(dc, altTxt) + u(12);     // "2412m" needs more room
+        drawIcon(dc, 5, xAlt > C + s(57) ? xAlt : C + s(57), s(BIG ? 217 : 215));
 
         // ---- Altitude "mountain" ----
         drawChart(dc);
@@ -236,9 +260,9 @@ class SerraView extends SerraBase {
         var x = s(193);
         if (t == 1 || t == 3) {
             var unit = t == 1 ? "bpm" : "kcal";
-            dc.setColor(COL_LGREY, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(BIG ? COL_WHITE : COL_LGREY, Graphics.COLOR_TRANSPARENT);
             dc.drawText(x, y + s(2), Graphics.FONT_XTINY, unit, rm);
-            x -= dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) + s(3);
+            x -= dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) + s(BIG ? 4 : 3);
         }
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, Graphics.FONT_TINY, valueText(t), rm);
@@ -455,7 +479,7 @@ class SerraView extends SerraBase {
         var wMax = s(38);
         var step = s(3);
         var bh = s(2);
-        var yb = s(242);
+        var yb = s(BIG ? 245 : 242);
         for (var i = 0; i < CHART_BARS; i++) {
             var hw = wMin + ((wMax - wMin) * (widths as Array<Float>)[i]).toNumber();
             var y = yb - (CHART_BARS - i) * step + 1;

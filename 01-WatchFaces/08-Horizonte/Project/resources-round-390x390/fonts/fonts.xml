@@ -1,0 +1,9 @@
+<fonts>
+    <font id="HoraLcd" filename="hora_lcd.fnt" antialias="true" />
+    <font id="FinaLcd" filename="fina_lcd.fnt" antialias="true" />
+    <font id="HoraCond" filename="hora_cond.fnt" antialias="true" />
+    <font id="FinaCond" filename="fina_cond.fnt" antialias="true" />
+    <font id="HoraItal" filename="hora_ital.fnt" antialias="true" />
+    <font id="FinaItal" filename="fina_ital.fnt" antialias="true" />
+    <font id="Dados" filename="dados.fnt" antialias="true" />
+</fonts>

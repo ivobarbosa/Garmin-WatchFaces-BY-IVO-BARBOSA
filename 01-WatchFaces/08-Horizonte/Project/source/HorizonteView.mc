@@ -22,6 +22,7 @@ import Toybox.UserProfile;
 import Toybox.Weather;
 import Toybox.WatchUi;
 
+(:color)
 class HorizonteView extends WatchUi.WatchFace {
 
     var C = 130;          // screen centre (device pixels)
@@ -53,6 +54,7 @@ class HorizonteView extends WatchUi.WatchFace {
     var HR_R = 22;
 
     var hourFont;
+    var text as FaceText;      // medium size values
     var awake = true;
 
     // values recalculated only every 10 minutes
@@ -78,6 +80,7 @@ class HorizonteView extends WatchUi.WatchFace {
     function initialize() {
         WatchFace.initialize();
         hourFont = new FaceHourFont();
+        text = new FaceText();
         loadSteps();
     }
 
@@ -89,7 +92,7 @@ class HorizonteView extends WatchUi.WatchFace {
         for (var i = 0; i < 60; i++) {
             var a = Math.toRadians(i * 6);
             var r1 = s(i % 5 == 0 ? 116 : 122);
-            var r2 = C - 1;
+            var r2 = C - u(1);
             ticks[i] = [Math.round(C + r1 * Math.sin(a)).toNumber(), Math.round(C - r1 * Math.cos(a)).toNumber(),
                         Math.round(C + r2 * Math.sin(a)).toNumber(), Math.round(C - r2 * Math.cos(a)).toNumber()];
         }
@@ -100,19 +103,26 @@ class HorizonteView extends WatchUi.WatchFace {
             nums[n] = [Math.round(C + r * Math.sin(a)).toNumber(), Math.round(C - r * Math.cos(a)).toNumber()];
         }
         // heart rate ring
-        HX = C + s(46); HY = s(70); HR_R = s(22);
+        HX = C + s(50); HY = s(68); HR_R = s(24);
         hrGaps = new Array<Array<Number>>[20];
         for (var g = 0; g < 20; g++) {
             var a = Math.toRadians(g * 18);
-            var r1 = HR_R - s(4);
-            var r2 = HR_R + s(4);
+            var r1 = HR_R - s(3);
+            var r2 = HR_R + s(3);
             hrGaps[g] = [Math.round(HX + r1 * Math.sin(a)).toNumber(), Math.round(HY - r1 * Math.cos(a)).toNumber(),
-                         Math.round(HX + r2 * Math.sin(a)).toNumber(), Math.round(HY - r2 * Math.cos(a)).toNumber()];
+                         Math.round(HX + r2 * Math.sin(a)).toNumber(), Math.round(HY - r2 * Math.cos(a)).toNumber(), COL_BG];
+            // the ring goes a little beyond the navy disc: black gaps there
+            var dx = hrGaps[g][2] - C;
+            var dy = hrGaps[g][3] - C;
+            if (dx * dx + dy * dy > s(99) * s(99)) { hrGaps[g][4] = Graphics.COLOR_BLACK; }
         }
     }
 
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
+
+    // pixel size of the original -> device pixels: unchanged on the MIP screens, scaled on the AMOLED ones (390 px and more)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
 
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; saveSteps(); WatchUi.requestUpdate(); }
@@ -139,12 +149,15 @@ class HorizonteView extends WatchUi.WatchFace {
         var colH = FaceOptions.color(FaceConfig.CORHORAS);
         var colM = FaceOptions.color(FaceConfig.CORMINUTOS);
         var colA = FaceOptions.color(FaceConfig.CORDESTAQUE);
-        var mm = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
 
         // ---- Background: black, navy disc, minute ring and numbers ----
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
+        // resting screen, only on the AMOLED watches
+        if (!awake) {
+            if (FaceRest.draw(dc, FaceOptions.get(FaceConfig.LETRAHORA), FaceHourFont.hourText(clock), clock.min, colH, colM, false)) { return; }
+        }
+
         dc.setColor(COL_BG, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(C, C, s(99));
         drawRing(dc, colA);
@@ -155,23 +168,23 @@ class HorizonteView extends WatchUi.WatchFace {
         drawStrip(dc);
         if (awake) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(C, s(217), Graphics.FONT_XTINY, clock.sec.format("%02d"), mm);
+            text.draw(dc, C, s(218), clock.sec.format("%02d"), Graphics.TEXT_JUSTIFY_CENTER, s(40));
         }
 
         // ---- Top: battery ----
         var batt = System.getSystemStats().battery;
         var bt = batt.format("%d") + "%";
-        var bw = dc.getTextWidthInPixels(bt, Graphics.FONT_XTINY);
-        var bx = C - (bw + 17) / 2;
-        FaceData.drawBatteryIcon(dc, bx + 6, s(26), batt, batt <= 20 ? 0xFF0000 : (batt <= 50 ? 0xFFFF00 : 0x00FF00));
+        var bw = text.width(dc, bt);
+        var bx = C - (bw + u(17)) / 2;
+        FaceData.drawBatteryIcon(dc, bx + u(6), s(26), batt, batt <= 20 ? 0xFF0000 : (batt <= 50 ? 0xFFFF00 : 0x00FF00));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(bx + 17, s(26), Graphics.FONT_XTINY, bt, lm);
+        text.draw(dc, bx + u(17), s(27), bt, Graphics.TEXT_JUSTIFY_LEFT, s(60));
 
         // ---- Steps + goal bar ----
         var st = FaceData.value(0);
-        FaceData.drawIcon(dc, 0, C - s(36), s(46));
+        FaceData.drawIcon(dc, 0, C - s(40), s(48));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - s(26), s(46), Graphics.FONT_XTINY, st[0], lm);
+        text.draw(dc, C - s(30), s(47), st[0], Graphics.TEXT_JUSTIFY_LEFT, s(51));
         FaceData.drawBar(dc, C - s(44), s(58), s(60), st[1], COL_ORANGE);
 
         // ---- Date: WEEKDAY DD MMM (day in the accent colour), in the watch language ----
@@ -183,24 +196,28 @@ class HorizonteView extends WatchUi.WatchFace {
         // ---- Time + side fields ----
         hourFont.drawTime(dc, C, s(122), FaceOptions.get(FaceConfig.LETRAHORA),
                           FaceHourFont.hourText(clock), clock.min.format("%02d"), colH, colA, colM);
-        drawSide(dc, s(38), FaceOptions.get(FaceConfig.LADOESQ));
-        drawSide(dc, C * 2 - s(38), FaceOptions.get(FaceConfig.LADODIR));
+        // room of the side values: up to the time, wider in some fonts
+        var sideW = 2 * (C - dc.getTextWidthInPixels("00:00", hourFont.get(FaceOptions.get(FaceConfig.LETRAHORA))) / 2 - s(38) - u(3));
+        if (sideW > s(43)) { sideW = s(43); }
+        drawSide(dc, s(38), FaceOptions.get(FaceConfig.LADOESQ), sideW);
+        drawSide(dc, C * 2 - s(38), FaceOptions.get(FaceConfig.LADODIR), sideW);
 
         // ---- Under the time: 3 slots ----
         var t = FaceOptions.get(FaceConfig.SOBESQ);
-        if (t == FaceOptions.DATA_NONE) { drawSun(dc, C - s(48)); } else { drawField(dc, C - s(48), t); }
+        if (t == FaceOptions.DATA_NONE && !(Toybox has :Complications)) { t = 3; }     // the fēnix 6 does not give the sun: calories
+        if (t == FaceOptions.DATA_NONE) { drawSun(dc, C - s(45)); } else { drawField(dc, C - s(45), t); }
         if (centre != FaceOptions.DATA_NONE) {
             if (centre < histLabels.size() && centre != 3) { drawHistogram(dc, centre); } else { drawField(dc, C, centre); }
         }
         t = FaceOptions.get(FaceConfig.SOBDIR);
-        if (t == FaceOptions.DATA_NONE) { drawWeather(dc, C + s(48)); } else { drawField(dc, C + s(48), t); }
+        if (t == FaceOptions.DATA_NONE) { drawWeather(dc, C + s(45)); } else { drawField(dc, C + s(45), t); }
     }
 
     // ---------- Drawing ----------
 
     function drawRing(dc, colA) {
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(1);
+        dc.setPenWidth(u(1));
         for (var i = 0; i < 60; i++) {
             if (i % 5 == 0) { continue; }
             var k = ticks[i];
@@ -216,7 +233,7 @@ class HorizonteView extends WatchUi.WatchFace {
         dc.setColor(COL_GREY, Graphics.COLOR_TRANSPARENT);
         var mm = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         for (var n = 0; n < 5; n++) {
-            dc.drawText(nums[n][0], nums[n][1], Graphics.FONT_XTINY, ((n + 1) * 10).format("%d"), mm);
+            dc.drawText(nums[n][0], nums[n][1], FaceFont.xt(), ((n + 1) * 10).format("%d"), mm);
         }
     }
 
@@ -259,15 +276,15 @@ class HorizonteView extends WatchUi.WatchFace {
         var h = s(4);
         for (var i = 0; i < 4; i++) {
             dc.setColor(STRIP[i], Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(x0 + i * zw, y, zw - 1, h);
+            dc.fillRectangle(x0 + i * zw, y, zw - u(1), h);
         }
         var pct = FaceData.fraction(t);
         if (pct == null) { return; }
         if (pct < 0.0) { pct = 0.0; }
         if (pct > 1.0) { pct = 1.0; }
-        var mx = x0 + (pct * (4 * zw - 1)).toNumber();
+        var mx = x0 + (pct * (4 * zw - u(1))).toNumber();
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon([[mx - s(4), y - s(7)], [mx + s(4), y - s(7)], [mx, y - 1]]);
+        dc.fillPolygon([[mx - s(4), y - s(7)], [mx + s(4), y - s(7)], [mx, y - u(1)]]);
     }
 
     function drawDate(dc, colA) {
@@ -275,16 +292,18 @@ class HorizonteView extends WatchUi.WatchFace {
         var dow = info.day_of_week.toString().toUpper() + " ";
         var day = info.day.format("%02d");
         var mon = " " + info.month.toString().toUpper();
-        var f = Graphics.FONT_TINY;
+        var known = FaceText.known(dow + mon);     // months in an alphabet that our font does not have: the watch font
+        var f = known ? text.font as Graphics.FontType : FaceFont.xtFor(dow + mon);
+        var y = s(82) - u(known ? 3 : 2);
         var w = dc.getTextWidthInPixels(dow + day + mon, f);
-        // keep clear of the heart-rate ring (its left edge is at about C + 21)
-        if (w > s(92)) {
-            f = Graphics.FONT_XTINY;
+        // between the number 50 of the minute ring and the heart-rate ring
+        if (known && w > s(103)) {
+            f = FaceFont.xt();
+            y += u(1);
             w = dc.getTextWidthInPixels(dow + day + mon, f);
         }
         var x = C - s(30) - w / 2;
-        if (x + w > C + s(16)) { x = C + s(16) - w; }
-        var y = s(80);
+        if (x + w > C + s(20)) { x = C + s(20) - w; }
         var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, f, dow, lm);
@@ -317,34 +336,31 @@ class HorizonteView extends WatchUi.WatchFace {
                 dc.drawArc(HX, HY, HR_R, Graphics.ARC_CLOCKWISE, 90, FaceData.norm(90 - (360 * pct).toNumber()));
             }
         }
-        dc.setPenWidth(2);
-        dc.setColor(COL_BG, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(u(2));
         for (var g = 0; g < 20; g++) {
             var k = hrGaps[g];
+            dc.setColor(k[4], Graphics.COLOR_TRANSPARENT);
             dc.drawLine(k[0], k[1], k[2], k[3]);
         }
         dc.setPenWidth(1);
-        FaceData.drawIcon(dc, 1, HX, HY - s(8));
+        FaceData.drawIcon(dc, 1, HX, HY - s(9));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(HX, HY + s(8), Graphics.FONT_XTINY, FaceData.fmt(hr),
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        text.draw(dc, HX, HY + s(7), FaceData.fmt(hr), Graphics.TEXT_JUSTIFY_CENTER, s(34));
     }
 
     // side field: icon above the value
-    function drawSide(dc, x, t) {
+    function drawSide(dc, x, t, maxW) {
         if (t == FaceOptions.DATA_NONE) { return; }
         FaceData.drawIcon(dc, t, x, s(110));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(134), Graphics.FONT_XTINY, FaceData.value(t)[0],
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        text.draw(dc, x, s(136), FaceData.value(t)[0], Graphics.TEXT_JUSTIFY_CENTER, maxW);
     }
 
     // under-time slot with a data field: icon above the value
     function drawField(dc, x, t) {
-        FaceData.drawIcon(dc, t, x, s(160));
+        FaceData.drawIcon(dc, t, x, s(158));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(180), Graphics.FONT_XTINY, FaceData.value(t)[0],
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        text.draw(dc, x, s(176), FaceData.value(t)[0], Graphics.TEXT_JUSTIFY_CENTER, s(47));
     }
 
     // next sun event: sunrise (orange, arrow up) or sunset (red-orange, arrow down)
@@ -357,38 +373,38 @@ class HorizonteView extends WatchUi.WatchFace {
         else if (sr2Sec != null) { txt = sr2Txt; }
         var y = s(162);
         dc.setColor(up ? COL_ORANGE : 0xFF5500, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
-        dc.drawArc(x, y, 3, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.setPenWidth(u(6));
+        dc.drawArc(x, y, u(3), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
         dc.setPenWidth(1);
-        dc.fillRectangle(x - 9, y + 1, 19, 1);
+        dc.fillRectangle(x - u(9), y + u(1), u(19), u(1));
         if (up) {
-            dc.fillPolygon([[x, y - 13], [x - 3, y - 10], [x + 3, y - 10]]);
+            dc.fillPolygon([[x, y - u(13)], [x - u(3), y - u(10)], [x + u(3), y - u(10)]]);
         } else {
-            dc.fillPolygon([[x, y - 9], [x - 3, y - 12], [x + 3, y - 12]]);
+            dc.fillPolygon([[x, y - u(9)], [x - u(3), y - u(12)], [x + u(3), y - u(12)]]);
         }
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(180), Graphics.FONT_XTINY, txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        text.draw(dc, x, s(176), txt, Graphics.TEXT_JUSTIFY_CENTER, s(47));
     }
 
     function drawWeather(dc, x) {
-        var y = s(160);
+        var y = s(158);
         var c = wCond;
         if (c == null) {
             drawCloud(dc, x, y, COL_DARK);
         } else if (c == 0 || c == 23 || c == 40) {                         // clear
             FaceData.drawIcon(dc, 11, x, y);
         } else if (c == 1 || c == 22 || c == 52) {                         // partly cloudy
-            FaceData.drawIcon(dc, 11, x + 4, y - 4);
-            drawCloud(dc, x - 2, y + 2, COL_WHITE);
+            FaceData.drawIcon(dc, 11, x + u(4), y - u(3));
+            drawCloud(dc, x - u(2), y + u(1), COL_WHITE);
         } else if (isSnow(c)) {
-            drawCloud(dc, x, y - 2, COL_GREY);
+            drawCloud(dc, x, y - u(2), COL_GREY);
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x - 5, y + 7, 1); dc.fillCircle(x, y + 9, 1); dc.fillCircle(x + 5, y + 7, 1);
+            dc.fillCircle(x - u(5), y + u(7), u(1)); dc.fillCircle(x, y + u(9), u(1)); dc.fillCircle(x + u(5), y + u(7), u(1));
         } else if (isRain(c)) {
-            drawCloud(dc, x, y - 2, COL_GREY);
+            drawCloud(dc, x, y - u(2), COL_GREY);
             dc.setColor(0x00AAFF, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(2);
-            for (var i = -1; i <= 1; i++) { dc.drawLine(x + i * 5 + 1, y + 5, x + i * 5 - 1, y + 9); }
+            dc.setPenWidth(u(2));
+            for (var i = -1; i <= 1; i++) { dc.drawLine(x + i * u(5) + u(1), y + u(5), x + i * u(5) - u(1), y + u(9)); }
             dc.setPenWidth(1);
         } else {                                                            // cloudy, fog, other
             drawCloud(dc, x, y, COL_GREY);
@@ -400,15 +416,15 @@ class HorizonteView extends WatchUi.WatchFace {
             txt = tv.toNumber().format("%d") + "°";
         }
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(180), Graphics.FONT_XTINY, txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        text.draw(dc, x, s(176), txt, Graphics.TEXT_JUSTIFY_CENTER, s(47));
     }
 
     function drawCloud(dc, x, y, color) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x - 4, y + 1, 4);
-        dc.fillCircle(x + 1, y - 2, 5);
-        dc.fillCircle(x + 5, y + 1, 4);
-        dc.fillRectangle(x - 8, y + 1, 17, 4);
+        dc.fillCircle(x - u(4), y + u(1), u(4));
+        dc.fillCircle(x + u(1), y - u(2), u(5));
+        dc.fillCircle(x + u(5), y + u(1), u(4));
+        dc.fillRectangle(x - u(8), y + u(1), u(17), u(4));
     }
 
     function isSnow(c) {
@@ -425,14 +441,14 @@ class HorizonteView extends WatchUi.WatchFace {
         var vals = (t == 0) ? stepBuckets : hist;
         var col = (t == 0) ? COL_ORANGE : FaceData.DATA_COLORS[t];
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C, s(154), Graphics.FONT_XTINY, histLabels[t], Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        var bw = s(4);
-        var x0 = C - (12 * bw - 1) / 2;
+        text.draw(dc, C, s(157), histLabels[t], Graphics.TEXT_JUSTIFY_CENTER, s(60));
+        var bw = s(3);
+        var x0 = C - (12 * bw - u(1)) / 2;
         var yb = s(189);
         var hMax = s(22);
         if (vals == null) {
             dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(x0, yb - 1, 12 * bw - 1, 1);
+            dc.fillRectangle(x0, yb - u(1), 12 * bw - u(1), u(1));
             return;
         }
         var v = vals as Array;
@@ -449,16 +465,16 @@ class HorizonteView extends WatchUi.WatchFace {
         if (t == 1 || t == 5) { lo -= (t == 1) ? 10 : 20; }
         if (hi - lo < 10) { hi = lo + 10; }
         for (var i = 0; i < 12; i++) {
-            var h = 1;
+            var h = u(1);
             if (v[i] != null) {
-                h = 2 + ((hMax - 2) * ((v[i] as Number) - lo) / (hi - lo)).toNumber();
+                h = u(2) + ((hMax - u(2)) * ((v[i] as Number) - lo) / (hi - lo)).toNumber();
                 if (h > hMax) { h = hMax; }
-                if (h < 2) { h = 2; }
+                if (h < u(2)) { h = u(2); }
                 dc.setColor(col, Graphics.COLOR_TRANSPARENT);
             } else {
                 dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
             }
-            dc.fillRectangle(x0 + i * bw, yb - h, bw - 1, h);
+            dc.fillRectangle(x0 + i * bw, yb - h, bw - u(1), h);
         }
     }
 

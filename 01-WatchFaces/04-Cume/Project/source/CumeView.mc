@@ -16,6 +16,7 @@ import Toybox.Time.Gregorian;
 import Toybox.Weather;
 import Toybox.WatchUi;
 
+(:color)
 class CumeView extends WatchUi.WatchFace {
 
     var C = 130;          // screen centre (device pixels)
@@ -26,7 +27,7 @@ class CumeView extends WatchUi.WatchFace {
     const COL_GREY   = 0xAAAAAA;
     const COL_CHART_FILL = 0x005555;
 
-    // left column (260 px design): icon at x=38, value at x=48
+    // left column (260 px design): icon at x=36, value at x=49
     const ROWS = [80, 106, 132, 158];
     // elevation profile (device pixels, set in onLayout)
     var CH_X0 = 50;
@@ -35,10 +36,12 @@ class CumeView extends WatchUi.WatchFace {
     var CH_H = 20;
 
     var hourFont;
+    var text as FaceText;      // medium size values
     var awake = true;
 
     // values recalculated only every 10 minutes
     var lastSlow = -100;
+    var hasSun as Boolean = Toybox has :Complications;     // sunrise and sunset, not on the fēnix 6
     var sunriseTxt = "--:--";
     var sunsetTxt = "--:--";
     var elevPts as Array<Array<Number>>? = null;     // Array of [x, y] for the chart
@@ -54,6 +57,7 @@ class CumeView extends WatchUi.WatchFace {
     function initialize() {
         WatchFace.initialize();
         hourFont = new FaceHourFont();
+        text = new FaceText();
     }
 
     function onLayout(dc) {
@@ -65,6 +69,9 @@ class CumeView extends WatchUi.WatchFace {
 
     // design value (260 px screen) -> device pixels
     function s(v) { return FaceScale.s(v); }
+
+    // pixel size of the original -> device pixels: unchanged on the MIP screens, scaled on the AMOLED ones (390 px and more)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
 
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
@@ -84,12 +91,15 @@ class CumeView extends WatchUi.WatchFace {
         var colH = FaceOptions.color(FaceConfig.CORHORAS);
         var colM = FaceOptions.color(FaceConfig.CORMINUTOS);
         var colA = FaceOptions.color(FaceConfig.CORDESTAQUE);
-        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
-        var rm = Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER;
         var mm = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
+        // resting screen, only on the AMOLED watches
+        if (!awake) {
+            if (FaceRest.draw(dc, FaceOptions.get(FaceConfig.LETRAHORA), FaceHourFont.hourText(clock), clock.min, colH, colM, true)) { return; }
+        }
+
         drawBackground(dc);
 
         // ---- Arcs (fill from bottom to top) ----
@@ -98,14 +108,18 @@ class CumeView extends WatchUi.WatchFace {
 
         // ---- Sunrise / sunset ----
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - s(44), s(38), Graphics.FONT_XTINY, sunriseTxt, lm);
-        dc.setColor(COL_GREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C + s(24), s(38), Graphics.FONT_XTINY, sunsetTxt, lm);
+        if (hasSun) {
+            text.draw(dc, C - s(47), s(44), sunriseTxt, Graphics.TEXT_JUSTIFY_LEFT, s(50));
+            text.draw(dc, C + s(25), s(44), sunsetTxt, Graphics.TEXT_JUSTIFY_LEFT, s(50));
+        } else {        // the fēnix 6 does not give the sun: distance and intensity minutes
+            text.draw(dc, C - s(53), s(44), FaceData.value(9)[0], Graphics.TEXT_JUSTIFY_LEFT, s(50));
+            text.draw(dc, C + s(27), s(44), FaceData.value(8)[0], Graphics.TEXT_JUSTIFY_LEFT, s(50));
+        }
 
         // ---- Date ----
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         dc.setColor(COL_ORANGE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C, s(60), Graphics.FONT_TINY, days[info.day_of_week - 1] + " " + info.day.format("%d") + " " + months[info.month - 1], mm);
+        dc.drawText(C, s(61), FaceFont.tiny(), days[info.day_of_week - 1] + " " + info.day.format("%d") + " " + months[info.month - 1], mm);
 
         // ---- Time: hours above minutes, centred at C-6, with an accent line between them ----
         var f = hourFont.get(FaceOptions.get(FaceConfig.LETRAHORA));
@@ -114,30 +128,37 @@ class CumeView extends WatchUi.WatchFace {
         dc.setColor(colM, Graphics.COLOR_TRANSPARENT);
         dc.drawText(C - s(6), C + s(30), f, clock.min.format("%02d"), mm);
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(C - s(34), C - 1, s(61), 4);
+        dc.fillRectangle(C - s(34), C - u(1), s(61), u(4));
         if (awake) {
-            dc.drawText(C + s(62), C - s(22), Graphics.FONT_XTINY, clock.sec.format("%02d"), mm);
+            text.draw(dc, C + s(60), C - s(24), clock.sec.format("%02d"), Graphics.TEXT_JUSTIFY_CENTER, s(40));
         }
 
         // ---- Heart rate (circle, fixed) ----
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C + s(64), C + s(16), Graphics.FONT_TINY, FaceData.value(1)[0], mm);
+        var hrTxt = FaceData.value(1)[0] as String;
+        if (hrTxt.length() < 3) {
+            dc.drawText(C + s(60), C + s(16), FaceFont.tiny(), hrTxt, mm);
+        } else {      // 3 digits: a little smaller, clear of the circle
+            text.draw(dc, C + s(60), C + s(17), hrTxt, Graphics.TEXT_JUSTIFY_CENTER, s(40));
+        }
 
-        // ---- Left column (4 data fields) ----
+        // ---- Left column (4 data fields); the room ends at the hours, wider in some time fonts ----
+        var colW = C - s(6) - dc.getTextWidthInPixels("00", f) / 2 - s(49) - u(3);
         for (var p = 0; p < 4; p++) {
             var t = FaceOptions.get(FaceConfig.DADO1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
-            FaceData.drawIcon(dc, t, s(38), s(ROWS[p] + 2));
+            FaceData.drawIcon(dc, t, s(36), s(ROWS[p] + 2));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(48), s(ROWS[p]), Graphics.FONT_XTINY, FaceData.value(t)[0], lm);
+            text.draw(dc, s(49), s(ROWS[p] + 2), FaceData.value(t)[0], Graphics.TEXT_JUSTIFY_LEFT, colW);
         }
 
         // ---- Solar + notifications (fixed) ----
+        // the AMOLED watches have no solar charging: outside temperature beside the sun instead
         var solar = (stats has :solarIntensity) ? stats.solarIntensity : null;
         dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C + s(53), C + s(44), Graphics.FONT_XTINY, (solar != null && solar >= 0) ? solar.format("%d") + "%" : "--", lm);
+        text.draw(dc, C + s(54), C + s(44), FaceScale.k > 1.2 ? FaceData.temperature() : (solar != null && solar >= 0) ? solar.format("%d") + "%" : "--", Graphics.TEXT_JUSTIFY_LEFT, s(46));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C + s(104), C + s(45), Graphics.FONT_XTINY, settings.notificationCount.format("%d"), lm);
+        text.draw(dc, C + s(99), C + s(23), settings.notificationCount.format("%d"), Graphics.TEXT_JUSTIFY_CENTER, s(24));
 
         // ---- Elevation profile ----
         drawElevation(dc);
@@ -145,15 +166,15 @@ class CumeView extends WatchUi.WatchFace {
         // ---- Bottom: left (icon + value) and right (value + icon) ----
         var t = FaceOptions.get(FaceConfig.BAIXOESQ);
         if (t != FaceOptions.DATA_NONE) {
-            FaceData.drawIcon(dc, t, C - s(66), s(222));
+            FaceData.drawIcon(dc, t, C - s(66), s(217));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(C - s(56), s(222), Graphics.FONT_XTINY, valueText(t), lm);
+            text.draw(dc, C - s(66) + u(12), s(217), valueText(t), Graphics.TEXT_JUSTIFY_LEFT, s(58));
         }
         t = FaceOptions.get(FaceConfig.BAIXODIR);
         if (t != FaceOptions.DATA_NONE) {
-            FaceData.drawIcon(dc, t, C + s(46), s(222));
+            FaceData.drawIcon(dc, t, C + s(66), s(217));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(C + s(36), s(222), Graphics.FONT_XTINY, valueText(t), rm);
+            text.draw(dc, C + s(66) - u(11), s(217), valueText(t), Graphics.TEXT_JUSTIFY_RIGHT, s(58));
         }
     }
 
@@ -178,38 +199,45 @@ class CumeView extends WatchUi.WatchFace {
             var major = (i % 5 == 0);
             var r1 = s(major ? 112 : 117);
             dc.setColor(major ? 0xAAAAAA : 0x555555, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(major ? 2 : 1);
+            dc.setPenWidth(u(major ? 2 : 1));
             dc.drawLine(C + r1 * Math.cos(a), C + r1 * Math.sin(a), C + rOut * Math.cos(a), C + rOut * Math.sin(a));
         }
         dc.setPenWidth(1);
-        drawSunrise(dc, C - s(54), s(40), COL_ORANGE, true);
-        drawSunrise(dc, C + s(14), s(40), COL_GREY, false);
+        if (hasSun) {
+            drawSunrise(dc, C - s(59), s(49), COL_ORANGE, true);
+            drawSunrise(dc, C + s(13), s(49), COL_GREY, false);
+        } else {
+            FaceData.drawIcon(dc, 9, C - s(62), s(43));
+            FaceData.drawIcon(dc, 8, C + s(16), s(42));
+        }
         // heart rate circle
-        var hx = C + s(64);
+        var hx = C + s(60);
         var hy = C + s(10);
         dc.setColor(0xFF5500, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawCircle(hx, hy, s(20));
+        dc.setPenWidth(u(2));
+        dc.drawCircle(hx, hy, s(22));
         dc.setPenWidth(1);
         FaceData.drawIcon(dc, 1, hx, hy - s(9));
         FaceData.drawIcon(dc, 11, C + s(44), C + s(44));
-        FaceData.drawIcon(dc, 10, C + s(96), C + s(44));
+        FaceData.drawIcon(dc, 10, C + s(99), C + s(3));     // bell above the number, both clear of the right arc
         // elevation chart axis
         dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(u(1));
         dc.drawLine(CH_X0, CH_YB, CH_X1, CH_YB);
+        dc.setPenWidth(1);
     }
 
     // half sun on the horizon with an arrow up (sunrise) or down (sunset)
     function drawSunrise(dc, x, y, color, up) {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(6);
-        dc.drawArc(x, y, 3, Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
+        dc.setPenWidth(u(6));
+        dc.drawArc(x, y, u(3), Graphics.ARC_COUNTER_CLOCKWISE, 0, 180);
         dc.setPenWidth(1);
-        dc.fillRectangle(x - 9, y + 1, 19, 1);
+        dc.fillRectangle(x - u(9), y + u(1), u(19), u(1));
         if (up) {
-            dc.fillPolygon([[x, y - 13], [x - 3, y - 10], [x + 3, y - 10]]);
+            dc.fillPolygon([[x, y - u(13)], [x - u(3), y - u(10)], [x + u(3), y - u(10)]]);
         } else {
-            dc.fillPolygon([[x, y - 9], [x - 3, y - 12], [x + 3, y - 12]]);
+            dc.fillPolygon([[x, y - u(9)], [x - u(3), y - u(12)], [x + u(3), y - u(12)]]);
         }
     }
 
@@ -223,13 +251,13 @@ class CumeView extends WatchUi.WatchFace {
         dc.setColor(COL_CHART_FILL, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon(poly);
         dc.setColor(COL_TEAL, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth(u(2));
         for (var i = 1; i < n; i++) {
             dc.drawLine(ep[i - 1][0], ep[i - 1][1], ep[i][0], ep[i][1]);
         }
         dc.setPenWidth(1);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(ep[n - 1][0], ep[n - 1][1], 3);
+        dc.fillCircle(ep[n - 1][0], ep[n - 1][1], u(3));
     }
 
     // ---------- Slow data ----------
@@ -287,11 +315,11 @@ class CumeView extends WatchUi.WatchFace {
         if (range < 20.0) { mn -= (20.0 - range) / 2; range = 20.0; }
 
         var w = CH_X1 - CH_X0;
-        var h = CH_H - 3;
+        var h = CH_H - u(3);
         elevPts = new Array<Array<Number>>[buckets];
         for (var b = 0; b < buckets; b++) {
             var x = CH_X0 + (w * b) / (buckets - 1);
-            var y = CH_YB - 2 - (h * (pts[b] - mn) / range).toNumber();
+            var y = CH_YB - u(2) - (h * (pts[b] - mn) / range).toNumber();
             elevPts[b] = [x, y];
         }
     }

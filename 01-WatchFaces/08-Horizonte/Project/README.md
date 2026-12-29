@@ -1,7 +1,7 @@
 # Horizonte – stylish watch face for fēnix, tactix and Enduro MIP watches
 
 Scales to the round MIP screens of 240, 260 and 280 px: fēnix 7S/7/7X (and Pro), fēnix 8 Solar, fēnix 9 Pro Solar,
-tactix 7/8 and Enduro 2/3 – full list in the [main README](../../../README.md#supported-watches).
+tactix 7/8 and Enduro 2/3; also fēnix 6/6S/6X Pro, Instinct 2, 3 and E (black and white), Instinct 3 AMOLED, epix (Gen 2, Pro) and Forerunner 165 – full list in the [main README](../../../README.md#supported-watches).
 
 **Author:** Ivo Barbosa  
 **Support (buy me a coffee):** https://ko-fi.com/ivobarbosa

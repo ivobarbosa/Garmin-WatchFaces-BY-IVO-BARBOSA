@@ -49,6 +49,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.2 - fenix, tactix and Enduro: easier to read, with larger values and nothing touching the arcs.
 1.2.1 - Now also for fenix 6 Pro, 6S Pro and 6X Pro, including the Solar models. The sunrise and sunset times are not available on the fenix 6: intensity minutes instead.
 1.2.0 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white, and for Instinct 3 AMOLED, epix Gen 2, epix Pro, Forerunner 165 and 165 Music, with a resting screen.
 1.1.0 - Calmer layout: only 24, 06 and 18 on the scale, heart rate and calories added, lines between the columns, sunset and altitude apart, temperature on the left of the ring.
@@ -60,6 +61,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.2 - fenix, tactix e Enduro: mais fácil de ler, com valores maiores e nada encostado aos arcos.
 1.2.1 - Passa a funcionar também no fenix 6 Pro, 6S Pro e 6X Pro, incluindo os modelos Solar. No fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra os minutos de intensidade.
 1.2.0 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco, e no Instinct 3 AMOLED, epix Gen 2, epix Pro, Forerunner 165 e 165 Music, com ecrã em repouso.
 1.1.0 - Layout mais calmo: só 24, 06 e 18 na escala, frequência cardíaca e calorias, linhas entre as colunas, pôr do sol e altitude separados, temperatura à esquerda do anel.

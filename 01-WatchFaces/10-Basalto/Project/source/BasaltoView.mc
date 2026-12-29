@@ -17,6 +17,7 @@ import Toybox.Time.Gregorian;
 import Toybox.Weather;
 import Toybox.WatchUi;
 
+(:color)
 class BasaltoView extends WatchUi.WatchFace {
 
     var C as Number = 130;          // screen centre (device pixels)
@@ -49,6 +50,7 @@ class BasaltoView extends WatchUi.WatchFace {
         : ["STEPS", "BPM", "BODY", "KCAL", "STRESS", "ALT.", "BATT.", "FLRS", "MIN", "DIST.", "NOTIF.", "SOLAR", ""];
 
     var hourFont as BasaltoHourFont;
+    var dataFont as WatchUi.FontResource;    // medium size (dados_fonts.py), for values too wide for FONT_TINY
     var awake as Boolean = true;
 
     // values recalculated only every 5 minutes
@@ -63,6 +65,7 @@ class BasaltoView extends WatchUi.WatchFace {
     function initialize() {
         WatchFace.initialize();
         hourFont = new BasaltoHourFont();
+        dataFont = WatchUi.loadResource(Rez.Fonts.Dados) as WatchUi.FontResource;
         hr = new Array<Number>[BARS];
         for (var i = 0; i < BARS; i++) { hr[i] = 0; }
     }
@@ -74,6 +77,9 @@ class BasaltoView extends WatchUi.WatchFace {
 
     // design value (260 px screen) -> device pixels
     function s(v as Numeric) as Number { return FaceScale.s(v); }
+
+    // pixel size of the original -> device pixels: unchanged on the MIP screens, scaled on the AMOLED ones (390 px and more)
+    function u(v as Numeric) as Numeric { return FaceScale.px(v); }
 
     function onExitSleep() { awake = true; WatchUi.requestUpdate(); }
     function onEnterSleep() { awake = false; WatchUi.requestUpdate(); }
@@ -94,6 +100,11 @@ class BasaltoView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
+        // resting screen, only on the AMOLED watches
+        if (!awake) {
+            if (FaceRest.draw(dc, BasaltoOptions.font(), FaceHourFont.hourText(clock), clock.min, FaceOptions.color(FaceConfig.CORHORAS), FaceOptions.color(FaceConfig.CORMINUTOS), true)) { return; }
+        }
+
         drawHexagon(dc, colA);
 
         // ---- Time ----
@@ -104,29 +115,37 @@ class BasaltoView extends WatchUi.WatchFace {
         dc.drawText(C, s(158), font, clock.min.format("%02d"), CENTRE);
         if (awake) {
             dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(182), s(130), Graphics.FONT_XTINY, clock.sec.format("%02d"), CENTRE);
+            dc.drawText(s(182), s(130), FaceFont.xt(), clock.sec.format("%02d"), CENTRE);
         }
         var notif = settings.notificationCount;
         if (notif != null && notif > 0) {
             dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(s(78), s(130), Graphics.FONT_XTINY, notif > 9 ? "9+" : notif.format("%d"), CENTRE);
+            dc.drawText(s(78), s(130), FaceFont.xt(), notif > 9 ? "9+" : notif.format("%d"), CENTRE);
         }
 
         // ---- Top: weather and date ----
         drawWeather(dc, settings);
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C, s(51), Graphics.FONT_TINY, days[(info.day_of_week as Number) - 1] + " " + (info.day as Number).format("%d"), CENTRE);
+        dc.drawText(C, s(51), FaceFont.tiny(), days[(info.day_of_week as Number) - 1] + " " + (info.day as Number).format("%d"), CENTRE);
 
         // ---- Side sectors: centre of the icon, of the value, start angle of the arc and its direction ----
         drawField(dc, FaceConfig.DADOCIMAESQ, 52, 68, 46, 91, 124, 1);
         drawField(dc, FaceConfig.DADOCIMADIR, 208, 68, 214, 91, 56, -1);
-        drawField(dc, FaceConfig.DADOBAIXOESQ, 50, 166, 55, 189, 184, 1);
-        drawField(dc, FaceConfig.DADOBAIXODIR, 210, 166, 205, 189, 356, -1);
+        drawField(dc, FaceConfig.DADOBAIXOESQ, 50, 166, 55, 187, 184, 1);
+        drawField(dc, FaceConfig.DADOBAIXODIR, 210, 166, 205, 187, 356, -1);
 
         // ---- Bottom: heart rate chart and next sunrise/sunset ----
         drawChart(dc);
-        drawSun(dc, settings.is24Hour);
+        if (Toybox has :Complications) {
+            drawSun(dc, settings.is24Hour);
+        } else {        // the fēnix 6 does not give the sun: calories
+            var kcal = FaceData.value(3)[0] as String;
+            var kx = C - (s(20) + dc.getTextWidthInPixels(kcal, FaceFont.xt())) / 2 + s(8);
+            drawIcon(dc, 3, kx, s(237), dataColors[3]);
+            dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(kx + s(12), s(238), FaceFont.xt(), kcal, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
     }
 
     // ---------- Drawing ----------
@@ -144,10 +163,10 @@ class BasaltoView extends WatchUi.WatchFace {
             var y = Math.round(C + r * sn).toNumber();
             if (i > 0) {
                 dc.setColor(COL_DARK, Graphics.COLOR_TRANSPARENT);
-                dc.setPenWidth(2);
+                dc.setPenWidth(u(2));
                 dc.drawLine(x, y, Math.round(C + edge * cs).toNumber(), Math.round(C + edge * sn).toNumber());
                 dc.setColor(colA, Graphics.COLOR_TRANSPARENT);
-                dc.setPenWidth(3);
+                dc.setPenWidth(u(3));
                 dc.drawLine(px, py, x, y);
             }
             px = x;
@@ -164,10 +183,8 @@ class BasaltoView extends WatchUi.WatchFace {
         var txt = v[0] as String;
         var col = dataColors[t];
         drawIcon(dc, t, s(ix), s(iy), col);
-        var font = dc.getTextWidthInPixels(txt, Graphics.FONT_TINY) <= s(56) ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
-        dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(s(vx), s(vy), font, txt, CENTRE);
-        drawLabel(dc, t, s(vx), s(vy) + s(16), iy < 100);
+        drawValue(dc, txt, s(vx), s(vy) + u(2), iy < 100);
+        drawLabel(dc, t, s(vx), s(iy < 100 ? vy + 16 : vy + 18), iy < 100);
 
         var way = dir > 0 ? Graphics.ARC_COUNTER_CLOCKWISE : Graphics.ARC_CLOCKWISE;
         dc.setPenWidth(s(5));
@@ -184,28 +201,50 @@ class BasaltoView extends WatchUi.WatchFace {
         dc.setPenWidth(1);
     }
 
+    // value of a side sector, in the largest font that fits between the edge arc and the lines of the sector
+    // (y = middle of the digits; worked out on the left side, a right sector is its mirror image)
+    function drawValue(dc, txt as String, x as Number, y as Number, top as Boolean) as Void {
+        var right = x > C;
+        var xm = right ? 2 * C - x : x;
+        var h = s(8);
+        var dy = top ? C - y + h : y + h - C;                    // the edge of the digits farthest from the centre
+        var r = s(124) - s(5) / 2 - u(3);
+        var lo = C - Math.sqrt(r * r - dy * dy);
+        var hi = top ? C - s(HEX_R) + (C - y - h) * 0.5774 - u(6)
+                     : C - s(HEX_R) / 2 - (y + h - C - s(HEX_R) * 0.866) * 0.5774 - u(4);
+        var font = FaceFont.tiny() as Graphics.FontType;
+        var up = u(2);                                              // the text sits this much below y
+        var w = dc.getTextWidthInPixels(txt, font);
+        if (w > hi - lo) { font = dataFont; up = u(3); w = dc.getTextWidthInPixels(txt, font); }
+        if (w > hi - lo) { font = FaceFont.xt(); up = u(2); w = dc.getTextWidthInPixels(txt, font); }
+        if (xm + w / 2 > hi) { xm = (hi - w / 2).toNumber(); }
+        if (xm - w / 2 < lo) { xm = Math.ceil(lo + w / 2.0).toNumber(); }
+        dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(right ? 2 * C - xm : xm, y - up, font, txt, CENTRE);
+    }
+
     // small grey label under the value, kept between the edge arc and the lines of the sector (the room is
     // worked out on the left side; a right sector is its mirror image)
     function drawLabel(dc, t as Number, x as Number, y as Number, top as Boolean) as Void {
         var right = x > C;
         var xm = right ? 2 * C - x : x;
-        var yb = y + dc.getFontHeight(Graphics.FONT_XTINY) / 4;     // lower edge of the capitals
+        var yb = y + dc.getFontHeight(FaceFont.xt()) / 4;     // lower edge of the capitals
         var dy = (yb - C).abs();
-        var r = s(124) - s(5) / 2 - 2;
-        var lo = C - Math.sqrt(r * r - dy * dy) + 1;
-        var hi = top ? C - s(HEX_R) + (C - yb) * 0.5774 - 3                       // edge of the hexagon
-                     : C - s(HEX_R) / 2 - (yb - C - s(HEX_R) * 0.866) * 0.5774 - 4; // line from the lower corner
+        var r = s(124) - s(5) / 2 - u(2);
+        var lo = C - Math.sqrt(r * r - dy * dy) + u(1);
+        var hi = top ? C - s(HEX_R) + (C - yb) * 0.5774 - u(3)                       // edge of the hexagon
+                     : C - s(HEX_R) / 2 - (yb - C - s(HEX_R) * 0.866) * 0.5774 - u(4); // line from the lower corner
         var txt = labels[t];
-        var w = dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+        var w = dc.getTextWidthInPixels(txt, FaceFont.xt());
         if (w > hi - lo) {
             txt = shortLabels[t];
-            w = dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+            w = dc.getTextWidthInPixels(txt, FaceFont.xt());
         }
         if (w > hi - lo) { return; }       // no room even for the short form (the icon still says what it is)
         if (xm - w / 2 < lo) { xm = (lo + w / 2).toNumber(); }
         if (xm + w / 2 > hi) { xm = (hi - w / 2).toNumber(); }
         dc.setColor(COL_LIGHT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(right ? 2 * C - xm : xm, y, Graphics.FONT_XTINY, txt, CENTRE);
+        dc.drawText(right ? 2 * C - xm : xm, y, FaceFont.xt(), txt, CENTRE);
     }
 
     // level 0..1 of the arc: the goal or percentage of the data; heart rate = 40 to 190 bpm;
@@ -241,14 +280,14 @@ class BasaltoView extends WatchUi.WatchFace {
         var yb = s(224);
         var hMax = s(26);
         for (var i = 0; i < BARS; i++) {
-            var h = 2;
+            var h = u(2);
             var col = COL_DARK;
             if (hr[i] > 0) {
-                h = 3 + (hMax - 3) * (hr[i] - lo) / (hi - lo);
+                h = u(3) + (hMax - u(3)) * (hr[i] - lo) / (hi - lo);
                 col = hr[i] >= 120 ? COL_PINK : (hr[i] >= 90 ? COL_VIOLET : COL_BLUE);
             }
             dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(x0 + i * step, yb - h, step - 1, h);
+            dc.fillRectangle(x0 + i * step, yb - h, step - u(1), h);
         }
     }
 
@@ -268,16 +307,16 @@ class BasaltoView extends WatchUi.WatchFace {
             if (!is24) { h = h % 12; if (h == 0) { h = 12; } }
             txt = h.format(is24 ? "%02d" : "%d") + ":" + (i.min as Number).format("%02d");
         }
-        var w = dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
+        var w = dc.getTextWidthInPixels(txt, FaceFont.xt());
         var x = C - (s(22) + w) / 2 + s(9);
         var y = s(238);
         // half sun on the horizon, arrow up = sunrise, down = sunset
         dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
         shape(dc, x, y, [[-7, 4], [-5, 0], [-2, -2], [2, -2], [5, 0], [7, 4]]);
-        dc.fillRectangle(x - s(9), y + s(5), s(18), 2);
+        dc.fillRectangle(x - s(9), y + s(5), s(18), u(2));
         shape(dc, x, y, rise ? [[-3, -5], [0, -9], [3, -5]] : [[-3, -9], [3, -9], [0, -5]]);
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x + s(13), y, Graphics.FONT_XTINY, txt, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x + s(13), y, FaceFont.xt(), txt, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // filled polygon around (x, y), points designed for 260 px
@@ -289,7 +328,7 @@ class BasaltoView extends WatchUi.WatchFace {
 
     // open line around (x, y)
     function line(dc, x as Number, y as Number, pts as Array<Array<Number>>) as Void {
-        dc.setPenWidth(2);
+        dc.setPenWidth(u(2));
         for (var i = 1; i < pts.size(); i++) {
             dc.drawLine(x + s(pts[i - 1][0]), y + s(pts[i - 1][1]), x + s(pts[i][0]), y + s(pts[i][1]));
         }
@@ -301,7 +340,7 @@ class BasaltoView extends WatchUi.WatchFace {
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
         if (t == 0) {          // steps: shoe
             shape(dc, x, y, [[-8, -6], [-3, -6], [0, -1], [8, 1], [8, 4], [-8, 4]]);
-            dc.fillRectangle(x - s(8), y + s(6), s(16) + 1, 2);
+            dc.fillRectangle(x - s(8), y + s(6), s(16) + u(1), u(2));
         } else if (t == 1) {   // heart rate: pulse
             line(dc, x, y, [[-9, 0], [-4, 0], [-1, -7], [2, 7], [4, 0], [9, 0]]);
         } else if (t == 2) {   // Body Battery: person
@@ -311,13 +350,13 @@ class BasaltoView extends WatchUi.WatchFace {
             shape(dc, x, y, [[1, -9], [6, 0], [5, 6], [2, 8], [-2, 8], [-5, 6], [-6, 1], [-3, -3], [-1, 0]]);
         } else if (t == 4) {   // stress: zigzag between two lines
             line(dc, x, y, [[-9, 4], [-5, -4], [-1, 4], [3, -4], [7, 4]]);
-            dc.fillRectangle(x - s(9), y + s(7), s(17), 2);
+            dc.fillRectangle(x - s(9), y + s(7), s(17), u(2));
         } else if (t == 5) {   // altitude: two peaks
             shape(dc, x, y, [[-9, 6], [-2, -7], [5, 6]]);
             shape(dc, x, y, [[3, 0], [5, -2], [10, 6], [7, 6]]);
         } else if (t == 6) {   // battery: upright cell with its level
             var b = System.getSystemStats().battery;
-            dc.setPenWidth(2);
+            dc.setPenWidth(u(2));
             dc.drawRectangle(x - s(5), y - s(6), s(10), s(14));
             dc.setPenWidth(1);
             dc.fillRectangle(x - s(2), y - s(9), s(4), s(2));
@@ -338,7 +377,7 @@ class BasaltoView extends WatchUi.WatchFace {
             shape(dc, x, y, [[4, 0], [2, 4], [-2, 4], [-4, 0], [-2, -4], [2, -4]]);
             for (var i = 0; i < 6; i++) {
                 var a = i * Math.PI / 3;
-                dc.setPenWidth(2);
+                dc.setPenWidth(u(2));
                 dc.drawLine(x + s(6 * Math.cos(a)), y + s(6 * Math.sin(a)), x + s(9 * Math.cos(a)), y + s(9 * Math.sin(a)));
             }
             dc.setPenWidth(1);
@@ -358,10 +397,10 @@ class BasaltoView extends WatchUi.WatchFace {
                 txt = Math.round(tc).toNumber().format("%d") + "°";
             }
         }
-        var w = dc.getTextWidthInPixels(txt, Graphics.FONT_TINY);
+        var w = dc.getTextWidthInPixels(txt, FaceFont.tiny());
         var x0 = C - (s(26) + w) / 2;
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x0 + s(26), s(26), Graphics.FONT_TINY, txt, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x0 + s(26), s(26), FaceFont.tiny(), txt, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
         drawSky(dc, weatherKind(cond), x0 + s(10), s(25));
     }
 
@@ -392,7 +431,7 @@ class BasaltoView extends WatchUi.WatchFace {
             for (var i = -1; i <= 1; i++) { line(dc, x + s(6 * i), cy, [[1, 8], [-1, 13]]); }
         } else if (kind == 4) {
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            for (var i = -1; i <= 1; i++) { dc.fillRectangle(x + s(6 * i) - 1, cy + s(i == 0 ? 11 : 8), 3, 3); }
+            for (var i = -1; i <= 1; i++) { dc.fillRectangle(x + s(6 * i) - u(1), cy + s(i == 0 ? 11 : 8), u(3), u(3)); }
         } else if (kind == 5) {
             dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
             shape(dc, x, cy, [[1, 5], [-4, 11], [0, 11], [-2, 15], [4, 9], [1, 9]]);
