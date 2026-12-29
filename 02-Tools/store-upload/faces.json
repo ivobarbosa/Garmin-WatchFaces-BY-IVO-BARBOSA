@@ -11,6 +11,10 @@
     "Horizonte": { "category": "Stylish", "storeAppId": "d74bf015-4fcb-4913-ba0e-274bdf454403" },
     "Serra":     { "category": "Utility", "storeAppId": "aec5a8a6-de3a-4e37-b9c5-8ef7e1a4f164" },
     "Basalto":   { "category": "Utility", "storeAppId": "f4049b74-0a32-47a5-962e-3c2a09a0470c" },
-    "Consoada":  { "category": "Utility", "storeAppId": "14b442ae-dae1-4307-9a04-ef9042f26e37" }
+    "Consoada":  { "category": "Utility", "storeAppId": "14b442ae-dae1-4307-9a04-ef9042f26e37" },
+    "Prova":     { "category": "Running", "storeAppId": "600cfb3d-0136-4382-81e7-e60ad840f1e9" },
+    "Subida":    { "category": "Running", "storeAppId": "6357503a-474b-48ec-ade7-a286ae68b604" },
+    "Abastece":  { "category": "Running", "storeAppId": "e70b41d0-fcf0-4fc9-afb6-d3a91e8a153a" },
+    "Dupla":     { "category": "Running", "storeAppId": "0de5b115-886d-46f0-b1ce-3ba324a0f4a7" }
   }
 }

@@ -234,6 +234,8 @@ async function uploadNew(page, f, args) {
   await page.fill('#app-desc-en', f.en);
   await page.fill('#app-whats-new-en', f.whatsNewEn);
   // store settings
+  const cats = await page.locator('#app-cat option').allTextContents();
+  if (!cats.map(c => c.trim()).includes(f.category)) throw new Error(`${f.name}: a categoria "${f.category}" não existe; opções: ${cats.map(c => c.trim()).filter(Boolean).join(' | ')}`);
   await page.selectOption('#app-cat', { label: f.category });
   for (const id of ['privacy-no', 'antplusprofiles-no', 'regionallimits-no', 'iconsForDevice-no',
                     'review-notification-yes', 'migration-yes', 'merchantPaymentModel-no']) await page.check('#' + id);
