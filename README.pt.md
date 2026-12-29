@@ -58,8 +58,9 @@ O **Farol**, o **Cumeada** e o **Serra** (a partir da 1.2.0) funcionam também e
 | epix (Gen 2) | `epix2` |
 | epix Pro (Gen 2) 42 / 47 / 51 mm | `epix2pro42mm`, `epix2pro47mm`, `epix2pro51mm` |
 | Forerunner 165 / 165 Music (Farol a partir da 1.2.1) | `fr165`, `fr165m` |
+| fēnix 6 Pro / 6S Pro / 6X Pro, também Solar e Sapphire (Cumeada e Serra a partir da 1.2.1, Farol a partir da 1.2.2) | `fenix6pro`, `fenix6spro`, `fenix6xpro` |
 
-Os outros mostradores ainda não suportam os modelos Instinct nem AMOLED. O fēnix 8 AMOLED e os outros Forerunner não são suportados.
+Os outros mostradores ainda não suportam os modelos Instinct, AMOLED nem fēnix 6. O fēnix 8 AMOLED e os outros Forerunner não são suportados.
 
 ## Organização
 ```

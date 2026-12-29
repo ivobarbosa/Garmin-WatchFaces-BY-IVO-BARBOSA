@@ -1,6 +1,6 @@
 # Serra – utility watch face for fēnix, tactix and Enduro MIP watches
 
-Scales to the round MIP screens of 240, 260 and 280 px: fēnix 7S/7/7X (and Pro), fēnix 8 Solar, fēnix 9 Pro Solar,
+Scales to the round MIP screens of 240, 260 and 280 px: fēnix 6S/6/6X Pro (and Solar), fēnix 7S/7/7X (and Pro), fēnix 8 Solar, fēnix 9 Pro Solar,
 tactix 7/8 and Enduro 2/3. Also Instinct 2, 3 Solar and E (black and white) and Instinct 3 AMOLED, epix Gen 2, epix Pro and Forerunner 165 – full list in the [main README](../../../README.md#supported-watches).
 
 **Author:** Ivo Barbosa  
@@ -15,7 +15,7 @@ tactix 7/8 and Enduro 2/3. Also Instinct 2, 3 Solar and E (black and white) and 
 - Large time (white hours, orange minutes, red colon); a red vertical seconds bar when you raise your wrist;
   AM/PM and alarm on the left, notifications on the right
 - Three columns: floors climbed, distance today, battery
-- Next sunrise or sunset (needs a recent location: GPS or the phone weather) | altitude
+- Next sunrise or sunset (needs a recent location: GPS or the phone weather; fēnix 6: intensity minutes instead) | altitude
 - Bottom: a stepped "mountain" of the last 4 hours of altitude – the width of each level is the share of time spent at
   or above that altitude (orange = current level). Without altitude history a dimmer decorative shape is shown.
 

@@ -56,7 +56,7 @@ module FarolOptions {
         if (v == null || !(v instanceof Lang.Number) || v < 0 || v > ROW_NONE) {
             v = ROW_DEFAULTS[i] as Number;
         }
-        // without Complications (Instinct 2) the watch gives no sunrise or sunset: calories instead
+        // without Complications (Instinct 2, fēnix 6) the watch gives no sunrise or sunset: calories instead
         if (v == ROW_SUN && !hasSun()) { return ROW_CALORIES; }
         return v as Number;
     }

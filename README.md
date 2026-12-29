@@ -58,8 +58,9 @@ Connect IQ simulator screenshots with the default settings (Consoada: one per st
 | epix (Gen 2) | `epix2` |
 | epix Pro (Gen 2) 42 / 47 / 51 mm | `epix2pro42mm`, `epix2pro47mm`, `epix2pro51mm` |
 | Forerunner 165 / 165 Music (Farol from 1.2.1) | `fr165`, `fr165m` |
+| fēnix 6 Pro / 6S Pro / 6X Pro, also Solar and Sapphire (Cumeada and Serra from 1.2.1, Farol from 1.2.2) | `fenix6pro`, `fenix6spro`, `fenix6xpro` |
 
-The other faces do not support Instinct or AMOLED models yet. fēnix 8 AMOLED and the other Forerunner models are not supported.
+The other faces do not support Instinct, AMOLED or fēnix 6 models yet. fēnix 8 AMOLED and the other Forerunner models are not supported.
 
 ## Layout
 ```

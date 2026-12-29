@@ -206,11 +206,19 @@ class SerraView extends SerraBase {
             dc.drawText(cx, s(198), Graphics.FONT_XTINY, txt, mm);
         }
 
-        // ---- Next sunrise/sunset | altitude ----
-        var xSun = C - s(7) - dc.getTextWidthInPixels(sunTxt, Graphics.FONT_XTINY) - u(11);     // more to the left with wide fonts
-        drawSunEvent(dc, C > 150 && xSun < C - s(57) ? xSun : C - s(57), s(219), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
+        // ---- Next sunrise/sunset | altitude (without Complications, fēnix 6: intensity minutes instead of the sun) ----
+        var hasSun = Toybox has :Complications;
+        var leftTxt = hasSun ? sunTxt : valueText(8);
+        var xSun = C - s(7) - dc.getTextWidthInPixels(leftTxt, Graphics.FONT_XTINY) - u(11);     // more to the left with wide fonts
+        xSun = C > 150 && xSun < C - s(57) ? xSun : C - s(57);
+        if (hasSun) {
+            drawSunEvent(dc, xSun, s(219), sunUp ? COL_ORANGE : COL_DORANGE, sunUp);
+        } else {
+            xSun = C - s(7) - dc.getTextWidthInPixels(leftTxt, Graphics.FONT_XTINY) - u(14);        // next to the value
+            drawIcon(dc, 8, xSun, s(218));
+        }
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(C - s(7), s(216), Graphics.FONT_XTINY, sunTxt, rm);
+        dc.drawText(C - s(7), s(216), Graphics.FONT_XTINY, leftTxt, rm);
         var altTxt = valueText(5);
         dc.drawText(C + s(7), s(216), Graphics.FONT_XTINY, altTxt, lm);
         var xAlt = C + s(7) + dc.getTextWidthInPixels(altTxt, Graphics.FONT_XTINY) + u(12);     // "2412m" needs more room

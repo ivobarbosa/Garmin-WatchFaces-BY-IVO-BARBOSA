@@ -37,6 +37,7 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.2.1 - Now also for fenix 6 Pro, 6S Pro and 6X Pro, including the Solar models.
 1.2.0 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white, and for Instinct 3 AMOLED, epix Gen 2, epix Pro, Forerunner 165 and 165 Music, with a resting screen.
 1.1.0 - Clearer layout: units (bpm, kcal), four aligned data fields with bars, more space between values and icons, and a new bottom row with notifications, battery and % of the step goal.
 1.0.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
@@ -46,6 +47,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.1 - Passa a funcionar também no fenix 6 Pro, 6S Pro e 6X Pro, incluindo os modelos Solar.
 1.2.0 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco, e no Instinct 3 AMOLED, epix Gen 2, epix Pro, Forerunner 165 e 165 Music, com ecrã em repouso.
 1.1.0 - Layout mais claro: unidades (bpm, kcal), quatro dados alinhados com barras, mais espaço entre valores e ícones, e um rodapé novo com notificações, bateria e % do objetivo de passos.
 1.0.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.

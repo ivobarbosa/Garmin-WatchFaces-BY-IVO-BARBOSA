@@ -13,7 +13,7 @@ module FaceSun {
     function times() as Array {
         var sr = null as Time.Moment?;
         var ss = null as Time.Moment?;
-        if (Toybox has :Complications) {        // API 4.2+: the Instinct 2 does not have it
+        if (Toybox has :Complications) {        // API 4.2+: the Instinct 2 and the fēnix 6 do not have it
             sr = watchTime(Complications.COMPLICATION_TYPE_SUNRISE);
             ss = watchTime(Complications.COMPLICATION_TYPE_SUNSET);
         }
