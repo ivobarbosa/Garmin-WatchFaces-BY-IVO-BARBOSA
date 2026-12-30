@@ -99,7 +99,9 @@ class FaceMonoView extends WatchUi.WatchFace {
         var n = txt.length();
         while (n > 1 && "km%°".find(txt.substring(n - 1, n) as String) != null) { n -= 1; }
         txt = txt.substring(0, n) as String;
-        if (dc.getTextWidthInPixels(txt, X) <= w || txt.find(".") != null) { return txt; }
+        if (dc.getTextWidthInPixels(txt, X) <= w) { return txt; }
+        var dot = txt.find(".");
+        if (dot != null) { return txt.substring(0, dot) as String; }
         var v = txt.toNumber();
         if (v == null || v < 1000) { return txt; }
         return v > 9999 ? (v / 1000).format("%d") + "k" : (v / 1000.0).format("%.1f") + "k";

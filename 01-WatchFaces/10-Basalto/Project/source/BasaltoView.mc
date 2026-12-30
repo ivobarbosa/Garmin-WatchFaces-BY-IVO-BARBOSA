@@ -213,6 +213,9 @@ class BasaltoView extends WatchUi.WatchFace {
         var hi = top ? C - s(HEX_R) + (C - y - h) * 0.5774 - u(6)
                      : C - s(HEX_R) / 2 - (y + h - C - s(HEX_R) * 0.866) * 0.5774 - u(4);
         var font = FaceFont.tiny() as Graphics.FontType;
+        // from 100 km (or miles) up, without decimals: otherwise it would run over the lines of the sector
+        var dot = txt.find(".");
+        if (dot != null && dot >= 3) { txt = (txt.substring(0, dot) as String) + txt.substring(dot + 2, txt.length()); }
         var up = u(2);                                              // the text sits this much below y
         var w = dc.getTextWidthInPixels(txt, font);
         if (w > hi - lo) { font = dataFont; up = u(3); w = dc.getTextWidthInPixels(txt, font); }

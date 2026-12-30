@@ -3,9 +3,9 @@ import Toybox.Application;
 import Toybox.Lang;
 
 module FaceInfo {
-    const VERSION = "1.3.0";
+    const VERSION = "1.3.1";
     const AUTHOR = "Ivo Barbosa";
-    const ABOUT = "1.3.0 · Ivo Barbosa";
+    const ABOUT = "1.3.1 · Ivo Barbosa";
 
     // called in onStart: after an update the phone settings show the new version, not the stored old one
     function store() as Void {

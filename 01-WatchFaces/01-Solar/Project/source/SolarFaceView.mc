@@ -40,6 +40,9 @@ class SolarFaceView extends WatchUi.WatchFace {
 
     const LABELS_PT = ["PASSOS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALT.", "BATERIA", "ANDARES", "MIN INT", "DIST.", "NOTIF.", "SOLAR", ""];
     const LABELS_EN = ["STEPS", "BPM", "BODY BAT", "KCAL", "STRESS", "ALT.", "BATTERY", "FLOORS", "INT MIN", "DIST.", "NOTIF.", "SOLAR", ""];
+    // short forms, only where two labels side by side would touch
+    const SHORT_PT = ["PASSOS", "BPM", "BODY", "KCAL", "STRESS", "ALT.", "BAT.", "AND.", "MIN", "DIST.", "NOTIF.", "SOLAR", ""];
+    const SHORT_EN = ["STEPS", "BPM", "BODY", "KCAL", "STRESS", "ALT.", "BATT.", "FLRS", "MIN", "DIST.", "NOTIF.", "SOLAR", ""];
 
     var cx = 130;
     var cy = 130;
@@ -97,8 +100,11 @@ class SolarFaceView extends WatchUi.WatchFace {
         // ---- Side arcs + legend (icon and value inside the lower end of each arc) ----
         var tl = FaceArc.draw(dc, cx, cy, cx - s(16), s(7), true, FaceConfig.ARCOESQ);
         var tr = FaceArc.draw(dc, cx, cy, cx - s(16), s(7), false, FaceConfig.ARCODIR);
-        drawLegend(dc, tl, cx - s(47));
-        drawLegend(dc, tr, cx + s(47));
+        // a legend of four digits (1280%) next to the bars of the week: thinner bars and the legends a little further out
+        var wide = dc.getTextWidthInPixels(legendText(tl), FaceFont.xt()) > s(36) || dc.getTextWidthInPixels(legendText(tr), FaceFont.xt()) > s(36);
+        var lx = s(47) + (wide ? u(1) : 0);
+        drawLegend(dc, tl, cx - lx);
+        drawLegend(dc, tr, cx + lx);
         drawTicks(dc, tl != 6 && tr != 6);
 
         // ---- Top ----
@@ -124,23 +130,20 @@ class SolarFaceView extends WatchUi.WatchFace {
         dc.setPenWidth(u(1));
         dc.drawLine(cx - s(80), s(Y_LINE1), cx + s(80), s(Y_LINE1));
         dc.drawLine(cx - s(60), s(Y_LINE2), cx + s(60), s(Y_LINE2));
-        // 260 px: a wide "BODY BAT" in an outer cell needs room, the middle cell and its lines move 3 px away from it
-        var mid = cx;
-        if (cx == 130) {
-            if (FaceOptions.get(FaceConfig.DIREITA) == 2) { mid -= 3; }
-            if (FaceOptions.get(FaceConfig.ESQUERDA) == 2) { mid += 3; }
-        }
+        var row = [FaceOptions.get(FaceConfig.ESQUERDA), FaceOptions.get(FaceConfig.BAIXO), FaceOptions.get(FaceConfig.DIREITA)] as Array<Number>;
+        var names = rowLabels(dc, row);
+        var mid = middle(names);
         dc.drawLine(mid - s(CELL / 2), s(Y_LINE1 + 6), mid - s(CELL / 2), s(Y_LABEL - 9));
         dc.drawLine(mid + s(CELL / 2), s(Y_LINE1 + 6), mid + s(CELL / 2), s(Y_LABEL - 9));
         dc.setPenWidth(1);
 
         // ---- Metric row: left, bottom (centre) and right fields; icon, value and label ----
-        drawCell(dc, FaceOptions.get(FaceConfig.ESQUERDA), cx - s(CELL));
-        drawCell(dc, FaceOptions.get(FaceConfig.BAIXO), mid);
-        drawCell(dc, FaceOptions.get(FaceConfig.DIREITA), cx + s(CELL));
+        drawCell(dc, row[0], cx - s(CELL), names[0]);
+        drawCell(dc, row[1], mid, names[1]);
+        drawCell(dc, row[2], cx + s(CELL), names[2]);
 
         // ---- Steps of the last 7 days ----
-        drawWeek(dc);
+        drawWeek(dc, wide);
 
         // ---- Battery: only when no arc already shows it ----
         if (tl != 6 && tr != 6) {
@@ -178,28 +181,34 @@ class SolarFaceView extends WatchUi.WatchFace {
         } else {
             FaceData.drawIcon(dc, t, x, s(Y_LEG));
         }
-        var v = FaceData.value(t);
-        // goal-based data (steps, floors, intensity minutes): percentage of the goal
-        var txt = v[0];
-        if ((t == 0 || t == 7 || t == 8) && v[1] != null) { txt = ((v[1] as Float) * 100).toNumber().format("%d") + "%"; }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, s(Y_LEG + 14), FaceFont.xt(), txt, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x, s(Y_LEG + 14), FaceFont.xt(), legendText(t), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // goal-based data (steps, floors, intensity minutes): percentage of the goal
+    function legendText(t) as String {
+        if (t == FaceOptions.DATA_NONE) { return ""; }
+        var v = FaceData.value(t);
+        if ((t == 0 || t == 7 || t == 8) && v[1] != null) { return ((v[1] as Float) * 100).toNumber().format("%d") + "%"; }
+        return v[0] as String;
     }
 
     // one cell of the metric row: icon above, value, label (word or unit) below
-    function drawCell(dc, t, x) {
+    function drawCell(dc, t, x, lb as String) {
         if (t == FaceOptions.DATA_NONE) { return; }
         var mm = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         FaceData.drawIcon(dc, t, x, s(Y_ICON));
         dc.setColor(C_TEXT, Graphics.COLOR_TRANSPARENT);
-        var v = FaceData.value(t)[0];
+        var v = FaceData.value(t)[0] as String;
+        // from 100 km (or miles) up, without decimals
+        var dot = t == 9 ? v.find(".") : null;
+        if (dot != null && dot >= 3) { v = (v.substring(0, dot) as String) + v.substring(dot + 2, v.length()); }
         // a value wider than the cell (e.g. 42.2km) goes in the smaller font
         var f = dc.getTextWidthInPixels(v, FaceFont.tiny()) > s(CELL) - u(3) ? FaceFont.xt() : FaceFont.tiny();
         dc.drawText(x, s(Y_VALUE), f, v, mm);
         dc.setColor(C_DIM, Graphics.COLOR_TRANSPARENT);
-        var lb = label(t);
         var w = dc.getTextWidthInPixels(lb, FaceFont.xt());
-        if ((x - cx).abs() > s(CELL) / 2 && w > s(CELL) - u(2) && t == 2) {
+        if ((x - cx).abs() > s(CELL) / 2 && w > s(CELL) - u(2) && lb.equals("BODY BAT")) {
             // "BODY BAT" is wider than the cell: narrower space and clear of both the side arc and the next label
             var w1 = dc.getTextWidthInPixels("BODY", FaceFont.xt());
             var w2 = dc.getTextWidthInPixels("BAT", FaceFont.xt());
@@ -220,8 +229,54 @@ class SolarFaceView extends WatchUi.WatchFace {
         return (pt ? LABELS_PT : LABELS_EN)[t];
     }
 
+    // centre of the middle cell; 260 px: a wide "BODY BAT" in an outer cell needs room, so it moves 3 px away from it
+    function middle(names as Array<String>) {
+        var mid = cx;
+        if (cx == 130) {
+            if (names[2].equals("BODY BAT")) { mid -= 3; }
+            if (names[0].equals("BODY BAT")) { mid += 3; }
+        }
+        return mid;
+    }
+
+    // labels of the metric row; where two of them would touch, the wider one takes its short form, then the other one
+    function rowLabels(dc, row as Array<Number>) as Array<String> {
+        var names = [label(row[0]), label(row[1]), label(row[2])] as Array<String>;
+        var pt = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR;
+        var brief = (pt ? SHORT_PT : SHORT_EN) as Array<String>;
+        // 240 px: the longest names (floors, battery in English) would touch the side arcs
+        for (var i = 0; i < 3; i += 2) {
+            if (cx < 130 && dc.getTextWidthInPixels(names[i], FaceFont.xt()) > 60) { names[i] = brief[row[i]]; }
+        }
+        for (var i = 0; i < 2; i++) {
+            if (!touching(dc, names, i)) { continue; }
+            var a = dc.getTextWidthInPixels(names[i], FaceFont.xt()) >= dc.getTextWidthInPixels(names[i + 1], FaceFont.xt()) ? i : i + 1;
+            names[a] = brief[row[a]];
+            if (touching(dc, names, i)) { a = 2 * i + 1 - a; names[a] = brief[row[a]]; }
+        }
+        return names;
+    }
+
+    // less than 3 px between the labels of cells i and i + 1
+    function touching(dc, names as Array<String>, i as Number) as Boolean {
+        var a = names[i];
+        var b = names[i + 1];
+        if (a.length() == 0 || b.length() == 0) { return false; }
+        var mid = middle(names);
+        var side = s(CELL);
+        var outer = i == 0 ? a : b;
+        var w = dc.getTextWidthInPixels(outer, FaceFont.xt());
+        // inner end of the outer label, from the centre ("BODY BAT" ends at the side arc, see drawCell)
+        var from = side - w / 2;
+        if (outer.equals("BODY BAT") && w > side - u(2)) {
+            from = s(95) - dc.getTextWidthInPixels("BODY", FaceFont.xt()) - u(3) - dc.getTextWidthInPixels("BAT", FaceFont.xt());
+        }
+        var half = dc.getTextWidthInPixels(i == 0 ? b : a, FaceFont.xt()) / 2;
+        return from - half - (i == 0 ? cx - mid : mid - cx) < u(3);
+    }
+
     // steps of the last 6 days + today as bars (today in the steps colour), with a caption
-    function drawWeek(dc) {
+    function drawWeek(dc, thin as Boolean) {
         var vals = new Array<Number>[7];
         var hist = ActivityMonitor.getHistory();
         for (var i = 0; i < 6; i++) {
@@ -233,7 +288,7 @@ class SolarFaceView extends WatchUi.WatchFace {
         vals[6] = (act != null && act.steps != null) ? act.steps : 0;
         var mx = (act != null && act.stepGoal != null && act.stepGoal > 0) ? act.stepGoal : 10000;
         for (var i = 0; i < 7; i++) { if (vals[i] > mx) { mx = vals[i]; } }
-        var bw = s(5);
+        var bw = s(5) - (thin ? u(1) : 0);
         var gap = u(2);
         var x0 = cx - (7 * bw + 6 * gap) / 2;
         var yb = s(Y_WEEK);

@@ -47,6 +47,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Oxanium, Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.1.1 - Fix: distances from 100 km up no longer run over the lines of the hexagon (shown without decimals).
 1.1.0 - Easier to read: larger values, and nothing touches the arcs any more. Now also for Instinct 2, 2S, 2X, 3 and E, in black and white; for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen; and for fenix 6 Pro, 6S Pro and 6X Pro. The sunrise and sunset times are not available on the Instinct 2 and the fenix 6: calories instead.
 1.0.3 - Each side value has a small label underneath (STEPS, BPM, ALT. and so on).
 1.0.2 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
@@ -54,6 +55,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.1.1 - Correção: as distâncias a partir de 100 km já não passam por cima das linhas do hexágono (mostradas sem casas decimais).
 1.1.0 - Mais fácil de ler: valores maiores e nada encostado aos arcos. Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro. No Instinct 2 e no fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra as calorias.
 1.0.3 - Cada valor lateral tem um rótulo pequeno por baixo (PASSOS, BPM, ALT., etc.).
 1.0.2 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.

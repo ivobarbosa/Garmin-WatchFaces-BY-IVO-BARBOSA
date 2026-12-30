@@ -31,13 +31,13 @@ class SolarFaceView extends FaceMonoView {
         dc.fillRectangle(C - s(66), s(103), s(140), 1);
         dc.fillRectangle(C - s(20), s(107), 1, s(29));
         dc.fillRectangle(C + s(24), s(107), 1, s(29));
-        stack(dc, C - s(43), s(114), s(15), FaceOptions.get(FaceConfig.ESQUERDA) as Number, s(42));
-        stack(dc, C + s(2), s(114), s(15), FaceOptions.get(FaceConfig.BAIXO) as Number, s(40));
-        stack(dc, C + s(48), s(114), s(15), FaceOptions.get(FaceConfig.DIREITA) as Number, s(42));
+        stack(dc, C - s(43), s(114), s(15), FaceOptions.get(FaceConfig.ESQUERDA) as Number, s(38));
+        stack(dc, C + s(2), s(114), s(15), FaceOptions.get(FaceConfig.BAIXO) as Number, s(38));
+        stack(dc, C + s(48), s(114), s(15), FaceOptions.get(FaceConfig.DIREITA) as Number, s(38));
         dc.fillRectangle(C - s(50), s(139), s(104), 1);
 
         // legend of the left arc and steps of the last 7 days
-        if (tl != FaceOptions.DATA_NONE) { icon(dc, tl, s(47), s(151)); text(dc, s(58), s(151), legend(tl), LEFT); }
+        if (tl != FaceOptions.DATA_NONE) { icon(dc, tl, s(47), s(151)); text(dc, s(58), s(151), fit(dc, legend(tl), s(41)), LEFT); }
         var v = [0, 0, 0, 0, 0, 0, 0] as Array<Number>;
         var hist = ActivityMonitor.getHistory();
         for (var i = 0; i < 6; i++) {
