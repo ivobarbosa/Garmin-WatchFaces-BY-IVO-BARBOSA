@@ -27,7 +27,7 @@ class AuroraView extends FaceMonoView {
         var t = FaceOptions.get(FaceConfig.DADO1) as Number;
         if (t != FaceOptions.DATA_NONE) {
             windowRing(dc, FaceData.fraction(t) as Float?);
-            windowValue(dc, t, fit(dc, value(t), 2 * wr - 18));
+            windowValue(dc, t, fit(dc, value(t), 2 * wr - (k < 1.0 ? 22 : 18)));
         }
 
         // date over a line
@@ -38,7 +38,7 @@ class AuroraView extends FaceMonoView {
         var f = hourFont.get(FaceOptions.get(FaceConfig.LETRAHORA));
         dc.drawText(s(65), s(69), f, FaceHourFont.hourText(clock), RIGHT);
         dc.drawText(s(65), s(112), f, clock.min.format("%02d"), RIGHT);
-        if (awake) { text(dc, s(66), s(127), clock.sec.format("%02d"), LEFT); }
+        if (awake) { text(dc, s(66) - (k < 1.0 ? 1 : 0), s(127), clock.sec.format("%02d"), LEFT); }
         dc.fillRectangle(s(80), s(76), 1, s(42));
 
         // data column: icon, value and bar
@@ -48,9 +48,10 @@ class AuroraView extends FaceMonoView {
             if (p == 2 && t == 6 && FaceOptions.get(FaceConfig.DADO4) == 6) { t = 2; }
             if (t == FaceOptions.DATA_NONE) { continue; }
             var y = s(82 + (p - 1) * 21);
-            var x = s(105);
+            var dx = p == 3 && k < 1.0 ? 1 : 0;      // clear of the seconds on the small screens
+            var x = s(105) + dx;
             var w = s(p == 3 ? 51 : 56);
-            icon(dc, t, s(94), y);
+            icon(dc, t, s(94) + dx, y);
             text(dc, x, y, fit(dc, value(t), w), LEFT);
             var v = FaceData.fraction(t) as Float?;
             if (t == 1) { drawHeartBars(dc, x, y + s(13), w, clock.min); }
@@ -65,8 +66,8 @@ class AuroraView extends FaceMonoView {
         dc.fillRectangle(s(22), s(138), s(132), 1);
         dc.fillRectangle(C, s(143), 1, s(12));
         var solar = value(11);
-        if (solar.equals("--") && nextSun() != null) { pair(dc, C - s(27), s(149), 3, s(50)); }        // Instinct E: no solar charging
-        else { pair(dc, C - s(27), s(149), 11, s(50)); }
+        if (solar.equals("--") && nextSun() != null) { pair(dc, C - s(k < 1.0 ? 30 : 27), s(149), 3, s(50)); }        // Instinct E: no solar charging
+        else { pair(dc, C - s(k < 1.0 ? 30 : 27), s(149), 11, s(50)); }
         dc.fillRectangle(C + s(12), s(143), 3, s(9));
         dc.fillCircle(C + s(13), s(153), 3);
         text(dc, C + s(20), s(149), temp, LEFT);

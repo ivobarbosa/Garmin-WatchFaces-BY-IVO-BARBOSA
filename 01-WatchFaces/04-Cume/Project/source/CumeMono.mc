@@ -53,7 +53,7 @@ class CumeView extends FaceMonoView {
             if (t == FaceOptions.DATA_NONE) { continue; }
             var y = s(57) + p * s(18.5);
             icon(dc, t, s(22), y);
-            text(dc, s(33), y, fit(dc, value(t), s(30)), LEFT);
+            text(dc, s(33), y, fit(dc, value(t), s(32)), LEFT);
         }
 
         // right: seconds, sun, notifications

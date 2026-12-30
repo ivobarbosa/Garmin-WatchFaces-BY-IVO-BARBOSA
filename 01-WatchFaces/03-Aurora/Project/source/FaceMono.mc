@@ -93,13 +93,15 @@ class FaceMonoView extends WatchUi.WatchFace {
         text(dc, wx, wy + s(6), txt, CENTRE);
     }
 
-    // value of a field that fits in w pixels: without its unit when it is too long, then in thousands
+    // value of a field that fits in w pixels: without its unit when it is too long, then without decimals or in thousands
     function fit(dc, txt as String, w as Number) as String {
         if (dc.getTextWidthInPixels(txt, X) <= w) { return txt; }
         var n = txt.length();
         while (n > 1 && "km%°".find(txt.substring(n - 1, n) as String) != null) { n -= 1; }
         txt = txt.substring(0, n) as String;
-        if (dc.getTextWidthInPixels(txt, X) <= w || txt.find(".") != null) { return txt; }
+        if (dc.getTextWidthInPixels(txt, X) <= w) { return txt; }
+        var dot = txt.find(".");
+        if (dot != null) { return txt.substring(0, dot) as String; }
         var v = txt.toNumber();
         if (v == null || v < 1000) { return txt; }
         return v > 9999 ? (v / 1000).format("%d") + "k" : (v / 1000.0).format("%.1f") + "k";
@@ -241,7 +243,7 @@ class FaceMonoView extends WatchUi.WatchFace {
             dc.fillRectangle(x - 6, y + 2, 13, 2);
             dc.fillRectangle(x - 1, y + 5, 3, 2);
         } else {
-            FaceData.drawIcon(dc, t, x, y - 1);
+            FaceData.drawIconK(dc, t, x, y - 1, t == 1 ? 0.86 : 0.8);      // the widest ones smaller: clear of arcs, lines and values
         }
         dc.setColor(WHITE, CLEAR);
     }

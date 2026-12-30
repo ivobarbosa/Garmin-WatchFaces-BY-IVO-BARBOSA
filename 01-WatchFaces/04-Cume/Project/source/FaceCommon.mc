@@ -30,13 +30,15 @@ module FaceScale {
     }
 
     // size of the icons: exact pixels on the 240-280 px MIP screens, scaled on the AMOLED screens (390 px and more)
+    var iconK as Float = 1.0;       // below 1 while a smaller icon is drawn (FaceData.drawIconK)
     function px(v as Numeric) as Numeric {
+        if (iconK < 1.0) { return Math.round(v * iconK * (k > 1.2 ? k : 1.0)).toNumber(); }
         return k > 1.2 ? Math.round(v * k).toNumber() : v;
     }
 
     // list of offsets of an icon, through px()
     function pxs(pts as Array<Array<Number>>) as Array<Array<Number>> {
-        if (k <= 1.2) { return pts; }
+        if (k <= 1.2 && iconK >= 1.0) { return pts; }
         var out = new Array<Array<Number>>[pts.size()];
         for (var i = 0; i < pts.size(); i++) {
             var p = pts[i];
@@ -396,6 +398,26 @@ module FaceData {
 
     // icon size in device pixels
     function u(v as Number) as Number { return FaceScale.px(v) as Number; }
+
+    // top and bottom of each icon around its centre, in pixels of the 260 px design
+    const ICON_TOP = [7, 5, 9, 9, 5, 6, 5, 10, 9, 8, 6, 8];
+    const ICON_BOT = [6, 7, 9, 8, 5, 6, 5, 7, 7, 8, 8, 8];
+
+    // icon no higher than h (260 px design), with its middle on y: clear of what is above and below it
+    function drawIconIn(dc, t, x, y, h) {
+        var top = ICON_TOP[t] as Number;
+        var bot = ICON_BOT[t] as Number;
+        var f = h.toFloat() / (top + bot);
+        if (f > 0.9) { f = 1.0; }
+        drawIconK(dc, t, x, y + Math.round((top - bot) * f * (FaceScale.k > 1.2 ? FaceScale.k : 1.0) / 2).toNumber(), f);
+    }
+
+    // smaller icon (f below 1), where the full size would touch what is beside it
+    function drawIconK(dc, t, x, y, f) {
+        FaceScale.iconK = f;
+        drawIcon(dc, t, x, y);
+        FaceScale.iconK = 1.0;
+    }
 
     // icon of each data type, centred on (x, y)
     function drawIcon(dc, t, x, y) {

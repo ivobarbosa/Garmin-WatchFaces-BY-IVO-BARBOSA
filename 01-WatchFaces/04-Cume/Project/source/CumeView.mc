@@ -28,7 +28,7 @@ class CumeView extends WatchUi.WatchFace {
     const COL_CHART_FILL = 0x005555;
 
     // left column (260 px design): icon at x=36, value at x=49
-    const ROWS = [80, 106, 132, 158];
+    const ROWS = [83, 108, 133, 158];
     // elevation profile (device pixels, set in onLayout)
     var CH_X0 = 50;
     var CH_X1 = 210;
@@ -143,13 +143,13 @@ class CumeView extends WatchUi.WatchFace {
         }
 
         // ---- Left column (4 data fields); the room ends at the hours, wider in some time fonts ----
-        var colW = C - s(6) - dc.getTextWidthInPixels("00", f) / 2 - s(49) - u(3);
+        var colW = C - s(6) - dc.getTextWidthInPixels("00", f) / 2 - s(49) - u(4) + (FaceOptions.get(FaceConfig.LETRAHORA) == 0 ? s(4) : 0);     // the LCD digits have a wider margin
         for (var p = 0; p < 4; p++) {
             var t = FaceOptions.get(FaceConfig.DADO1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
             FaceData.drawIcon(dc, t, s(36), s(ROWS[p] + 2));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            text.draw(dc, s(49), s(ROWS[p] + 2), FaceData.value(t)[0], Graphics.TEXT_JUSTIFY_LEFT, colW);
+            drawValue(dc, s(49), s(ROWS[p] + 2), FaceData.value(t)[0] as String, Graphics.TEXT_JUSTIFY_LEFT, colW);
         }
 
         // ---- Solar + notifications (fixed) ----
@@ -158,7 +158,7 @@ class CumeView extends WatchUi.WatchFace {
         dc.setColor(COL_YELLOW, Graphics.COLOR_TRANSPARENT);
         text.draw(dc, C + s(54), C + s(44), FaceScale.k > 1.2 ? FaceData.temperature() : (solar != null && solar >= 0) ? solar.format("%d") + "%" : "--", Graphics.TEXT_JUSTIFY_LEFT, s(46));
         dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-        text.draw(dc, C + s(99), C + s(23), settings.notificationCount.format("%d"), Graphics.TEXT_JUSTIFY_CENTER, s(24));
+        text.draw(dc, C + s(99), C + s(23), settings.notificationCount > 99 ? "99" : settings.notificationCount.format("%d"), Graphics.TEXT_JUSTIFY_CENTER, s(24));      // three digits touch the arc
 
         // ---- Elevation profile ----
         drawElevation(dc);
@@ -166,16 +166,35 @@ class CumeView extends WatchUi.WatchFace {
         // ---- Bottom: left (icon + value) and right (value + icon) ----
         var t = FaceOptions.get(FaceConfig.BAIXOESQ);
         if (t != FaceOptions.DATA_NONE) {
-            FaceData.drawIcon(dc, t, C - s(66), s(217));
+            FaceData.drawIconK(dc, t, C - s(66), s(217), bottomK(t));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            text.draw(dc, C - s(66) + u(12), s(217), valueText(t), Graphics.TEXT_JUSTIFY_LEFT, s(58));
+            drawValue(dc, C - s(66) + u(12), s(217), valueText(t) as String, Graphics.TEXT_JUSTIFY_LEFT, s(51));
         }
         t = FaceOptions.get(FaceConfig.BAIXODIR);
         if (t != FaceOptions.DATA_NONE) {
-            FaceData.drawIcon(dc, t, C + s(66), s(217));
+            FaceData.drawIconK(dc, t, C + s(66), s(217), bottomK(t));
             dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            text.draw(dc, C + s(66) - u(11), s(217), valueText(t), Graphics.TEXT_JUSTIFY_RIGHT, s(58));
+            drawValue(dc, C + s(66) - u(12), s(217), valueText(t) as String, Graphics.TEXT_JUSTIFY_RIGHT, s(51));
         }
+    }
+
+    // icons of the bottom fields: the wide and the tall ones a little smaller, clear of the value and of the ticks
+    function bottomK(t) as Float { return t == 0 || t == 1 || t == 6 ? 1.0 : 0.8; }
+
+    // value that never goes past maxW: in the smaller font, then without its unit (km, m, %), then in thousands
+    function drawValue(dc, x, y, txt as String, just, maxW) as Void {
+        var xt = FaceFont.xt();
+        if (text.width(dc, txt) > maxW && dc.getTextWidthInPixels(txt, xt) > maxW) {
+            var n = txt.length();
+            while (n > 1 && "km%".find(txt.substring(n - 1, n) as String) != null) { n -= 1; }
+            txt = txt.substring(0, n) as String;
+            var v = txt.toNumber();
+            if (dc.getTextWidthInPixels(txt, xt) > maxW + 1 && v != null && v >= 10000) {
+                txt = (v / 1000.0).format("%.1f") + "k";
+                if (dc.getTextWidthInPixels(txt, xt) > maxW) { txt = (v / 1000).format("%d") + "k"; }
+            } else if (dc.getTextWidthInPixels(txt, xt) > maxW && v != null && txt.find(".") != null) { txt = v.format("%d"); }
+        }
+        text.draw(dc, x, y, txt, just, maxW);
     }
 
     // altitude: also uses the last value of the elevation history
@@ -217,9 +236,9 @@ class CumeView extends WatchUi.WatchFace {
         dc.setPenWidth(u(2));
         dc.drawCircle(hx, hy, s(22));
         dc.setPenWidth(1);
-        FaceData.drawIcon(dc, 1, hx, hy - s(9));
-        FaceData.drawIcon(dc, 11, C + s(44), C + s(44));
-        FaceData.drawIcon(dc, 10, C + s(99), C + s(3));     // bell above the number, both clear of the right arc
+        FaceData.drawIcon(dc, 1, hx, hy - s(9) - u(2));
+        FaceData.drawIconK(dc, 11, C + s(44), C + s(44), 0.86);
+        FaceData.drawIcon(dc, 10, C + s(99), C + s(3) - u(1));     // bell above the number, both clear of the right arc
         // elevation chart axis
         dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(u(1));

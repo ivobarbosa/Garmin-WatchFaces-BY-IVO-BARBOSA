@@ -99,10 +99,10 @@ class CumeadaView extends CumeadaBase {
         if (awake) { dc.drawText(rx, s(107) + (small ? 1 : 0), X, clock.sec.format("%02d"), CENTRE); }
 
         // ---- 2x2 grid (data chosen in the menu for each field) ----
-        var gx = C - s(5);
+        var gx = C - s(3);
         dc.fillRectangle(C - s(70), s(115), s(128), 1);
         dc.fillRectangle(gx, s(119), 1, s(33));
-        drawField(dc, 0, C - s(67) - (k < 0.9 ? 3 : 0), s(122), gx, act, stats, settings);
+        drawField(dc, 0, C - s(67) - (k < 0.9 ? 1 : 0), s(122), gx, act, stats, settings);
         drawField(dc, 1, gx + 3, s(122), 0, act, stats, settings);
         var y2 = s(143) + (k < 0.9 ? 2 : (small ? 1 : 0));      // the font is not smaller on the small screens
         drawField(dc, 2, C - s(58), y2, gx, act, stats, settings);
@@ -130,25 +130,32 @@ class CumeadaView extends CumeadaBase {
         dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
     }
 
-    // text that fits in w pixels: without its unit ("km", "m", "%") when it is too long
+    // text that fits in w pixels: without its unit ("km", "m", "%") when it is too long, then without decimals or in thousands
     function fit(dc, txt as String, w as Number) as String {
         if (dc.getTextWidthInPixels(txt, X) <= w) { return txt; }
         var n = txt.length();
         while (n > 1 && "km%".find(txt.substring(n - 1, n) as String) != null) { n -= 1; }
-        return txt.substring(0, n) as String;
+        txt = txt.substring(0, n) as String;
+        if (dc.getTextWidthInPixels(txt, X) <= w) { return txt; }
+        var dot = txt.find(".");
+        if (dot != null) { return txt.substring(0, dot) as String; }
+        var v = txt.toNumber();
+        if (v == null || v < 1000) { return txt; }
+        return v > 9999 ? (v / 1000).format("%d") + "k" : (v / 1000.0).format("%.1f") + "k";
     }
 
     // left edge: ticks of the top scale and the arc that fills from bottom to top (the rest in grey)
     function drawEdge(dc, t as Number, act, stats, settings) as Void {
         if (t != CumeadaOptions.DATA_NONE) {
             var f = dataValue(t, act, stats, settings)[1] as Float?;
-            var span = f == null ? 0 : (90 * f).toNumber();
-            if (span > 90) { span = 90; }
+            // the arc ends above the icons of the second row
+            var span = f == null ? 0 : (86 * f).toNumber();
+            if (span > 86) { span = 86; }
             dc.setPenWidth(5);
-            dc.drawArc(C, C, C - 3, Graphics.ARC_CLOCKWISE, 225, 135);
-            if (span < 90) { grey(dc, 0, 0, s(34), 2 * C); }
+            dc.drawArc(C, C, C - 3, Graphics.ARC_CLOCKWISE, 221, 135);
+            if (span < 86) { grey(dc, 0, 0, s(34), 2 * C); }
             dc.setPenWidth(5);
-            if (span >= 1) { dc.drawArc(C, C, C - 3, Graphics.ARC_CLOCKWISE, 225, 225 - span); }
+            if (span >= 1) { dc.drawArc(C, C, C - 3, Graphics.ARC_CLOCKWISE, 221, 221 - span); }
         }
         for (var i = -13; i <= 4; i++) {
             var major = i % 10 == 0;
@@ -232,15 +239,18 @@ class CumeadaView extends CumeadaBase {
         var t = CumeadaOptions.get(CumeadaOptions.DADO1 + p) as Number;
         if (t == CumeadaOptions.DATA_NONE) { return; }
         var v = dataValue(t, act, stats, settings);
-        icon(dc, t, x + (t == 0 ? 6 : (t == 6 ? 8 : 7)), y);
-        x += 16;
-        if (xEnd == 0) { xEnd = C + halfChord(C + s(6), y); }
+        // the wide icons a little smaller, clear of the arc, the lines and the value
+        if (t == 1 || t == 4 || t >= 5 && t <= 8 || t == 11) { iconK = 0.8; }
+        icon(dc, t, x + (t == 7 ? 7 : 6), y + (t == 2 || t == 3 || t == 7 || t == 9 ? 2 : (t == 8 ? 1 : 0)));
+        iconK = 1.0;
+        x += 15;
+        if (xEnd == 0) { xEnd = small && p == 1 ? C + s(62) : C + halfChord(C + s(3), y); }      // small screens: clear of the seconds
         var room = xEnd - 2 - x;
         var txt = fit(dc, v[0] as String, room);
         dc.drawText(x, y, X, txt, LEFT);
         var w = dc.getTextWidthInPixels(txt, X);
         var unit = t == 1 ? "bpm" : (t == 3 ? "kcal" : "");
-        if (w + 2 + dc.getTextWidthInPixels(unit, X) <= room + 2) { dc.drawText(x + w + 2, y, X, unit, LEFT); }
+        if (w + 2 + dc.getTextWidthInPixels(unit, X) <= room) { dc.drawText(x + w + 2, y, X, unit, LEFT); }
         var f = v[1] as Float?;
         if (f == null) { return; }
         var bw = room - 1 > s(40) ? s(40) : room - 1;

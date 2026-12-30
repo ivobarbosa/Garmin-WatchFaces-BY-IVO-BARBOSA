@@ -38,7 +38,11 @@ class CumeadaBase extends WatchUi.WatchFace {
     function initialize() { WatchFace.initialize(); }
 
     // icon size -> device pixels: unchanged on the MIP screens, scaled on the AMOLED screens (390 px and more)
-    function u(v as Numeric) as Numeric { return C > 150 ? Math.round(v * C / 130.0).toNumber() : v; }
+    function u(v as Numeric) as Numeric {
+        if (iconK < 1.0) { return Math.round(v * iconK * (C > 150 ? C / 130.0 : 1.0)).toNumber(); }
+        return C > 150 ? Math.round(v * C / 130.0).toNumber() : v;
+    }
+    var iconK as Float = 1.0;      // below 1 while a smaller icon is drawn
 
     // "QUA 30 DEZ"
     function dateText() as String {

@@ -35,6 +35,7 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.2.3 - Fix: names, icons and values no longer overlap, with any data in any position (for example Stress in the centre).
 1.2.2 - Now also for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen, and for fenix 6 Pro, 6S Pro and 6X Pro. The sunrise and sunset times are not available on the fenix 6: distance instead.
 1.2.1 - More legible text: weekdays and labels in white, larger values where they fit; sharper LCD, Condensed and Italic time fonts.
 1.2.0 - New tactical layout: date in a slanted capsule, slanted frame with two data rows, Body Battery and intensity minutes (both can be changed in the Customise menu) and the next sunrise or sunset. The sunrise and sunset times come from the watch, so the store asks for one new permission.
@@ -46,6 +47,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.3 - Correção: nomes, ícones e valores já não se sobrepõem, com qualquer dado em qualquer posição (por exemplo Stress ao centro).
 1.2.2 - Passa a funcionar também no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso, e no fenix 6 Pro, 6S Pro e 6X Pro. No fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra a distância.
 1.2.1 - Texto mais legível: dias da semana e rótulos a branco, valores maiores onde cabem; letras da hora LCD, Condensada e Itálico mais nítidas.
 1.2.0 - Layout tatico novo: data numa capsula inclinada, moldura inclinada com duas linhas de dados, Body Battery e minutos de intensidade (escolhem-se no menu Personalizar) e proximo nascer ou por do sol. As horas do sol vem do relogio, por isso a loja pede uma permissao nova.

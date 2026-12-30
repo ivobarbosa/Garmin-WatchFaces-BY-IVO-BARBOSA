@@ -60,6 +60,9 @@ class BrasaView extends WatchUi.WatchFace {
     var sunAt = null;
     var lastSun = -100;
 
+    // half width of the middle column, wider when its texts need it (measured in onUpdate)
+    var midW = 23;
+
     function initialize() {
         WatchFace.initialize();
         hourFont = new FaceHourFont();
@@ -156,7 +159,7 @@ class BrasaView extends WatchUi.WatchFace {
         }
 
         // ---- Slanted frame with two rows of data ----
-        var fy0 = s(118);
+        var fy0 = s(117);
         var fy1 = s(199);
         var ry = s(165);        // line between the rows
         var fw = s(89);         // half width of the frame
@@ -167,9 +170,10 @@ class BrasaView extends WatchUi.WatchFace {
         dc.setPenWidth(1);
         dc.setColor(C_DARK, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(cx - fw + s(10), ry, 2 * fw - s(20), u(1));
+        midW = middleWidth(dc);
         dc.setPenWidth(u(1));
         for (var d = -1; d <= 1; d += 2) {      // slanted dividers between the columns, in both rows
-            var dx = cx + d * s(23);
+            var dx = cx + d * midW;
             dc.drawLine(dx + s(4), fy0 + s(6), dx - s(1), ry - s(5));
             dc.drawLine(dx + s(1), ry + s(5), dx - s(3), fy1 - s(5));
         }
@@ -180,13 +184,13 @@ class BrasaView extends WatchUi.WatchFace {
             var t = FaceOptions.get(FaceConfig.DADO1 + p);
             if (t == FaceOptions.DATA_NONE) { continue; }
             var xc = colX(p, s(140), fy0, fy1, fw, fsk);
-            FaceData.drawIcon(dc, t, xc, s(FaceScale.k > 1.2 ? 126.5 : 127));
-            var txt = (t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0];
+            FaceData.drawIconIn(dc, t, xc, s(125) - (t == 10 ? u(1) : 0), t == 10 ? 9 : 11);
+            var txt = cellText(t);
             var vf = dc.getTextWidthInPixels(txt, FaceFont.tiny()) > s(50) ? FaceFont.xt() : FaceFont.tiny();
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xc, s(FaceScale.k > 1.2 ? 140.5 : 139), vf, txt, center);
+            dc.drawText(xc, s(FaceScale.k >= 1.0 && FaceScale.k < 1.2 ? 140.5 : 139.5), vf, txt, center);
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
-            var ly = s(FaceScale.k > 1.2 ? 157 : 156);
+            var ly = s(FaceScale.k < 1.0 ? 156 : 157);
             dc.drawText(colX(p, ly, fy0, fy1, fw, fsk), ly, FaceFont.xt(), fit(dc, labels[t], shortLabels[t], colW(p, ly, fy0, fy1, fw, fsk)), center);
         }
 
@@ -201,7 +205,7 @@ class BrasaView extends WatchUi.WatchFace {
         for (var p = 0; p < 3; p++) {
             var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : sunCell;
             if (t == FaceOptions.DATA_NONE) { continue; }
-            var txt = (t == -1) ? sunTxt : ((t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0]);
+            var txt = (t == -1) ? sunTxt : cellText(t);
             if (u(19) + dc.getTextWidthInPixels(txt, vf2) > colW(p, s(173), fy0, fy1, fw, fsk) - s(4)) { vf2 = FaceFont.xt(); }
         }
         for (var p = 0; p < 3; p++) {
@@ -209,7 +213,7 @@ class BrasaView extends WatchUi.WatchFace {
             var xc = colX(p, vy, fy0, fy1, fw, fsk);
             var t = (p < 2) ? FaceOptions.get(FaceConfig.DADO4 + p) : sunCell;
             if (t == FaceOptions.DATA_NONE) { continue; }
-            var txt = (t == -1) ? sunTxt : ((t == 0) ? formatSteps(FaceData.value(t)[0].toNumber()) : FaceData.value(t)[0]);
+            var txt = (t == -1) ? sunTxt : cellText(t);
             var lab = (t == -1) ? fit(dc, sunLabels[sunUp ? 0 : 1], sunShort[sunUp ? 0 : 1], colW(p, s(188), fy0, fy1, fw, fsk))
                                 : fit(dc, labels[t], shortLabels[t], colW(p, s(188), fy0, fy1, fw, fsk));
             var iw = u(19);     // icon + space
@@ -218,7 +222,7 @@ class BrasaView extends WatchUi.WatchFace {
             var x0 = xc - (iw + tw) / 2;
             if (iw > 0) {
                 if (t == -1) { drawSunEvent(dc, x0 + u(9), vy + u(5), sunUp); }
-                else { FaceData.drawIcon(dc, t, x0 + u(8), vy); }
+                else { FaceData.drawIconIn(dc, t, x0 + u(8), vy + u(1), t == 8 ? 11 : 12); }
             }
             dc.setColor(C_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.drawText(x0 + iw, vy, vf2, txt, just);
@@ -254,13 +258,13 @@ class BrasaView extends WatchUi.WatchFace {
             txts = [batt.format("%d") + pc, FaceData.value(3)[0], solTxt != null ? solTxt : (solar != null && solar >= 0) ? solar.format("%d") + pc : "--"];
             w = (n - 1) * gap;
             for (var i = 0; i < n; i++) { w += iws[i] + dc.getTextWidthInPixels(txts[i], bf); }
-            if (clearOfRing(w / 2 + 1, yb)) { break; }
+            if (clearOfRing(w / 2 + 1, yb) && clearOfRing(w / 2 + 1, by)) { break; }
         }
         var bx = cx - w / 2;
         for (var i = 0; i < n; i++) {
             if (i == 0) { drawBattery(dc, bx + u(10), by, batt, bCol); }
-            else if (i == 1) { FaceData.drawIcon(dc, 3, bx + u(6), by); }
-            else { drawSun(dc, bx + u(8), by, C_YELLOW); }
+            else if (i == 1) { FaceData.drawIconIn(dc, 3, bx + u(6), by, 14); }
+            else { FaceData.drawIconIn(dc, 11, bx + u(8), by, 14); }
             dc.setColor(cols[i], Graphics.COLOR_TRANSPARENT);
             dc.drawText(bx + iws[i], by, bf, txts[i], just);
             bx += iws[i] + dc.getTextWidthInPixels(txts[i], bf) + gap;
@@ -290,6 +294,15 @@ class BrasaView extends WatchUi.WatchFace {
                 dc.drawText(cx, gy, FaceFont.xt(), txt, center);
             }
         }
+    }
+
+    // value of a cell: steps in thousands from 10000, distance without decimals from 100 km
+    function cellText(t) as String {
+        var txt = FaceData.value(t)[0] as String;
+        if (t == 0) { return formatSteps(txt.toNumber()); }
+        var dot = txt.find(".");
+        if (t == 9 && dot != null && dot > 2) { return txt.substring(0, dot) + "km"; }
+        return txt;
     }
 
     // true when the corners (cx +/- hw, yb) of a text are at least 2 px away from every tick of the ring
@@ -327,12 +340,32 @@ class BrasaView extends WatchUi.WatchFace {
         return out == 0 ? C_DARK : out;
     }
 
+    // the middle column takes the width that its texts need (a long label or value), the sides give way
+    function middleWidth(dc) {
+        var need = 0;
+        for (var i = 0; i < 2; i++) {
+            var t = FaceOptions.get(i == 0 ? FaceConfig.DADO2 : FaceConfig.DADO5);
+            if (t == FaceOptions.DATA_NONE) { continue; }
+            var txt = cellText(t);
+            var w = dc.getTextWidthInPixels(txt, FaceFont.xt());
+            if (i == 0) {
+                var wt = dc.getTextWidthInPixels(txt, FaceFont.tiny());
+                if (wt <= s(50)) { w = wt; }
+            }
+            var wl = dc.getTextWidthInPixels(shortLabels[t], FaceFont.xt());
+            if (wl > w) { w = wl; }
+            if (w > need) { need = w; }
+        }
+        var h = (need + s(4) + 1) / 2;
+        return h < s(23) ? s(23) : (h > s(31) ? s(31) : h);
+    }
+
     // left and right x of column p (0, 1, 2) of the slanted frame at height y
     function colEdges(p, y, fy0, fy1, fw, sk) as Array<Float> {
         var k = (y - fy0).toFloat() / (fy1 - fy0);
         var off = s(4) - s(7) * k;                       // slant of the dividers
-        var dl = cx - s(23) + off;
-        var dr = cx + s(23) + off;
+        var dl = cx - midW + off;
+        var dr = cx + midW + off;
         if (p == 1) { return [dl, dr]; }
         if (p == 0) { return [cx - fw + sk * (1 - k), dl]; }
         return [dr, cx + fw - sk * k];
@@ -384,18 +417,6 @@ class BrasaView extends WatchUi.WatchFace {
         dc.setColor(col, Graphics.COLOR_TRANSPARENT);
         var w = (u(14) * pct / 100.0).toNumber();
         if (w > 0) { dc.fillRectangle(x - u(8), y - u(3), w, u(6)); }
-    }
-
-    function drawSun(dc, x, y, col) {
-        dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, u(3));
-        dc.setPenWidth(u(2));
-        for (var i = 0; i < 8; i++) {
-            var a = Math.PI * i / 4;
-            dc.drawLine(x + u(5) * Math.cos(a), y + u(5) * Math.sin(a),
-                        x + u(8) * Math.cos(a), y + u(8) * Math.sin(a));
-        }
-        dc.setPenWidth(1);
     }
 
     // half sun on the horizon with an arrow up (sunrise) or down (sunset)

@@ -50,6 +50,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.1 - Fix: long values (altitude, distance) no longer overlap the time; heart and bell clear of their numbers.
 1.2.0 - Easier to read: larger values, and nothing touches the arcs any more. Now also for Instinct 2, 2S, 2X, 3 and E, in black and white; for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen; and for fenix 6 Pro, 6S Pro and 6X Pro. The fenix 6 and the Instinct 2 do not give the sunrise and sunset times: other data instead.
 1.1.5 - The sunrise and sunset times now come from the watch itself, so they no longer stay blank. The new permission only lets the face read data the watch already calculates.
 1.1.4 - The face, the Customise menu and the settings in the phone app are now in English. On a watch set to Portuguese they stay in Portuguese.
@@ -60,6 +61,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.1 - Correção: os valores compridos (altitude, distância) já não ficam em cima da hora; coração e sino afastados dos números.
 1.2.0 - Mais fácil de ler: valores maiores e nada encostado aos arcos. Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro. O fenix 6 e o Instinct 2 não dão a hora do nascer e do pôr do sol: mostram outros dados.
 1.1.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.1.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.

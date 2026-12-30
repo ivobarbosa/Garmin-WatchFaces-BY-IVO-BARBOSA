@@ -166,20 +166,12 @@ class CumeadaView extends CumeadaBase {
             var x0 = sc(CELLS[p][0]);
             var y0 = sc(CELLS[p][1]);
             var v = dataValue(t, act, stats, settings);
-            drawIcon(dc, t, x0 + sc(8), y0);
-            dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
-            var vf = Graphics.FONT_SMALL;       // smaller when a left value would touch the middle line (Forerunner 165)
-            if (C > 150 && p % 2 == 0 && x0 + sc(19) + dc.getTextWidthInPixels(v[0], vf) > C - sc(10) - u(1)) { vf = Graphics.FONT_TINY; }
-            dc.drawText(x0 + sc(19), y0, vf, v[0], lm);
-            if (t == 1 || t == 3) {     // small grey unit after the value
-                var unit = t == 1 ? "bpm" : "kcal";
-                var ux = x0 + sc(19) + dc.getTextWidthInPixels(v[0], vf) + u(2);
-                // left out when it would touch the right arc (5 digits)
-                if (ux + dc.getTextWidthInPixels(unit, Graphics.FONT_XTINY) <= C + halfChord(ARC_R - ARC_W / 2 - u(2), y0 + sc(6))) {
-                    dc.setColor(COL_GREY, Graphics.COLOR_TRANSPARENT);
-                    dc.drawText(ux, t == 1 ? y0 : y0 + u(1), Graphics.FONT_XTINY, unit, lm);
-                }
-            }
+            // the widest icons (stress, altitude, floors, sun) a little smaller: clear of the arc, the line and the value
+            var wide = isWide(t);
+            if (wide) { iconK = 0.8; }
+            drawIcon(dc, t, x0 + sc(8) + (wide ? u(1) : 0), y0);
+            iconK = 1.0;
+            drawValue(dc, t, v[0] as String, x0 + sc(19), y0, p % 2 == 0 ? C - sc(10) - u(2) : 0);
             // the same thin bar under the 4 values (only the grey track for data without a goal)
             drawBar(dc, x0 + sc(19), y0 + sc(13), v[1] != null ? v[1] : 0.0, DATA_COLORS[t]);
         }
@@ -198,6 +190,39 @@ class CumeadaView extends CumeadaBase {
             colA, colM, act, stats, settings);
     }
 
+    function isWide(t) as Boolean { return t == 4 || t == 5 || t == 7 || t == 11; }
+
+    // value of a grid cell from x, never past the line at xEnd (0: the right arc). What does not fit gives way in this
+    // order: the unit in small grey letters, a slightly smaller number, no unit
+    function drawValue(dc, t, txt as String, x, y, xEnd) {
+        var n = txt.length();
+        while (n > 1 && "km%".find(txt.substring(n - 1, n) as String) != null) { n -= 1; }
+        var num = txt.substring(0, n) as String;
+        var unit = t == 1 ? "bpm" : (t == 3 ? "kcal" : txt.substring(n, txt.length()) as String);
+        var f = Graphics.FONT_SMALL;
+        var fu = Graphics.FONT_XTINY;
+        var r = ARC_R - ARC_W / 2 - u(2);
+        var end = xEnd > 0 ? xEnd : C + halfChord(r, y + sc(8));       // of the number
+        var endU = xEnd > 0 ? xEnd : C + halfChord(r, y + sc(6));      // of the small unit
+        var whole = t != 1 && t != 3;                                  // the unit in the letters of the number
+        if (whole && x + dc.getTextWidthInPixels(txt, f) > end) { whole = false; }
+        if (!whole && unit.length() > 0) {
+            var wu = u(2) + dc.getTextWidthInPixels(unit, fu);
+            if (x + dc.getTextWidthInPixels(num, f) + wu > endU) {
+                if (x + dc.getTextWidthInPixels(num, Graphics.FONT_TINY) + wu <= endU) { f = Graphics.FONT_TINY; }
+                else { unit = ""; }
+            }
+        }
+        if (!whole && x + dc.getTextWidthInPixels(num, f) > end) { f = Graphics.FONT_TINY; }
+        var lm = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y, f, whole ? txt : num, lm);
+        if (!whole && unit.length() > 0) {
+            dc.setColor(COL_GREY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x + dc.getTextWidthInPixels(num, f) + u(2), t == 1 ? y : y + u(1), fu, unit, lm);
+        }
+    }
+
     // bottom row: three groups (icon + value), centred as a whole, with thin vertical lines between them;
     // the two arc groups have the colour of their arc (red when the battery is low)
     function drawStatus(dc, tL, tR, colL, colR, act, stats, settings) {
@@ -209,19 +234,25 @@ class CumeadaView extends CumeadaBase {
         var gap = sc(3);        // on each side of a line
         var room = 2 * halfChord(C - u(3), statusY + sc(7));
         var total = statusWidth(dc, icons, txt, gap);
-        // long values: first less space, then without the "%" of the left group, then of the right one
-        if (total > room) { gap = u(2); total = statusWidth(dc, icons, txt, gap); }
+        // long values: first smaller icons, then without the "%" of the left group, then of the right one, then less space
+        var tight = total > room;
+        if (tight) { tightK = 0.8; gap = u(3); total = statusWidth(dc, icons, txt, gap); }
         for (var i = 1; i < 3 && total > room; i++) {
             var n = txt[i].length();
             if (n > 1 && txt[i].substring(n - 1, n).equals("%")) { txt[i] = txt[i].substring(0, n - 1); }
             total = statusWidth(dc, icons, txt, gap);
         }
+        if (total > room) { gap = u(2); total = statusWidth(dc, icons, txt, gap); }
         var x = C - total / 2;
         for (var i = 0; i < 3; i++) {
             var t = icons[i];
             var iw = iconWidth(t);
             // the stairs and the stopwatch are taller at the top: a little lower, away from the altitude
-            drawIconColor(dc, t, x + iw / 2 - u(1), statusY + u(t == 7 ? 2 : (t == 8 ? 1 : 0)), cols[i]);
+            var ix = x + iw / 2 - u(1);
+            var iy = statusY + u(t == 7 ? 2 : (t == 8 ? 1 : 0));
+            if (tight || isWide(t)) { iconK = 0.8; }
+            drawIconColor(dc, t, ix, iy, cols[i]);
+            iconK = 1.0;
             dc.setColor(cols[i], Graphics.COLOR_TRANSPARENT);
             dc.drawText(x + iw, statusY, f, txt[i], Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
             x += iw + dc.getTextWidthInPixels(txt[i], f) + gap;
@@ -231,10 +262,12 @@ class CumeadaView extends CumeadaBase {
                 x += u(1) + gap;
             }
         }
+        tightK = 1.0;
     }
 
     // icon width + space in the bottom row (stress, floors and sun are wider)
-    function iconWidth(t) { return u((t == 4 || t == 7 || t == 11) ? 20 : 17); }
+    var tightK as Float = 1.0;      // below 1 in a row with long values
+    function iconWidth(t) { return u(((t == 4 || t == 7 || t == 11) ? (tightK < 1.0 ? 21 : 20) : 17) * tightK); }
 
     function statusWidth(dc, icons as Array<Number>, txt as Array<String>, gap) {
         var w = 4 * gap + 2 * u(1);

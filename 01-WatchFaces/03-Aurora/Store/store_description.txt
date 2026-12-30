@@ -39,6 +39,7 @@ Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BAR
 Fonts: Roboto and Anton (SIL Open Font License).
 
 RELEASE NOTES
+1.2.3 - Fix: long names (heart rate, Body Battery) are no longer cut off in the first row; icons clear of the values.
 1.2.2 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white; for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen; and for fenix 6 Pro, 6S Pro and 6X Pro. The sunrise and sunset times are not available on the Instinct 2 and the fenix 6: calories instead.
 1.2.1 - Easier to read in sunlight: bigger, cleaner and whiter texts. The minute ticks around the screen are gone, with their "Tick ring" setting.
 1.2.0 - New layout: four data rows with the label above each value, last-hour heart rate, temperature, labelled footer.
@@ -50,6 +51,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.3 - Correção: os nomes compridos (frequência cardíaca, Body Battery) já não ficam cortados na primeira linha; ícones afastados dos valores.
 1.2.2 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro. No Instinct 2 e no fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra as calorias.
 1.2.1 - Mais fácil de ler ao sol: textos maiores, mais nítidos e a branco. Saíram as marcas dos minutos à volta do ecrã e a definição "Anel de marcas".
 1.2.0 - Layout novo: quatro linhas de dados com o rótulo por cima de cada valor, FC da última hora, temperatura, rodapé com legendas.

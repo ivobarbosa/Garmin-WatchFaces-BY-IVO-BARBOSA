@@ -53,6 +53,10 @@ class AuroraView extends WatchUi.WatchFace {
     var labels as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
         ? ["PASSOS", "FREQ. CARDÍACA", "BODY BATTERY", "CALORIAS", "STRESS", "ALTITUDE", "BATERIA", "ANDARES", "MIN INT", "DIST.", "NOTIF.", "SOLAR", ""]
         : ["STEPS", "HEART RATE", "BODY BATTERY", "CALORIES", "STRESS", "ALTITUDE", "BATTERY", "FLOORS", "INT MIN", "DIST.", "NOTIF.", "SOLAR", ""];
+    // shorter labels, used where the long one would run into the edge of the round screen
+    var shortLabels as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR
+        ? ["PASSOS", "FREQ. CARD.", "BODY BAT.", "CALORIAS", "STRESS", "ALTITUDE", "BATERIA", "ANDARES", "MIN INT", "DIST.", "NOTIF.", "SOLAR", ""]
+        : ["STEPS", "HEART R.", "BODY BAT.", "CALORIES", "STRESS", "ALTITUDE", "BATTERY", "FLOORS", "INT MIN", "DIST.", "NOTIF.", "SOLAR", ""];
     // footer legends: solar, temperature, sunset, sunrise
     var footer as Array<String> = System.getDeviceSettings().systemLanguage == System.LANGUAGE_POR ? ["SOLAR", "TEMP.", "OCASO", "NASCER"] : ["SOLAR", "TEMP.", "SUNSET", "SUNRISE"];
 
@@ -140,20 +144,27 @@ class AuroraView extends WatchUi.WatchFace {
             var y = s(46) + p * pitch;
             var v = FaceData.value(t);
             var txt = t == 0 ? formatSteps(v[0].toNumber()) : v[0];
-            FaceData.drawIcon(dc, t, t == 4 || t == 5 || t == 7 ? xI - u(2) : xI, y + s(p == 3 ? 14 : 17));
-            textBase(dc, xL, y + s(10), fLabel, labels[t], COL_LABEL, leftT);
+            // the wide icons a little smaller: clear of the vertical line and of the value
+            var ik = (t == 4 || t == 5 || t == 7 || t == 11) ? 0.8 : ((t == 1 || t == 6 || t == 10) ? 0.86 : 1.0);
+            FaceData.drawIconK(dc, t, t == 4 || t == 5 || t == 7 ? xI - u(1) : xI, y + s(p == 3 ? 14 : 17), ik);
+            // the edge of the round screen at the top of the label (nearest corner), with a margin
+            var dt = C - y;
+            if (p > 1) { dt = y + s(10) - C; }
+            var lab = xL + dc.getTextWidthInPixels(labels[t], fLabel) <= C + Math.sqrt(C * C - dt * dt) - s(5) ? labels[t] : shortLabels[t];
+            textBase(dc, xL, y + s(10), fLabel, lab, COL_LABEL, leftT);
             // goal % on the label line, only where the value is not a % already
             if ((t == 0 || t == 7 || t == 8) && v[1] != null) {
                 var gp = (v[1] * 100).toNumber();
                 var gt = gp.format("%d") + "%";
                 // on the label line; on the value line when a long label leaves no room for it (nothing is dropped)
-                var xP = xL + dc.getTextWidthInPixels(labels[t], fLabel) + s(3) + dc.getTextWidthInPixels(gt, fLabel);
+                var xP = xL + dc.getTextWidthInPixels(lab, fLabel) + s(3) + dc.getTextWidthInPixels(gt, fLabel);
                 if (xP < xR) { xP = xR; }
                 var dy = C - y;
                 var room = C + Math.sqrt(C * C - dy * dy) - 3;
                 textBase(dc, xP <= room ? xP : xR + s(5), y + (xP <= room ? s(10) : s(25)), fLabel, gt, FaceData.DATA_COLORS[t], rightT);
             }
-            textBase(dc, xL, y + s(28), fValue, txt, COL_VALUE, leftT);
+            // heart rate: its bars are lower, and the value stays clear of the tail of the "Q"
+            textBase(dc, xL, y + s(28) + (t == 1 ? u(1) : 0), fValue, txt, COL_VALUE, leftT);
             if (t == 1 || t == 3) {
                 var unit = t == 1 ? "bpm" : "kcal";
                 textBase(dc, xL + dc.getTextWidthInPixels(txt, fValue) + s(3), y + s(25), fLabel, unit, COL_LABEL, leftT);
