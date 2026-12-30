@@ -13,7 +13,8 @@ Mostrador em tons quentes, estilo tatico, com anel de marcas que acende com os p
 - Moldura inclinada com duas linhas de dados: altitude, frequencia cardiaca e passos; Body Battery, minutos de intensidade e proximo nascer ou por do sol
 - Bateria, calorias e intensidade solar
 - epix, Instinct 3 AMOLED e Forerunner 165: temperatura em vez da intensidade solar, e ecra em repouso
-- fenix 6: distancia em vez do nascer/por do sol
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o anel de marcas na janela redonda e icones em vez dos nomes; no Instinct E, temperatura em vez da intensidade solar
+- Instinct 2 e fenix 6: distancia em vez do nascer/por do sol
 - Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e do anel
 
 Criado por Ivo Barbosa.
@@ -28,13 +29,15 @@ Warm-toned tactical face with a tick ring that lights up with your steps.
 - Slanted frame with two data rows: altitude, heart rate and steps; Body Battery, intensity minutes and next sunrise or sunset
 - Battery, calories and solar intensity
 - epix, Instinct 3 AMOLED and Forerunner 165: temperature instead of solar intensity, and a resting screen
-- fenix 6: distance instead of sunrise/sunset
+- Instinct 2, 3 Solar and E: the same design in black and white, with the tick ring in the round window and icons instead of names; on the Instinct E, temperature instead of solar intensity
+- Instinct 2 and fenix 6: distance instead of sunrise/sunset
 - Customisable on the watch and in the Connect IQ app: time font and colours, data in each field and in the ring
 
 Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.2.4 - Now also for Instinct 2, 2S, 2X, 3 Solar and E, in black and white, with the ring in the round window. The sunrise and sunset times are not available on the Instinct 2: distance instead.
 1.2.3 - Fix: names, icons and values no longer overlap, with any data in any position (for example Stress in the centre).
 1.2.2 - Now also for epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 and 165 Music, with a resting screen, and for fenix 6 Pro, 6S Pro and 6X Pro. The sunrise and sunset times are not available on the fenix 6: distance instead.
 1.2.1 - More legible text: weekdays and labels in white, larger values where they fit; sharper LCD, Condensed and Italic time fonts.
@@ -47,6 +50,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.2.4 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 Solar e E, a preto e branco, com o anel na janela redonda. No Instinct 2 a hora do nascer e do pôr do sol não está disponível: mostra a distância.
 1.2.3 - Correção: nomes, ícones e valores já não se sobrepõem, com qualquer dado em qualquer posição (por exemplo Stress ao centro).
 1.2.2 - Passa a funcionar também no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso, e no fenix 6 Pro, 6S Pro e 6X Pro. No fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra a distância.
 1.2.1 - Texto mais legível: dias da semana e rótulos a branco, valores maiores onde cabem; letras da hora LCD, Condensada e Itálico mais nítidas.

@@ -1,7 +1,7 @@
 # Brasa – watch face for fēnix, tactix and Enduro MIP watches
 
 Scales to the round MIP screens of 240, 260 and 280 px: fēnix 7S/7/7X (and Pro), fēnix 8 Solar, fēnix 9 Pro Solar,
-tactix 7/8 and Enduro 2/3; also fēnix 6/6S/6X Pro, Instinct 3 AMOLED, epix (Gen 2, Pro) and Forerunner 165 – full list in the [main README](../../../README.md#supported-watches).
+tactix 7/8 and Enduro 2/3; also fēnix 6/6S/6X Pro, Instinct (2, 3, E and 3 AMOLED), epix (Gen 2, Pro) and Forerunner 165 – full list in the [main README](../../../README.md#supported-watches).
 
 **Author:** Ivo Barbosa  
 **Support (buy me a coffee):** https://ko-fi.com/ivobarbosa
@@ -23,7 +23,7 @@ and the data of the tick ring.
   `resources-round-240x240/fonts/` and `resources-round-280x280/fonts/` – the same at `-Height 48` and `-Height 56`
   (add `-Resources resources-round-240x240` / `-Resources resources-round-280x280`)
 - `source/FaceCommon.mc` – shared code (copy of `02-Tools\common`)
-- `source/BrasaView.mc` – drawing
+- `source/BrasaView.mc` – drawing; `source/BrasaMono.mc` and `source/FaceMono.mc` – black and white version for the Instinct
 
 ## Build and install
 See [BUILDING.md](../../../03-Manuals/BUILDING.md) and the installation guide in `03-Manuals`.

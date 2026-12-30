@@ -15,3 +15,17 @@ epix2.excludeAnnotations = mono;mip;ownfont
 epix2pro42mm.excludeAnnotations = mono;mip;ownfont
 epix2pro47mm.excludeAnnotations = mono;mip;ownfont
 epix2pro51mm.excludeAnnotations = mono;mip;ownfont
+
+# Instinct with the black and white screen (FaceMono.mc): BrasaMono.mc, phone settings without the colours (resources-mono)
+instinct2.excludeAnnotations = color;mip;amoled;ownfont
+instinct2.resourcePath = resources/strings;resources-mono;resources-semioctagon-176x176
+instinct2x.excludeAnnotations = color;mip;amoled;ownfont
+instinct2x.resourcePath = resources/strings;resources-mono;resources-semioctagon-176x176
+instinct2s.excludeAnnotations = color;mip;amoled;ownfont
+instinct2s.resourcePath = resources/strings;resources-mono;resources-semioctagon-163x156
+instinct3solar45mm.excludeAnnotations = color;mip;amoled;ownfont
+instinct3solar45mm.resourcePath = resources/strings;resources-mono;resources-semioctagon-176x176
+instincte45mm.excludeAnnotations = color;mip;amoled;ownfont
+instincte45mm.resourcePath = resources/strings;resources-mono;resources-semioctagon-176x176
+instincte40mm.excludeAnnotations = color;mip;amoled;ownfont
+instincte40mm.resourcePath = resources/strings;resources-mono;resources-semioctagon-166x166

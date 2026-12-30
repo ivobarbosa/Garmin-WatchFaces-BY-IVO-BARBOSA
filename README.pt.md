@@ -51,9 +51,9 @@ O **Farol**, o **Cumeada** e o **Serra** (a partir da 1.2.0), o **Meridiano** (a
 
 | Relógios | Pasta em `Release\` |
 |---|---|
-| Instinct 2 / 2S / 2X (exceto o Brasa) | `instinct2`, `instinct2s`, `instinct2x` |
-| Instinct 3 Solar 45 e 50 mm (exceto o Brasa) | `instinct3solar45mm` |
-| Instinct E 40 / 45 mm (exceto o Brasa) | `instincte40mm`, `instincte45mm` |
+| Instinct 2 / 2S / 2X (Brasa a partir da 1.2.4) | `instinct2`, `instinct2s`, `instinct2x` |
+| Instinct 3 Solar 45 e 50 mm (Brasa a partir da 1.2.4) | `instinct3solar45mm` |
+| Instinct E 40 / 45 mm (Brasa a partir da 1.2.4) | `instincte40mm`, `instincte45mm` |
 | Instinct 3 AMOLED 45 / 50 mm | `instinct3amoled45mm`, `instinct3amoled50mm` |
 | epix (Gen 2) | `epix2` |
 | epix Pro (Gen 2) 42 / 47 / 51 mm | `epix2pro42mm`, `epix2pro47mm`, `epix2pro51mm` |
