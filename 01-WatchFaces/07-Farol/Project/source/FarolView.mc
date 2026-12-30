@@ -2,10 +2,11 @@
 // Author: Ivo Barbosa
 //
 // Layout (top to bottom):
-//   - two-colour arc along the top edge (level / remaining) + weekday and day
-//   - row 1: next sunrise/sunset | temperature with a weather icon (between thin lines)
-//   - large time: hours (optionally hatched) and minutes in two colours; status icons on the left
-//     (Bluetooth, Do Not Disturb, alarm); notification count box and seconds (awake only) on the right
+//   - two-colour arc along the top edge that widens like a beam of light (level / remaining) + weekday and day
+//   - row 1: next sunrise/sunset | temperature with a weather icon
+//   - large time between two thin lines: hours (optionally cut by two bands) and minutes in two colours, with a small
+//     lighthouse as the colon; status icons on the left (Bluetooth, Do Not Disturb, alarm); notification count box and
+//     seconds (awake only) on the right
 //   - row 2: heart rate | steps
 //   - value of the bottom arc (battery by default) + segmented arc along the bottom edge
 // Everything is drawn in code. Customisable: time font and colours, both arcs (settings.txt) and the
@@ -164,8 +165,8 @@ class FarolView extends WatchUi.WatchFace {
     const COL_RED   = 0xFF0000;
     const COL_GREEN = 0x00FF00;
 
-    // 260 px design: horizontal lines, row centres and the time centre
-    const Y_LINE = [56, 94, 166, 202];
+    // 260 px design: the two lines around the time, row centres and the arcs
+    const Y_LINE = [94, 166];
     const Y_ROW1 = 75;
     const Y_ROW2 = 184;
     const ARC_R = 121;
@@ -247,14 +248,9 @@ class FarolView extends WatchUi.WatchFace {
         dc.clear();
         if (!awake && drawRest(dc, clock, colH, colM)) { return; }      // AMOLED always-on
 
-        // ---- Thin lines and the row dividers ----
+        // ---- Thin lines above and below the time ----
         dc.setColor(COL_DIM, Graphics.COLOR_TRANSPARENT);
-        for (var i = 0; i < 4; i++) {
-            var y = s(Y_LINE[i]);
-            dc.fillRectangle(C - s(86), y, s(172), u(1));
-        }
-        dc.fillRectangle(C, s(Y_LINE[0] + 7), u(1), s(Y_LINE[1] - Y_LINE[0] - 14));
-        dc.fillRectangle(C, s(Y_LINE[2] + 7), u(1), s(Y_LINE[3] - Y_LINE[2] - 14));
+        for (var i = 0; i < 2; i++) { dc.fillRectangle(C - s(86), s(Y_LINE[i]), s(172), u(1)); }
 
         // ---- Arcs ----
         drawTopArc(dc);
@@ -306,14 +302,14 @@ class FarolView extends WatchUi.WatchFace {
 
     // ---------- Time ----------
 
-    // hours + ":" + minutes centred together with the notification/seconds column on the right
+    // hours + lighthouse + minutes centred together with the notification/seconds column on the right
     function drawTime(dc, clock, colH, colM, colA) {
         var letra = FaceOptions.get(FaceConfig.LETRAHORA);
         var f = hourFont.get(letra);
         var hh = FaceHourFont.hourText(clock);
         var mn = clock.min.format("%02d");
         var wH = dc.getTextWidthInPixels(hh, f);
-        var wC = dc.getTextWidthInPixels(":", f);
+        var wC = s(20);
         var wM = dc.getTextWidthInPixels(mn, f);
         var nf = Graphics.FONT_XTINY;
         var sf = Graphics.FONT_TINY;
@@ -333,10 +329,10 @@ class FarolView extends WatchUi.WatchFace {
 
         dc.setColor(colH, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x0, C, f, hh, lm);
-        if (FarolOptions.hatch()) { hatch(dc, x0, wH, f); }
+        if (FarolOptions.hatch()) { hatch(dc, x0, wH); }
         dc.setColor(colM, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x0 + wH, C, f, ":", lm);
         dc.drawText(x0 + wH + wC, C, f, mn, lm);
+        drawLighthouse(dc, x0 + wH + wC / 2, colM);
 
         // notification box (filled when there are notifications) and seconds below it
         var cx = x0 + wH + wC + wM + gap + wS / 2;
@@ -358,49 +354,57 @@ class FarolView extends WatchUi.WatchFace {
         }
     }
 
-    // diagonal black stripes cut through the hour digits
-    function hatch(dc, x0, w, f) {
-        var h = dc.getFontHeight(f);
-        if (h > s(68)) { h = s(68); }           // the watch's own font is taller than its digits: stay between the lines
-        var y0 = C - h / 2;
-        dc.setClip(x0, y0, w, h);
+    // two horizontal bands cut through the hour digits, as painted on a lighthouse
+    function hatch(dc, x0, w) {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(s(2));
-        var step = s(7);
-        for (var d = -h; d < w; d += step) {
-            dc.drawLine(x0 + d, y0 + h, x0 + d + h, y0);
+        dc.fillRectangle(x0, C - s(11), w, s(3));
+        dc.fillRectangle(x0, C + s(9), w, s(3));
+    }
+
+    // the colon: a small lighthouse with a white roof and gallery, the lamp in the colour of the minutes and a banded tower
+    function drawLighthouse(dc, x, colM) {
+        dc.setColor(COL_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([[x - s(6), C - s(22)], [x, C - s(30)], [x + s(6), C - s(22)]]);
+        dc.fillRectangle(x - s(6), C - s(11), 2 * s(6), s(2));
+        dc.setColor(colM, Graphics.COLOR_TRANSPARENT);
+        dc.fillRectangle(x - s(4), C - s(20), 2 * s(4), s(8));
+        for (var i = 0; i < 4; i++) {
+            var y = i * 10 - 7;
+            var a = s(3.5 + i * 0.7);       // half widths of the band, top and bottom
+            var b = s(4.1 + i * 0.7);
+            dc.setColor(i % 2 == 0 ? COL_WHITE : colM, Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon([[x - a, C + s(y)], [x + a, C + s(y)], [x + b, C + s(y + 8)], [x - b, C + s(y + 8)]]);
         }
-        dc.setPenWidth(1);
-        dc.clearClip();
     }
 
     // ---------- Arcs ----------
 
-    // top: level in the data colour, remaining in a dark shade of it, rounded ends (Garmin angles 130 -> 50)
+    // top: level in the data colour, remaining in a dark shade of it (Garmin angles 130 -> 50)
     function drawTopArc(dc) {
         var t = FaceOptions.arcData(FaceConfig.ARCOCIMA);
         if (t == FaceOptions.DATA_NONE) { return; }
-        var r = s(ARC_R);
-        var w = s(ARC_W);
         var colL = arcColor(t);
-        var colR = darker(colL);
         var frac = FaceData.fraction(t);
         var p = (frac == null) ? 0.0 : frac.toFloat();
         if (p < 0.0) { p = 0.0; }
         if (p > 1.0) { p = 1.0; }
-        var a0 = 130;
-        var a1 = 50;
-        var fill = (80 * p).toNumber();
-        dc.setPenWidth(w);
-        dc.setColor(colR, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(C, C, r, Graphics.ARC_CLOCKWISE, a0, a1);
-        if (fill >= 1) {
-            dc.setColor(colL, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(C, C, r, Graphics.ARC_CLOCKWISE, a0, a0 - fill);
+        beamArc(dc, 80, darker(colL));
+        beamArc(dc, (80 * p).toNumber(), colL);
+    }
+
+    // the first deg degrees of the top arc: it widens from 3 px to 11 px, like a beam of light
+    function beamArc(dc, deg, color) {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        var ro = s(125);
+        for (var d = 0; d < deg; d += 4) {
+            var e = d + 4 > deg ? deg : d + 4;
+            var a = Math.toRadians((d == 0 ? 130 : 130.7) - d);      // the pieces overlap a little, so that no gap shows
+            var b = Math.toRadians(130 - e);
+            var ra = ro - s(3 + d / 10.0);
+            var rb = ro - s(3 + e / 10.0);
+            dc.fillPolygon([[C + ro * Math.cos(a), C - ro * Math.sin(a)], [C + ro * Math.cos(b), C - ro * Math.sin(b)],
+                            [C + rb * Math.cos(b), C - rb * Math.sin(b)], [C + ra * Math.cos(a), C - ra * Math.sin(a)]]);
         }
-        dc.setPenWidth(1);
-        arcCap(dc, a0, r, w, fill >= 1 ? colL : colR);
-        arcCap(dc, a1, r, w, fill >= 80 ? colL : colR);
     }
 
     // bottom: 10 segments from left to right (Garmin angles 230 -> 310); battery = red low part + green
@@ -443,12 +447,6 @@ class FarolView extends WatchUi.WatchFace {
             out = out | (d << sh);
         }
         return out == 0 ? COL_DIM : out;
-    }
-
-    function arcCap(dc, deg, r, w, color) {
-        var a = Math.toRadians(deg);
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(C + r * Math.cos(a), C - r * Math.sin(a), w / 2);
     }
 
     // ---------- Row cells ----------

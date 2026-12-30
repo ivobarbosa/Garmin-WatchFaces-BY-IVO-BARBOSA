@@ -7,10 +7,10 @@ Watch Face
 DESCRIPTION (PT)
 Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sobre fundo preto, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
 
-- Hora muito grande: horas em branco (com riscas diagonais opcionais) e minutos em laranja
+- Hora muito grande: horas em branco (com duas faixas opcionais, como as de um farol) e minutos em laranja, com um pequeno farol entre as duas
 - Segundos quando levantas o pulso e caixa com o numero de notificacoes
 - Icones de estado: Bluetooth, Nao incomodar e alarme
-- Arco de cima em duas cores (Body Battery por omissao) e data
+- Arco de cima que se abre como um feixe de luz (Body Battery por omissao) e data
 - Proximo nascer ou por do sol e temperatura com icone do tempo
 - Frequencia cardiaca e passos
 - Bateria com arco segmentado em baixo
@@ -30,16 +30,16 @@ Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-
 DESCRIPTION (EN)
 Farol is a bold, highly readable digital watch face with a two-tone time on a black background, designed for round watches: fenix, tactix and Enduro with a MIP screen, epix, Instinct and Forerunner 165.
 
-- Very large time: white hours (with optional diagonal hatching) and orange minutes
+- Very large time: white hours (with two optional bands, like those on a lighthouse) and orange minutes, with a small lighthouse between them
 - Seconds on wrist turn and a notification count box
 - Status icons: Bluetooth, Do Not Disturb and alarm
-- Two-colour top arc (Body Battery by default) and date
+- Top arc that widens like a beam of light (Body Battery by default) and date
 - Next sunrise or sunset and temperature with a weather icon
 - Heart rate and steps
 - Battery with a segmented bottom arc
 - Instinct 2, 3 Solar and E: the same design in black and white, with Body Battery in the round window (Instinct 2 and fenix 6: calories instead of sunrise/sunset)
 - epix, Instinct 3 AMOLED and Forerunner 165: resting screen with only the date and the outlined time
-- Customisable on the watch and in the Connect IQ app: time font and colours, hour hatching, data of each arc and the 4 row values
+- Customisable on the watch and in the Connect IQ app: time font and colours, hour stripes, data of each arc and the 4 row values
 
 Sunrise/sunset use the times calculated by the watch.
 Temperature comes from the phone weather.
@@ -50,6 +50,7 @@ Created by Ivo Barbosa.
 Source code and more: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 RELEASE NOTES
+1.3.0 - New look, with every value in the same place: a small lighthouse between hours and minutes, the hour stripes are now two horizontal bands, the top arc widens like a beam of light, and fewer lines. Distances from 100 km up show no decimals. On the Instinct, long values no longer touch the ring of the round window, and a distance next to the temperature drops its decimals when it does not fit.
 1.2.2 - Now also for fenix 6 Pro, 6S Pro and 6X Pro, including the Solar models. The sunrise and sunset times are not available on the fenix 6: calories instead.
 1.2.1 - Now also for Forerunner 165 and 165 Music.
 1.2.0 - Now also for Instinct 2, 2S, 2X, 3 and E, in black and white, and for Instinct 3 AMOLED, epix Gen 2 and epix Pro, with a resting screen. With the System time font, the hour stripes no longer cut through the values above and below.
@@ -62,6 +63,7 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
+1.3.0 - Aspeto novo, com todos os dados no mesmo sítio: um pequeno farol entre as horas e os minutos, as riscas das horas passam a duas faixas horizontais, o arco de cima abre-se como um feixe de luz e há menos linhas. A distância deixa de mostrar casas decimais a partir de 100 km. No Instinct, os valores compridos já não tocam no anel da janela redonda, e a distância ao lado da temperatura perde as casas decimais quando não cabe.
 1.2.2 - Passa a funcionar também no fenix 6 Pro, 6S Pro e 6X Pro, incluindo os modelos Solar. No fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra as calorias.
 1.2.1 - Passa a funcionar também no Forerunner 165 e 165 Music.
 1.2.0 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco, e no Instinct 3 AMOLED, epix Gen 2 e epix Pro, com ecrã em repouso. Com a letra Sistema, as riscas das horas deixam de cortar os valores de cima e de baixo.

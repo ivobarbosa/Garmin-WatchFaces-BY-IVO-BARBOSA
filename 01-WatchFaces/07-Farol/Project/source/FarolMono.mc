@@ -4,7 +4,7 @@
 // Same layout as the colour version (FarolView.mc), with the smallest changes the screen asks for:
 //   - the top arc moves into the round window, with its icon and value
 //   - row 1 stays left of the window: next sunrise/sunset and temperature
-//   - hours striped and minutes solid; status icons on the left; notifications and seconds on the right
+//   - hours cut by two bands and minutes solid, with the lighthouse as the colon; status icons on the left; notifications and seconds on the right
 //   - row 2 with the icons at the outer sides, bottom value and 10 segments along the edge
 //   - what is grey in the colour version is drawn with every other pixel
 // Only the Instinct builds have this class (monkey.jungle); the other watches use FarolView.mc.
@@ -85,15 +85,13 @@ class FarolView extends WatchUi.WatchFace {
         drawWindow(dc);
         drawBottomArc(dc);
 
-        // ---- Four thin lines, as in the colour version (the first one ends at the window) ----
+        // ---- Thin lines above and below the time, as in the colour version ----
         var x0 = C - s(64);
         var w = 2 * s(64);
-        dc.fillRectangle(x0, s(33), s(82), 1);
         dc.fillRectangle(x0, s(67), w, 1);
-        dc.fillRectangle(x0, s(121), w, 1);
-        dc.fillRectangle(x0, s(147), w, 1);
+        dc.fillRectangle(x0, s(121), s(118), 1);      // ends before the seconds
 
-        // ---- Date, centred over the first line ----
+        // ---- Date, left of the window ----
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         dc.drawText(x0 + s(41), s(18), Graphics.FONT_MEDIUM, days[(info.day_of_week as Number) - 1] + " " + (info.day as Number).format("%d"), CENTRE);
 
@@ -102,7 +100,6 @@ class FarolView extends WatchUi.WatchFace {
         drawStatus(dc);
 
         // ---- Row 2: icons at the outer sides, values centred in their cells ----
-        dc.fillRectangle(C, s(125), 1, s(17));
         drawCell(dc, FarolOptions.row(2), C - s(76), C - s(34), s(133));
         drawCell(dc, FarolOptions.row(3), C + s(76), C + s(31), s(133));
 
@@ -136,25 +133,28 @@ class FarolView extends WatchUi.WatchFace {
         var f = v[1] as Float?;
         var fill = f == null ? 0 : (f * 360).toNumber();
         if (fill > 360) { fill = 360; }
-        dc.setPenWidth(5);
+        // thinner ring and text a little higher on the smaller screens, so that 4 characters stay clear of the ring
+        var pen = k < 1.0 ? 4 : 5;
+        var r = k < 1.0 ? wr - 3 : wr - 4;
+        dc.setPenWidth(pen);
         if (fill < 360) {
-            dc.drawCircle(wx, wy, wr - 4);
+            dc.drawCircle(wx, wy, r);
             grey(dc, wx - wr, wy - wr, 2 * wr, 2 * wr);
-            dc.setPenWidth(5);
-            if (fill >= 6) { dc.drawArc(wx, wy, wr - 4, Graphics.ARC_CLOCKWISE, 90, FaceData.norm(90 - fill)); }
+            dc.setPenWidth(pen);
+            if (fill >= 6) { dc.drawArc(wx, wy, r, Graphics.ARC_CLOCKWISE, 90, FaceData.norm(90 - fill)); }
         } else {
-            dc.drawCircle(wx, wy, wr - 4);
+            dc.drawCircle(wx, wy, r);
         }
         dc.setPenWidth(1);
         // the lightning bolt of Body Battery reads as the watch battery in black and white: a person instead
         if (t == 2) { drawPerson(dc, wx, wy - s(11)); }
-        else { icon(dc, t, wx, wy - s(11)); }
+        else { icon(dc, t, wx, wy - s(k < 1.0 ? 12 : 11)); }
         // goal-based data can be long ("28456"): the window has room for 4 characters
         var txt = v[0] as String;
         if (txt.length() > 4 && f != null) { txt = (f * 100).toNumber().format("%d") + "%"; }
         var font = Graphics.FONT_MEDIUM;
         if (dc.getTextWidthInPixels(txt, font) > 2 * wr - s(31)) { font = Graphics.FONT_XTINY; }
-        dc.drawText(wx, wy + s(8), font, txt, CENTRE);
+        dc.drawText(wx, wy + s(k < 1.0 && font == Graphics.FONT_XTINY ? 5 : 8), font, txt, CENTRE);
     }
 
     // bottom: 10 segments from left to right (Garmin angles 230 -> 310), the empty ones in grey
@@ -183,6 +183,12 @@ class FarolView extends WatchUi.WatchFace {
         if (o != FarolOptions.ROW_NONE) {
             rowIcon(dc, o, C - s(76), y);
             var txt = rowText(o);
+            // a distance next to the temperature loses its decimals when both do not fit left of the window
+            var dot = txt.find(".");
+            if (dot != null && FarolOptions.row(1) == FarolOptions.ROW_TEMP
+                && x + dc.getTextWidthInPixels(txt + tempTxt, Graphics.FONT_XTINY) + 6 > x0 + s(80)) {
+                txt = txt.substring(0, dot) + "km";
+            }
             dc.drawText(x, y, Graphics.FONT_XTINY, txt, LEFT);
             x += dc.getTextWidthInPixels(txt, Graphics.FONT_XTINY);
         }
@@ -193,7 +199,7 @@ class FarolView extends WatchUi.WatchFace {
         dc.drawText((dx + end) / 2 + 1, y, Graphics.FONT_XTINY, tempTxt, CENTRE);
     }
 
-    // hours (striped) and minutes (solid) between the status icons and the notifications
+    // hours (optionally with bands) and minutes between the status icons and the notifications
     function drawTime(dc, clock) as Void {
         var y = s(94);
         var letra = FaceOptions.get(FaceConfig.LETRAHORA) as Number;
@@ -201,14 +207,16 @@ class FarolView extends WatchUi.WatchFace {
         var hh = FaceHourFont.hourText(clock);
         var mn = clock.min.format("%02d");
         var wH = dc.getTextWidthInPixels(hh, f);
-        var gap = 4;
-        var x = C - s(7) - (wH + 2 * gap + 5 + dc.getTextWidthInPixels(mn, f)) / 2;
-        dc.drawText(x, y, f, hh, LEFT);
-        if (FarolOptions.hatch()) { hatch(dc, x, wH, y, dc.getFontHeight(f)); }
+        // between hours and minutes: the lighthouse, 9 px wide, with 3 px of air on each side (2 px on the smallest screen)
+        var gap = k < 0.9 ? 6 : 7;
+        var x = C - s(7) - (wH + 2 * gap + 1 + dc.getTextWidthInPixels(mn, f)) / 2;
+        // the digits of the system font sit low in their line: up, so that they are level with the lighthouse
+        var fy = letra == 1 ? y - (k < 1.0 ? 4 : 2) : y;
+        dc.drawText(x, fy, f, hh, LEFT);
+        if (FarolOptions.hatch()) { hatch(dc, x, wH, y); }
         x += wH + gap;
-        dc.fillRectangle(x, y - s(10), 5, 5);
-        dc.fillRectangle(x, y + s(6), 5, 5);
-        dc.drawText(x + 5 + gap, y, f, mn, LEFT);
+        drawLighthouse(dc, x, y);
+        dc.drawText(x + 1 + gap, fy, f, mn, LEFT);
 
         // bell, notification box (filled when there are notifications) and seconds
         var cx = C + s(69);
@@ -230,7 +238,7 @@ class FarolView extends WatchUi.WatchFace {
         }
         dc.drawText(cx, by - 1, Graphics.FONT_XTINY, txt, CENTRE);
         dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
-        if (awake) { dc.drawText(cx, by + (bh + 15) / 2, Graphics.FONT_XTINY, clock.sec.format("%02d"), CENTRE); }
+        if (awake) { dc.drawText(cx, by + (bh + 14) / 2, Graphics.FONT_XTINY, clock.sec.format("%02d"), CENTRE); }
     }
 
     // Bluetooth, Do Not Disturb and alarm left of the time: white when on, grey when off
@@ -252,23 +260,32 @@ class FarolView extends WatchUi.WatchFace {
         dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
         if (!((set has :doNotDisturb) && set.doNotDisturb)) { grey(dc, x - 7, y - 7, 15, 15); }
         dc.setPenWidth(2);
-        dc.drawCircle(x, y + 18, 5);
+        var a = y + s(18);
+        dc.drawCircle(x, a, 5);
         dc.setPenWidth(1);
-        dc.drawLine(x, y + 15, x, y + 18);
-        dc.drawLine(x, y + 18, x + 3, y + 18);
-        dc.fillCircle(x - 5, y + 12, 2);
-        dc.fillCircle(x + 5, y + 12, 2);
-        if (set.alarmCount == 0) { grey(dc, x - 8, y + 9, 17, 17); }
+        dc.drawLine(x, a - 3, x, a);
+        dc.drawLine(x, a, x + 3, a);
+        dc.fillCircle(x - 5, a - 6, 2);
+        dc.fillCircle(x + 5, a - 6, 2);
+        if (set.alarmCount == 0) { grey(dc, x - 8, a - 9, 17, 17); }
     }
 
-    // diagonal black stripes through the hour digits
-    function hatch(dc, x0 as Number, w as Number, yc as Number, h as Number) as Void {
-        if (h > s(48)) { h = s(48); }           // stay between the two lines
-        dc.setClip(x0, yc - h / 2, w, h);
+    // two horizontal bands through the hour digits
+    function hatch(dc, x0 as Number, w as Number, yc as Number) as Void {
         dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
-        for (var d = -h; d < w; d += 4) { dc.drawLine(x0 + d, yc + h / 2, x0 + d + h, yc - h / 2); }
-        dc.clearClip();
+        dc.fillRectangle(x0, yc - s(8), w, 2);
+        dc.fillRectangle(x0, yc + s(7), w, 2);
         dc.setColor(WHITE, Graphics.COLOR_TRANSPARENT);
+    }
+
+    // the colon: roof, lamp, gallery and a tower in bands
+    function drawLighthouse(dc, x as Number, y as Number) as Void {
+        dc.fillPolygon([[x - 4, y - s(15)], [x, y - s(21)], [x + 4, y - s(15)]]);
+        dc.fillRectangle(x - 2, y - s(13), 5, 5);
+        dc.fillRectangle(x - 4, y - s(7), 9, 1);
+        dc.fillRectangle(x - 2, y - s(4), 5, s(7));
+        dc.fillRectangle(x - 3, y + s(5), 7, s(7));
+        dc.fillRectangle(x - 4, y + s(14), 9, s(7));
     }
 
     // number of lit segments out of 10

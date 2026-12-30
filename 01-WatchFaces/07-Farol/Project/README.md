@@ -7,9 +7,9 @@ tactix 7/8 and Enduro 2/3. Also Instinct 2, 3 Solar and E (black and white) and 
 **Support (buy me a coffee):** https://ko-fi.com/ivobarbosa
 
 ## What it shows (defaults)
-- Top: two-colour arc along the edge (Body Battery level / remaining) and the date (weekday + day, Portuguese)
+- Top: two-colour arc along the edge that widens like a beam of light (Body Battery level / remaining) and the date (weekday + day, Portuguese)
 - Row 1: next sunrise or sunset (arrow icon) | temperature with a weather icon (needs the phone weather)
-- Large time: white hours with diagonal hatching, orange minutes; seconds when you raise your wrist and a
+- Large time: white hours cut by two horizontal bands, a small lighthouse as the colon, orange minutes; seconds when you raise your wrist and a
   notification count box above them
 - Status icons left of the time: Bluetooth, Do Not Disturb, alarm (accent colour when on, grey when off)
 - Row 2: heart rate | steps
@@ -19,7 +19,7 @@ tactix 7/8 and Enduro 2/3. Also Instinct 2, 3 Solar and E (black and white) and 
 On the watch: hold UP·MENU → Watch Face → Farol → Customize (or in the Connect IQ phone app when installed from the store).
 - Time font (LCD segments, System, Condensed, Italic), hour, minute and accent colours, data of the top and bottom arcs
   (`settings.txt`, generated with `powershell -ExecutionPolicy Bypass -File ..\..\..\02-Tools\common\gen_settings.ps1`)
-- The 4 row values (sunrise/sunset, temperature or any data field) and the hour hatching on/off: extra settings
+- The 4 row values (sunrise/sunset, temperature or any data field) and the hour stripes (the two bands) on/off: extra settings
   that gen_settings does not handle – `FarolOptions` / `FarolSettingsMenu` in `source/FarolView.mc` and
   `resources/*/farol_*.xml` (keep them in sync when changing the list)
 - In Farol the colour "Laranja" is the deeper MIP orange 0xFF5500 (default for minutes and accent)

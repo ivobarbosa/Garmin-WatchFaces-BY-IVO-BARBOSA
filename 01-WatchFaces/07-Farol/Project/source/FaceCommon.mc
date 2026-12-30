@@ -284,7 +284,7 @@ module FaceData {
             return [fmt(am), am != null ? am.toFloat() / ag : null];
         } else if (t == 9) {   // today's distance (the API gives centimetres)
             if (act != null && act.distance != null) {
-                return [(act.distance / 100000.0).format("%.1f") + "km", null];
+                return [(act.distance / 100000.0).format(act.distance >= 10000000 ? "%d" : "%.1f") + "km", null];      // no decimals from 100 km
             }
             return ["--", null];
         } else if (t == 10) {  // notifications
