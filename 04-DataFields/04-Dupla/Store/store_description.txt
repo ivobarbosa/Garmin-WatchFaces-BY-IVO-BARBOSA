@@ -5,18 +5,18 @@ CATEGORY
 Data Field
 
 DESCRIPTION (PT)
-Dupla junta num so campo de dados dois dos campos gratuitos Prova, Subida e Abastece. A Garmin so aceita 2 campos Connect IQ por atividade: com a Dupla cabem mais dados.
+Dupla junta num só campo de dados dois dos campos gratuitos Prova, Subida e Abastece. A Garmin só aceita 2 campos Connect IQ por atividade: com a Dupla cabem mais dados.
 
 Escolhes o que aparece em cima e em baixo:
-- Prova: tempo previsto ate a meta e hora de chegada; em corrida livre, a luz do dia que resta
-- Subida: metros que faltam subir, VAM, inclinacao e tempo ate ao cume
-- Abastece: contagem para o proximo gel e para a agua, com vibracao e som diferentes para o gel e para a agua (sabes qual e sem olhar), repetidos 30 s depois; o som precisa dos sons de alerta ligados no relogio
+- Prova: tempo previsto até à meta e hora de chegada; em corrida livre, a luz do dia que resta
+- Subida: metros que faltam subir, VAM, inclinação e tempo até ao cume
+- Abastece: contagem para o próximo gel e para a água, com vibração e som diferentes para o gel e para a água (sabes qual é sem olhar), repetidos 30 s depois; o som precisa dos sons de alerta ligados no relógio
 
-Usa-a num ecra de dados com 1 campo: os dois numeros ficam grandes, um por cima do outro, cada um com o icone do campo. Em meio ecra mostra os dois numeros lado a lado; mais pequeno, so o de cima.
-As definicoes estao no relogio e na app Connect IQ. Textos em portugues e ingles.
+Usa-a num ecrã de dados com 1 campo: os dois números ficam grandes, um por cima do outro, cada um com o ícone do campo. Em meio ecrã mostra os dois números lado a lado; mais pequeno, só o de cima.
+As definições estão no relógio e na app Connect IQ. Textos em português e inglês.
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Dupla puts two of the free data fields Prova, Subida and Abastece in a single one. Garmin takes only 2 Connect IQ fields per activity: with Dupla more data fits.
@@ -36,4 +36,4 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
-1.0.0 - Primeira versao.
+1.0.0 - Primeira versão.

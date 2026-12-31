@@ -5,20 +5,20 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Mostrador outdoor com numeros LCD e muita informacao num so ecra, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
+Mostrador outdoor com números LCD e muita informação num só ecrã, pensado para relógios redondos: fenix, tactix e Enduro com ecrã MIP, epix, Instinct e Forerunner 165.
 
 - Hora em LCD por segmentos, segundos com o pulso levantado
 - Dias da semana e data
 - Arcos de bateria e de progresso de passos
-- Passos, frequencia cardiaca (bpm), Body Battery e calorias (kcal), cada um com a sua barra
-- Perfil de elevacao das ultimas 4 horas e altitude
-- Rodape com notificacoes, bateria e % do objetivo de passos; estado do Bluetooth
+- Passos, frequência cardíaca (bpm), Body Battery e calorias (kcal), cada um com a sua barra
+- Perfil de elevação das últimas 4 horas e altitude
+- Rodapé com notificações, bateria e % do objetivo de passos; estado do Bluetooth
 - Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com a bateria na janela redonda e o objetivo de passos no arco esquerdo
-- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a data e a hora em contorno
-- Personalizavel no relogio: cores das horas, minutos e destaque; dado de cada posicao e de cada arco
+- epix, Instinct 3 AMOLED e Forerunner 165: ecrã em repouso só com a data e a hora em contorno
+- Personalizável no relógio: cores das horas, minutos e destaque; dado de cada posição e de cada arco
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Data-rich outdoor face with LCD-style numerals, designed for round watches: fenix, tactix and Enduro with a MIP screen, epix, Instinct and Forerunner 165.
@@ -53,7 +53,7 @@ RELEASE NOTES (PT)
 1.2.0 - Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco, e no Instinct 3 AMOLED, epix Gen 2, epix Pro, Forerunner 165 e 165 Music, com ecrã em repouso.
 1.1.0 - Layout mais claro: unidades (bpm, kcal), quatro dados alinhados com barras, mais espaço entre valores e ícones, e um rodapé novo com notificações, bateria e % do objetivo de passos.
 1.0.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
-1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
-1.0.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
-1.0.1 - Stress e Body Battery mostram a ultima leitura valida em vez de "--".
-1.0.0 - Primeira versao.
+1.0.3 - O menu Personalizar no relógio termina com a versão do mostrador e o autor.
+1.0.2 - As definições de cor no relógio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
+1.0.1 - Stress e Body Battery mostram a última leitura válida em vez de "--".
+1.0.0 - Primeira versão.

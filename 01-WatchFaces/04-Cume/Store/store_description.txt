@@ -5,26 +5,26 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Cume e um mostrador outdoor com muita informacao num so ecra, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
+Cume é um mostrador outdoor com muita informação num só ecrã, pensado para relógios redondos: fenix, tactix e Enduro com ecrã MIP, epix, Instinct e Forerunner 165.
 
-- Hora grande e legivel, segundos quando levantas o pulso
-- Nascer e por do sol
-- Perfil de elevacao das ultimas 4 horas e altitude atual
+- Hora grande e legível, segundos quando levantas o pulso
+- Nascer e pôr do sol
+- Perfil de elevação das últimas 4 horas e altitude atual
 - Body Battery, stress, calorias e andares subidos
-- Frequencia cardiaca, intensidade solar e notificacoes
+- Frequência cardíaca, intensidade solar e notificações
 - Arcos com a bateria e o progresso do objetivo de passos
 - Passos
 - Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com um dado na janela redonda
-- epix, Instinct 3 AMOLED e Forerunner 165: temperatura em vez da intensidade solar, e ecra em repouso
-- Sem nascer/por do sol no fenix 6 (distancia e minutos de intensidade) e no Instinct 2 (calorias)
-- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e dos arcos
-- Data em portugues
+- epix, Instinct 3 AMOLED e Forerunner 165: temperatura em vez da intensidade solar, e ecrã em repouso
+- Sem nascer/pôr do sol no fenix 6 (distância e minutos de intensidade) e no Instinct 2 (calorias)
+- Personalizável no relógio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posição e dos arcos
+- Data em português ou inglês, conforme a língua do relógio
 
-Nascer/por do sol usam as horas calculadas pelo relogio.
-O perfil de elevacao aparece quando o relogio tem historico de altitude.
+Nascer/pôr do sol usam as horas calculadas pelo relógio.
+O perfil de elevação aparece quando o relógio tem histórico de altitude.
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
@@ -65,8 +65,8 @@ RELEASE NOTES (PT)
 1.2.0 - Mais fácil de ler: valores maiores e nada encostado aos arcos. Passa a funcionar também no Instinct 2, 2S, 2X, 3 e E, a preto e branco; no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso; e no fenix 6 Pro, 6S Pro e 6X Pro. O fenix 6 e o Instinct 2 não dão a hora do nascer e do pôr do sol: mostram outros dados.
 1.1.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.1.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
-1.1.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
-1.1.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
-1.1.1 - Stress e Body Battery mostram a ultima leitura valida em vez de "--". Nascer e por do sol usam a ultima localizacao conhecida quando nao ha GPS nem localizacao da meteorologia.
-1.1.0 - Personalizacao: letra da hora (LCD, Sistema, Condensada, Italico), cores e dados de cada posicao.
-1.0.0 - Primeira versao.
+1.1.3 - O menu Personalizar no relógio termina com a versão do mostrador e o autor.
+1.1.2 - As definições de cor no relógio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
+1.1.1 - Stress e Body Battery mostram a última leitura válida em vez de "--". Nascer e pôr do sol usam a última localização conhecida quando não há GPS nem localização da meteorologia.
+1.1.0 - Personalização: letra da hora (LCD, Sistema, Condensada, Itálico), cores e dados de cada posição.
+1.0.0 - Primeira versão.

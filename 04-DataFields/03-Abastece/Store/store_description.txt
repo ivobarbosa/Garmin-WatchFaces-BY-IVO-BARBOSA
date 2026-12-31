@@ -5,22 +5,22 @@ CATEGORY
 Data Field
 
 DESCRIPTION (PT)
-Abastece e um campo de dados que te lembra de comer e beber durante treinos e provas longas, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Abastece é um campo de dados que te lembra de comer e beber durante treinos e provas longas, pensado para relógios redondos com ecrã MIP (240 a 280 px).
 
-- Contagem para o proximo gel (ou comida) e para a proxima agua
-- Vibra e apita quando e hora, com aviso no ecra
-- Gel e agua tem vibracao e som diferentes: sabes qual e sem olhar (gel: 2 vibracoes longas e 3 notas a subir; agua: 3 vibracoes curtas e 2 notas graves)
-- O aviso repete-se 30 s depois, para nao passar despercebido
-- Numero do gel e calorias gastas
-- Segue o cronometro da atividade: para quando paras
-- A ecra inteiro mostra tudo; em meio ecra ou menos mostra o proximo aviso
-- Numeros grandes, legiveis a correr, como os campos da propria Garmin
-- Nome e icone do campo no fundo do ecra, para os distinguires
+- Contagem para o próximo gel (ou comida) e para a próxima água
+- Vibra e apita quando é hora, com aviso no ecrã
+- Gel e água têm vibração e som diferentes: sabes qual é sem olhar (gel: 2 vibrações longas e 3 notas a subir; água: 3 vibrações curtas e 2 notas graves)
+- O aviso repete-se 30 s depois, para não passar despercebido
+- Número do gel e calorias gastas
+- Segue o cronómetro da atividade: para quando paras
+- A ecrã inteiro mostra tudo; em meio ecrã ou menos mostra o próximo aviso
+- Números grandes, legíveis a correr, como os campos da própria Garmin
+- Nome e ícone do campo no fundo do ecrã, para os distinguires
 
-No relogio (definicoes do campo) ou na app Connect IQ defines os intervalos (minutos; 0 desliga) e se queres vibracao, som e a repeticao. O som precisa dos sons de alerta ligados no relogio.
+No relógio (definições do campo) ou na app Connect IQ defines os intervalos (minutos; 0 desliga) e se queres vibração, som e a repetição. O som precisa dos sons de alerta ligados no relógio.
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Abastece is a data field that reminds you to eat and drink during long workouts and races, designed for round watches with a MIP screen (240 to 280 px).
@@ -44,4 +44,4 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
-1.0.0 - Primeira versao.
+1.0.0 - Primeira versão.

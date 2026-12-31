@@ -5,24 +5,24 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Basalto e um mostrador de dados com a hora dentro de um hexagono, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
+Basalto é um mostrador de dados com a hora dentro de um hexágono, pensado para relógios redondos: fenix, tactix e Enduro com ecrã MIP, epix, Instinct e Forerunner 165.
 
-- Horas por cima dos minutos, grandes e legiveis, com segundos quando levantas o pulso
-- Seis setores a volta do hexagono, cada um com a sua informacao
-- Quatro dados a tua escolha, com o nivel num arco na borda do ecra
+- Horas por cima dos minutos, grandes e legíveis, com segundos quando levantas o pulso
+- Seis setores à volta do hexágono, cada um com a sua informação
+- Quatro dados à tua escolha, com o nível num arco na borda do ecrã
 - Meteorologia, temperatura e data
-- Grafico da frequencia cardiaca das ultimas 4 horas
-- Proximo nascer ou por do sol e numero de notificacoes
+- Gráfico da frequência cardíaca das últimas 4 horas
+- Próximo nascer ou pôr do sol e número de notificações
 - Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com um dado na janela redonda
-- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a hora e a data
-- Instinct 2 e fenix 6: calorias em vez do nascer/por do sol
-- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra da hora, cores e dado de cada setor
+- epix, Instinct 3 AMOLED e Forerunner 165: ecrã em repouso só com a hora e a data
+- Instinct 2 e fenix 6: calorias em vez do nascer/pôr do sol
+- Personalizável no relógio (Personalizar) e na app Connect IQ: letra da hora, cores e dado de cada setor
 
-Nascer/por do sol usam as horas calculadas pelo relogio.
-A meteorologia vem do telemovel.
+Nascer/pôr do sol usam as horas calculadas pelo relógio.
+A meteorologia vem do telemóvel.
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Tipos de letra: Oxanium, Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
@@ -60,4 +60,4 @@ RELEASE NOTES (PT)
 1.0.3 - Cada valor lateral tem um rótulo pequeno por baixo (PASSOS, BPM, ALT., etc.).
 1.0.2 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.1 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
-1.0.0 - Primeira versao.
+1.0.0 - Primeira versão.

@@ -5,29 +5,29 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Meridiano e um mostrador utilitario com um anel de 24 horas que mostra o dia e a noite, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Meridiano é um mostrador utilitário com um anel de 24 horas que mostra o dia e a noite, pensado para relógios redondos: fenix, tactix e Enduro com ecrã MIP, epix, Instinct e Forerunner 165.
 
-- Anel de 24 horas com o arco do dia (do nascer ao por do sol) e um marcador da hora atual
-- Hora grande e legivel, segundos quando levantas o pulso, AM/PM no modo 12 h
-- Bateria, meteorologia (icone e temperatura) e data
-- Calorias e grafico dos passos dos ultimos 7 dias
-- Andares subidos, frequencia cardiaca e Body Battery
-- Passos, proximo nascer ou por do sol e tempo que falta ate ele
+- Anel de 24 horas com o arco do dia (do nascer ao pôr do sol) e um marcador da hora atual
+- Hora grande e legível, segundos quando levantas o pulso, AM/PM no modo 12 h
+- Bateria, meteorologia (ícone e temperatura) e data
+- Calorias e gráfico dos passos dos últimos 7 dias
+- Andares subidos, frequência cardíaca e Body Battery
+- Passos, próximo nascer ou pôr do sol e tempo que falta até ele
 - Estado do Bluetooth e do alarme
 - Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o anel de 24 horas na janela redonda
-- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a hora e a data
-- Sem nascer/por do sol nem arco do dia no fenix 6 (distancia e altitude) e no Instinct 2 (calorias e bateria)
-- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque e dado de cada posicao
-- Data em portugues
+- epix, Instinct 3 AMOLED e Forerunner 165: ecrã em repouso só com a hora e a data
+- Sem nascer/pôr do sol nem arco do dia no fenix 6 (distância e altitude) e no Instinct 2 (calorias e bateria)
+- Personalizável no relógio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque e dado de cada posição
+- Data em português ou inglês, conforme a língua do relógio
 
-O nascer/por do sol e o arco do dia usam as horas calculadas pelo relogio.
+O nascer/pôr do sol e o arco do dia usam as horas calculadas pelo relógio.
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
-Meridiano is a utility watch face with a 24-hour ring that shows day and night, designed for round watches with a MIP screen (240 to 280 px).
+Meridiano is a utility watch face with a 24-hour ring that shows day and night, designed for round watches: fenix, tactix and Enduro with a MIP screen, epix, Instinct and Forerunner 165.
 
 - 24-hour ring with the daylight arc (sunrise to sunset) and a marker at the current time of day
 - Large, readable time with seconds on wrist turn, AM/PM in 12 h mode
@@ -63,8 +63,8 @@ RELEASE NOTES (PT)
 1.1.0 - Calorias acrescentadas e ícone de pilha em vez do raio. A chama só aparece quando há espaço para ela.
 1.0.6 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.5 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
-1.0.4 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
-1.0.3 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
-1.0.2 - Nascer e por do sol usam a ultima localizacao conhecida quando nao ha GPS nem localizacao da meteorologia. Os rotulos de passos, stress e nascer mantem o icone.
-1.0.1 - Stress e Body Battery mostram agora a ultima leitura valida em vez de "--".
-1.0.0 - Primeira versao.
+1.0.4 - O menu Personalizar no relógio termina com a versão do mostrador e o autor.
+1.0.3 - As definições de cor no relógio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
+1.0.2 - Nascer e pôr do sol usam a última localização conhecida quando não há GPS nem localização da meteorologia. Os rótulos de passos, stress e nascer mantêm o ícone.
+1.0.1 - Stress e Body Battery mostram agora a última leitura válida em vez de "--".
+1.0.0 - Primeira versão.

@@ -5,20 +5,20 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Mostrador em tons quentes, estilo tatico, com anel de marcas que acende com os passos.
+Mostrador em tons quentes, estilo tático, com anel de marcas que acende com os passos.
 
 - Anel de 60 marcas na cor de destaque (progresso de passos) e percentagem do objetivo
-- Dias da semana e data numa capsula inclinada
+- Dias da semana e data numa cápsula inclinada
 - Hora com minutos a laranja e segundos com o pulso levantado
-- Moldura inclinada com duas linhas de dados: altitude, frequencia cardiaca e passos; Body Battery, minutos de intensidade e proximo nascer ou por do sol
+- Moldura inclinada com duas linhas de dados: altitude, frequência cardíaca e passos; Body Battery, minutos de intensidade e próximo nascer ou pôr do sol
 - Bateria, calorias e intensidade solar
-- epix, Instinct 3 AMOLED e Forerunner 165: temperatura em vez da intensidade solar, e ecra em repouso
-- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o anel de marcas na janela redonda e icones em vez dos nomes; no Instinct E, temperatura em vez da intensidade solar
-- Instinct 2 e fenix 6: distancia em vez do nascer/por do sol
-- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posicao e do anel
+- epix, Instinct 3 AMOLED e Forerunner 165: temperatura em vez da intensidade solar, e ecrã em repouso
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o anel de marcas na janela redonda e ícones em vez dos nomes; no Instinct E, temperatura em vez da intensidade solar
+- Instinct 2 e fenix 6: distância em vez do nascer/pôr do sol
+- Personalizável no relógio (Personalizar) e na app Connect IQ: letra e cores da hora, dado de cada posição e do anel
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Warm-toned tactical face with a tick ring that lights up with your steps.
@@ -54,10 +54,10 @@ RELEASE NOTES (PT)
 1.2.3 - Correção: nomes, ícones e valores já não se sobrepõem, com qualquer dado em qualquer posição (por exemplo Stress ao centro).
 1.2.2 - Passa a funcionar também no epix Gen 2, epix Pro, Instinct 3 AMOLED, Forerunner 165 e 165 Music, com ecrã em repouso, e no fenix 6 Pro, 6S Pro e 6X Pro. No fenix 6 a hora do nascer e do pôr do sol não está disponível: mostra a distância.
 1.2.1 - Texto mais legível: dias da semana e rótulos a branco, valores maiores onde cabem; letras da hora LCD, Condensada e Itálico mais nítidas.
-1.2.0 - Layout tatico novo: data numa capsula inclinada, moldura inclinada com duas linhas de dados, Body Battery e minutos de intensidade (escolhem-se no menu Personalizar) e proximo nascer ou por do sol. As horas do sol vem do relogio, por isso a loja pede uma permissao nova.
+1.2.0 - Layout tático novo: data numa cápsula inclinada, moldura inclinada com duas linhas de dados, Body Battery e minutos de intensidade (escolhem-se no menu Personalizar) e próximo nascer ou pôr do sol. As horas do sol vêm do relógio, por isso a loja pede uma permissão nova.
 1.1.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
-1.1.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
-1.1.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
-1.1.1 - Stress e Body Battery mostram a ultima leitura valida em vez de "--".
-1.1.0 - Personalizacao: letra da hora (LCD, Sistema, Condensada, Italico), cores e dados de cada posicao.
-1.0.0 - Primeira versao.
+1.1.3 - O menu Personalizar no relógio termina com a versão do mostrador e o autor.
+1.1.2 - As definições de cor no relógio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
+1.1.1 - Stress e Body Battery mostram a última leitura válida em vez de "--".
+1.1.0 - Personalização: letra da hora (LCD, Sistema, Condensada, Itálico), cores e dados de cada posição.
+1.0.0 - Primeira versão.

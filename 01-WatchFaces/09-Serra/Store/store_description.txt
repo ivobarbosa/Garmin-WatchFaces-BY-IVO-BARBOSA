@@ -5,25 +5,25 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Serra e um mostrador utilitario com muita informacao num so ecra, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
+Serra é um mostrador utilitário com muita informação num só ecrã, pensado para relógios redondos: fenix, tactix e Enduro com ecrã MIP, epix, Instinct e Forerunner 165.
 
-- Hora grande e legivel, com barra vertical dos segundos quando levantas o pulso
+- Hora grande e legível, com barra vertical dos segundos quando levantas o pulso
 - Escala de 24 horas com marcador da hora do dia
 - Bandas laterais que acendem de amarelo a vermelho: objetivo de passos e bateria
 - Meteorologia atual (sol, lua, nuvens, chuva, neve) e temperatura, dentro de um anel com o Body Battery
-- Frequencia cardiaca, calorias, passos, andares, distancia e bateria
-- AM/PM, alarme e notificacoes
-- Proximo nascer ou por do sol e altitude
-- Grafico em degraus da altitude das ultimas 4 horas
-- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o tempo e a temperatura na janela redonda e os passos em vez dos andares (Instinct 2 e fenix 6: minutos de intensidade em vez do nascer/por do sol)
-- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a data e a hora em contorno
-- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque, bandas, anel e dado de cada posicao
+- Frequência cardíaca, calorias, passos, andares, distância e bateria
+- AM/PM, alarme e notificações
+- Próximo nascer ou pôr do sol e altitude
+- Gráfico em degraus da altitude das últimas 4 horas
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com o tempo e a temperatura na janela redonda e os passos em vez dos andares (Instinct 2 e fenix 6: minutos de intensidade em vez do nascer/pôr do sol)
+- epix, Instinct 3 AMOLED e Forerunner 165: ecrã em repouso só com a data e a hora em contorno
+- Personalizável no relógio (Personalizar) e na app Connect IQ: letra e cores da hora, cor de destaque, bandas, anel e dado de cada posição
 
-Nascer/por do sol usam as horas calculadas pelo relogio.
-A meteorologia vem do telemovel. O grafico de altitude aparece quando o relogio tem historico de altitude.
+Nascer/pôr do sol usam as horas calculadas pelo relógio.
+A meteorologia vem do telemóvel. O gráfico de altitude aparece quando o relógio tem histórico de altitude.
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 DESCRIPTION (EN)
@@ -67,7 +67,7 @@ RELEASE NOTES (PT)
 1.1.0 - Layout mais calmo: só 24, 06 e 18 na escala, frequência cardíaca e calorias, linhas entre as colunas, pôr do sol e altitude separados, temperatura à esquerda do anel.
 1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
-1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
-1.0.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
-1.0.1 - Stress e Body Battery mostram a ultima leitura valida em vez de "--". Nascer e por do sol usam a ultima localizacao conhecida quando nao ha GPS nem localizacao da meteorologia.
-1.0.0 - Primeira versao.
+1.0.3 - O menu Personalizar no relógio termina com a versão do mostrador e o autor.
+1.0.2 - As definições de cor no relógio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
+1.0.1 - Stress e Body Battery mostram a última leitura válida em vez de "--". Nascer e pôr do sol usam a última localização conhecida quando não há GPS nem localização da meteorologia.
+1.0.0 - Primeira versão.

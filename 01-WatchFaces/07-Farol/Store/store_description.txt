@@ -5,27 +5,27 @@ CATEGORY
 Watch Face
 
 DESCRIPTION (PT)
-Farol e um mostrador digital forte e muito legivel, com a hora em duas cores sobre fundo preto, pensado para relogios redondos: fenix, tactix e Enduro com ecra MIP, epix, Instinct e Forerunner 165.
+Farol é um mostrador digital forte e muito legível, com a hora em duas cores sobre fundo preto, pensado para relógios redondos: fenix, tactix e Enduro com ecrã MIP, epix, Instinct e Forerunner 165.
 
 - Hora muito grande: horas em branco (com duas faixas opcionais, como as de um farol) e minutos em laranja, com um pequeno farol entre as duas
-- Segundos quando levantas o pulso e caixa com o numero de notificacoes
-- Icones de estado: Bluetooth, Nao incomodar e alarme
-- Arco de cima que se abre como um feixe de luz (Body Battery por omissao) e data
-- Proximo nascer ou por do sol e temperatura com icone do tempo
-- Frequencia cardiaca e passos
+- Segundos quando levantas o pulso e caixa com o número de notificações
+- Ícones de estado: Bluetooth, Não incomodar e alarme
+- Arco de cima que se abre como um feixe de luz (Body Battery por omissão) e data
+- Próximo nascer ou pôr do sol e temperatura com ícone do tempo
+- Frequência cardíaca e passos
 - Bateria com arco segmentado em baixo
-- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com a Body Battery na janela redonda (Instinct 2 e fenix 6: calorias em vez do nascer/por do sol)
-- epix, Instinct 3 AMOLED e Forerunner 165: ecra em repouso so com a data e a hora em contorno
-- Personalizavel no relogio (Personalizar) e na app Connect IQ: letra e cores da hora, riscas nas horas, dado de cada arco e os 4 valores das linhas
-- Data em portugues
+- Instinct 2, 3 Solar e E: o mesmo desenho a preto e branco, com a Body Battery na janela redonda (Instinct 2 e fenix 6: calorias em vez do nascer/pôr do sol)
+- epix, Instinct 3 AMOLED e Forerunner 165: ecrã em repouso só com a data e a hora em contorno
+- Personalizável no relógio (Personalizar) e na app Connect IQ: letra e cores da hora, riscas nas horas, dado de cada arco e os 4 valores das linhas
+- Data em português ou inglês, conforme a língua do relógio
 
-Nascer/por do sol usam as horas calculadas pelo relogio.
-A temperatura vem da meteorologia do telemovel.
+Nascer/pôr do sol usam as horas calculadas pelo relógio.
+A temperatura vem da meteorologia do telemóvel.
 
 Tipos de letra: Roboto e Anton (SIL Open Font License).
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Farol is a bold, highly readable digital watch face with a two-tone time on a black background, designed for round watches: fenix, tactix and Enduro with a MIP screen, epix, Instinct and Forerunner 165.
@@ -70,7 +70,7 @@ RELEASE NOTES (PT)
 1.1.0 - A frequência cardíaca deixa de ficar em cima da linha, o sino fica por cima das notificações e a pilha junto do valor da bateria.
 1.0.5 - As horas do nascer e do pôr do sol vêm agora do próprio relógio e deixam de ficar em branco. A permissão nova serve só para ler dados que o relógio já calcula.
 1.0.4 - O mostrador, o menu Personalizar e as definições na app do telemóvel seguem a língua do relógio: português num relógio em português, inglês nos outros.
-1.0.3 - O menu Personalizar no relogio termina com a versao do mostrador e o autor.
-1.0.2 - As definicoes de cor no relogio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
-1.0.1 - Stress e Body Battery mostram a ultima leitura valida em vez de "--". Nascer e por do sol usam a ultima localizacao conhecida quando nao ha GPS nem localizacao da meteorologia.
-1.0.0 - Primeira versao.
+1.0.3 - O menu Personalizar no relógio termina com a versão do mostrador e o autor.
+1.0.2 - As definições de cor no relógio mostram cada cor ao lado do nome. A letra da hora "Garmin" passa a chamar-se "Sistema".
+1.0.1 - Stress e Body Battery mostram a última leitura válida em vez de "--". Nascer e pôr do sol usam a última localização conhecida quando não há GPS nem localização da meteorologia.
+1.0.0 - Primeira versão.

@@ -83,6 +83,13 @@ function noteFor(notes, version) {
   return notes.split('\n').map(s => s.trim()).find(s => s.startsWith(version + ' ')) || '';
 }
 
+// Portuguese texts must have their accents: these words are always a mistake without them (links are ignored).
+// "e um mostrador" / "e um campo" in the first line is "é" without the accent.
+const NO_ACCENT = /(?<![\p{L}])(?:codigo|informacao|informacoes|relogio|relogios|ecra|ecras|versao|versoes|nao|numero|numeros|frequencia|cardiaca|grafico|graficos|icone|icones|proximo|proxima|ultima|ultimas|ultimo|ultimos|ate|so|ha|portugues|ingles|posicao|posicoes|definicao|definicoes|personalizavel|personalizacao|legivel|legiveis|distancia|distancias|telemovel|rotulo|rotulos|rodape|notificacoes|elevacao|inclinacao|vibracao|vibracoes|agua|tres|nivel|historico|localizacao|permissao|omissao|por do sol|e um mostrador|e um campo)(?![\p{L}])/giu;
+function missingAccents(text) {
+  return [...new Set((text.replace(/https?:\/\/\S+/g, '').match(NO_ACCENT) || []).map(w => w.toLowerCase()))];
+}
+
 function manifestId(dir) {
   const m = fs.readFileSync(path.join(dir, 'Project', 'manifest.xml'), 'utf8').match(/<iq:application[^>]*\sid="([0-9a-f]+)"/i);
   return m ? m[1] : null;
@@ -107,6 +114,8 @@ function loadFace(name, args, config) {
   if (args.resubmit && args.hero && !fs.existsSync(files.hero)) throw new Error(`${name}: falta ${files.hero}`);
   if (!args.resubmit && !args.status) for (const [k, f] of Object.entries(files)) if (!fs.existsSync(f)) throw new Error(`${name}: falta ${k} (${f})`);
   if (!t.en || !t.pt) throw new Error(`${name}: falta DESCRIPTION (EN) ou (PT) em store_description.txt`);
+  const bad = args.status ? [] : missingAccents(t.pt + '\n' + whatsNewPt);
+  if (bad.length) throw new Error(`${name}: texto em português sem acentos em store_description.txt: ${bad.join(', ')}`);
   if (t.en.length > 4000 || t.pt.length > 4000) throw new Error(`${name}: descrição com mais de 4000 caracteres`);
   if (!args.update && !args.resubmit && !args.status && !cfg.category) throw new Error(`${name}: falta "category" em faces.json`);
   if ((args.update || args.resubmit || args.status) && !cfg.storeAppId) throw new Error(`${name}: falta "storeAppId" em faces.json`);

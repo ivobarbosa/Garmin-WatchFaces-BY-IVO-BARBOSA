@@ -77,6 +77,7 @@ powershell -ExecutionPolicy Bypass -File 02-Tools\upload-store.ps1 -Faces Cume -
   `RELEASE NOTES` / `RELEASE NOTES (PT)` (the line of that version), category from `02-Tools\store-upload\faces.json`,
   images `hero_1440x720.png` (English tab), `icon_500.png` and `screenshot.png`. After Submit it writes the store
   app id into `faces.json`.
+- Portuguese texts are written with accents. The script stops before opening Chrome when it finds common words without them.
 - `-Update`: new version of an app already in the store (`storeAppId` in `faces.json`); it asks before
   "Upload and publish". `-Version` defaults to the first line of `RELEASE NOTES`. `-Beta` marks a new app as beta.
 - `-Resubmit`: opens "Edit Details" of an app already in the store, fills the EN/PT descriptions, What's New and the

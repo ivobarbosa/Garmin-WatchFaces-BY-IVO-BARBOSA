@@ -5,24 +5,24 @@ CATEGORY
 Data Field
 
 DESCRIPTION (PT)
-Prova e um campo de dados para provas de trilho e corrida, pensado para relogios redondos com ecra MIP (240 a 280 px).
+Prova é um campo de dados para provas de trilho e corrida, pensado para relógios redondos com ecrã MIP (240 a 280 px).
 
-- Tempo previsto ate a meta e hora de chegada
-- Usa km-esforco (km + D+/100), mais justo em trilho do que o ritmo plano
-- Diferenca para o teu objetivo de tempo, a verde ou a vermelho
-- Diz se chegas antes de escurecer (por do sol calculado pela tua posicao)
-- Diz se a bateria do relogio aguenta ate ao fim, ao ritmo de consumo da prova
-- Corrida livre, sem percurso nem distancia: a luz do dia que resta ate escurecer e o esforco feito; de noite, o esforco e a hora a que amanhece
-- A ecra inteiro mostra tudo; em meio ecra ou menos mostra o tempo previsto
-- Numeros grandes, legiveis a correr, como os campos da propria Garmin
-- Nome e icone do campo no fundo do ecra, para os distinguires
+- Tempo previsto até à meta e hora de chegada
+- Usa km-esforço (km + D+/100), mais justo em trilho do que o ritmo plano
+- Diferença para o teu objetivo de tempo, a verde ou a vermelho
+- Diz se chegas antes de escurecer (pôr do sol calculado pela tua posição)
+- Diz se a bateria do relógio aguenta até ao fim, ao ritmo de consumo da prova
+- Corrida livre, sem percurso nem distância: a luz do dia que resta até escurecer e o esforço feito; de noite, o esforço e a hora a que amanhece
+- A ecrã inteiro mostra tudo; em meio ecrã ou menos mostra o tempo previsto
+- Números grandes, legíveis a correr, como os campos da própria Garmin
+- Nome e ícone do campo no fundo do ecrã, para os distinguires
 
-No relogio (definicoes do campo) ou na app Connect IQ defines a distancia, o desnivel positivo (D+) e o objetivo (h:mm), se fores a uma prova.
-Sem distancia, usa a distancia ate ao fim do percurso que estiveres a seguir, e conta com o D+ se o definires. Sem percurso nem distancia, passa a corrida livre.
-A previsao aparece depois do primeiro minuto. A bateria precisa de 10 minutos de prova.
+No relógio (definições do campo) ou na app Connect IQ defines a distância, o desnível positivo (D+) e o objetivo (h:mm), se fores a uma prova.
+Sem distância, usa a distância até ao fim do percurso que estiveres a seguir, e conta com o D+ se o definires. Sem percurso nem distância, passa a corrida livre.
+A previsão aparece depois do primeiro minuto. A bateria precisa de 10 minutos de prova.
 
 Criado por Ivo Barbosa.
-Codigo-fonte e mais informacao: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
+Código-fonte e mais informação: https://github.com/ivobarbosa/Garmin-WatchFaces-BY-IVO-BARBOSA
 
 DESCRIPTION (EN)
 Prova is a data field for trail and road races, designed for round watches with a MIP screen (240 to 280 px).
@@ -48,4 +48,4 @@ RELEASE NOTES
 1.0.0 - First version.
 
 RELEASE NOTES (PT)
-1.0.0 - Primeira versao.
+1.0.0 - Primeira versão.
